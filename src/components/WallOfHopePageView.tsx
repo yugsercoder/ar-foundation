@@ -20,13 +20,10 @@ import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
-import { SegmentedTabs } from "./SegmentedTabs";
 
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 const LIVE_PAGE_SIZE = 50; // Matches firestore.rules isValidListQuery(50)
 const OLDER_PAGE_SIZE = 24;
-
-type FilterTone = "all" | WishNote["tone"];
 
 interface DisplayWish extends WishNote {
   dateLabel?: string;
@@ -96,7 +93,6 @@ export function WallOfHopePageView() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [usingFirestore, setUsingFirestore] = useState(false);
 
-  const [filterTone, setFilterTone] = useState<FilterTone>("all");
   const [author, setAuthor] = useState("");
   const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
@@ -211,7 +207,6 @@ export function WallOfHopePageView() {
         setAuthor("");
         setCity("");
         setMessage("");
-        setFilterTone("all");
         toast.success("Your note of hope is saved for the whole community.");
       } catch {
         toast.error(
@@ -236,7 +231,6 @@ export function WallOfHopePageView() {
     setAuthor("");
     setCity("");
     setMessage("");
-    setFilterTone("all");
 
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
@@ -253,10 +247,6 @@ export function WallOfHopePageView() {
     ...liveWishes,
     ...olderWishes.filter((w) => !liveIds.has(w.id)),
   ];
-  const visibleWishes =
-    filterTone === "all"
-      ? allWishes
-      : allWishes.filter((w) => w.tone === filterTone);
 
   return (
     <div>
@@ -436,73 +426,38 @@ export function WallOfHopePageView() {
               </form>
             </div>
 
-            {/* RIGHT: Filterable Full Community Wall */}
+            {/* RIGHT: Full Community Wall */}
             <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6">
-                <SegmentedTabs
-                  ariaLabel="Filter notes by paper color"
-                  roleType="tablist"
-                  size="sm"
-                  value={filterTone}
-                  onChange={setFilterTone}
-                  options={[
-                    { value: "all", label: "All notes" },
-                    { value: "sun", label: "Sunlit" },
-                    { value: "blue", label: "Sky" },
-                    { value: "coral", label: "Coral" },
-                  ]}
-                />
-
-                <p className="text-[0.9375rem] text-[#455974] tabular-nums">
-                  Showing {visibleWishes.length}{" "}
-                  {visibleWishes.length === 1 ? "message" : "messages"}
-                </p>
+              <div className="grid content-start gap-5 sm:grid-cols-2">
+                {allWishes.map((wish, idx) => (
+                  <article
+                    key={wish.id}
+                    className={`wish-note-card flex flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                      TONE_SURFACE[wish.tone]
+                    } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
+                  >
+                    <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
+                      &ldquo;{wish.message}&rdquo;
+                    </p>
+                    <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-[0.9375rem]">
+                      <p className="font-bold text-[#0b1b36]">
+                        {wish.author}
+                        <span className="font-normal text-[#455974]">
+                          {" "}
+                          · {wish.city}
+                        </span>
+                      </p>
+                      {wish.dateLabel && (
+                        <span className="text-[0.875rem] text-[#455974]">
+                          {wish.dateLabel}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                ))}
               </div>
 
-              {visibleWishes.length === 0 ? (
-                <div className="rounded-[2rem] bg-white p-10 text-center ring-1 ring-[#e6dfd0]">
-                  <p className="font-[family-name:var(--font-display)] text-[1.125rem] font-bold text-[#0b1b36]">
-                    No notes on this paper color yet
-                  </p>
-                  <p className="mt-2 text-[0.9375rem] text-[#455974]">
-                    Be the first to pin one using the composer on the left.
-                  </p>
-                </div>
-              ) : (
-                <div
-                  key={filterTone}
-                  className="stage-swap grid content-start gap-5 sm:grid-cols-2"
-                >
-                  {visibleWishes.map((wish, idx) => (
-                    <article
-                      key={wish.id}
-                      className={`wish-note-card flex flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
-                        TONE_SURFACE[wish.tone]
-                      } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
-                    >
-                      <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
-                        &ldquo;{wish.message}&rdquo;
-                      </p>
-                      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-[0.9375rem]">
-                        <p className="font-bold text-[#0b1b36]">
-                          {wish.author}
-                          <span className="font-normal text-[#455974]">
-                            {" "}
-                            · {wish.city}
-                          </span>
-                        </p>
-                        {wish.dateLabel && (
-                          <span className="text-[0.875rem] text-[#455974]">
-                            {wish.dateLabel}
-                          </span>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-
-              {hasMore && filterTone === "all" && (
+              {hasMore && (
                 <div className="mt-10 flex justify-center">
                   <button
                     type="button"
