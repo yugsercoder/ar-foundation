@@ -4,6 +4,7 @@ import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 
@@ -170,7 +171,15 @@ export function WallOfHope() {
                   ))}
                 </div>
 
-                <button type="submit" className="btn-primary !py-2.5 !px-5">
+                <button
+                  type="submit"
+                  onClick={(e) => {
+                    if (message.trim()) {
+                      triggerLogoBurst(e);
+                    }
+                  }}
+                  className="btn-primary !py-2.5 !px-5"
+                >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   Post note
                 </button>

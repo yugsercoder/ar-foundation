@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Footer } from "./Footer";
 import { HeroKindnessStage } from "./HeroKindnessStage";
 import { ImpactBuilder, type PledgeSelection } from "./ImpactBuilder";
+import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
 import { PledgeDialog } from "./PledgeDialog";
 import { ProgramsShowcase } from "./ProgramsShowcase";
@@ -43,6 +44,7 @@ export function FoundationPageClient() {
         selection={pledgeSelection}
         onClose={() => setPledgeOpen(false)}
       />
+      <LogoBurstLayer />
     </>
   );
 }

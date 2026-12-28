@@ -2,6 +2,7 @@
 
 import { BookOpen, Car, HeartHandshake, Utensils } from "lucide-react";
 import { useState } from "react";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 export type Currency = "PHP" | "USD";
 export type Frequency = "monthly" | "once";
@@ -195,7 +196,10 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
             <div className="mt-8 pt-6 border-t border-[#eef5fc]">
               <button
                 type="button"
-                onClick={() => onCommitPledge({ amount, currency, frequency })}
+                onClick={(e) => {
+                  triggerLogoBurst(e);
+                  onCommitPledge({ amount, currency, frequency });
+                }}
                 className="btn-primary w-full"
               >
                 Pledge {formattedAmount}{" "}

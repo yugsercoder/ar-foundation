@@ -280,3 +280,45 @@ dialog.ar-dialog[open]::backdrop {
     opacity: 0;
   }
 }
+
+/* AR Foundation logo burst on matching action buttons */
+@keyframes logoBurstRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--burst-drift-x, 0px) * 0.4), calc(-50% - 22px)) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--burst-drift-x, 0px)), calc(-50% - 56px)) scale(0.94);
+  }
+}
+
+@keyframes logoBurstFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.logo-burst-pop {
+  will-change: transform, opacity;
+  animation: logoBurstRise 700ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-burst-pop {
+    animation: logoBurstFade 420ms ease-out forwards;
+  }
+}

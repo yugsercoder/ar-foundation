@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Heart, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 interface Ripple {
   id: number;
@@ -69,7 +70,10 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           <div className="hero-support mt-8 flex justify-center">
             <button
               type="button"
-              onClick={onOpenPledge}
+              onClick={(e) => {
+                triggerLogoBurst(e);
+                onOpenPledge();
+              }}
               className="btn-primary !px-8 !py-3.5 !text-[1rem]"
             >
               <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -144,7 +148,10 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
 
             <button
               type="button"
-              onClick={() => setWarmthCount((c) => c + 1)}
+              onClick={(e) => {
+                triggerLogoBurst(e);
+                setWarmthCount((c) => c + 1);
+              }}
               className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fffbeb] px-4 py-2 text-[0.9375rem] font-semibold text-[#0f1d36] ring-1 ring-[#f5b82e]/40 transition-[transform,background-color] duration-150 hover:bg-[#fef3c7] active:scale-[0.97]"
               aria-label="Send a ripple of warmth"
             >

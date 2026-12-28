@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 interface FooterProps {
   onOpenPledge: () => void;
@@ -25,7 +26,10 @@ export function Footer({ onOpenPledge }: FooterProps) {
           </div>
           <button
             type="button"
-            onClick={onOpenPledge}
+            onClick={(e) => {
+              triggerLogoBurst(e);
+              onOpenPledge();
+            }}
             className="btn-primary !bg-[#f5b82e] !text-[#0f1d36] hover:!bg-[#fcd34d]"
           >
             {SITE_CONTENT.primaryCta}

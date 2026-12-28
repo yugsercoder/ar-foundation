@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 interface NavbarProps {
   onOpenPledge: () => void;
@@ -77,7 +78,10 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
         <div className="hidden lg:block">
           <button
             type="button"
-            onClick={onOpenPledge}
+            onClick={(e) => {
+              triggerLogoBurst(e);
+              onOpenPledge();
+            }}
             className="btn-primary !py-2.5 !px-5"
           >
             {SITE_CONTENT.primaryCta}
@@ -117,7 +121,8 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
           <div className="mt-4 pt-3 border-t border-[#dde8f3]">
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                triggerLogoBurst(e);
                 setMenuOpen(false);
                 onOpenPledge();
               }}

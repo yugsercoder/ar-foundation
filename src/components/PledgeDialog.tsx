@@ -4,6 +4,7 @@ import { Heart, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { PledgeSelection } from "./ImpactBuilder";
+import { triggerLogoBurst } from "./LogoBurstLayer";
 
 interface PledgeDialogProps {
   open: boolean;
@@ -154,7 +155,15 @@ export function PledgeDialog({ open, selection, onClose }: PledgeDialogProps) {
           </div>
 
           <div className="pt-2">
-            <button type="submit" className="btn-primary w-full">
+            <button
+              type="submit"
+              onClick={(e) => {
+                if (donorName.trim() && donorEmail.trim()) {
+                  triggerLogoBurst(e);
+                }
+              }}
+              className="btn-primary w-full"
+            >
               <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
               Confirm {formatted} pledge preview
             </button>
