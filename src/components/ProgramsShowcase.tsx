@@ -97,13 +97,21 @@ export function ProgramsShowcase() {
             className={`rounded-[2.25rem] p-5 ring-1 transition-[background-color,border-color] duration-250 sm:p-8 lg:col-span-7 ${accent.surface} ${accent.panelRing}`}
           >
             <div key={active.id} className="stage-swap">
-              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_42px_-20px_rgba(11,27,54,0.2)]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] bg-[#dfecf8] shadow-[0_18px_42px_-20px_rgba(11,27,54,0.2)]">
+                <Image
+                  src={active.image}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="scale-110 object-cover opacity-28 blur-xl"
+                />
                 <Image
                   src={active.image}
                   alt={active.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 56vw"
-                  className="object-cover"
+                  className="object-contain p-2 sm:p-3"
                 />
               </div>
 

@@ -151,26 +151,23 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
             key={activePillar.id}
             className="stage-swap relative z-20 grid items-stretch gap-6 lg:grid-cols-12"
           >
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] bg-[#eef5fc] lg:col-span-7">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] bg-[#dfecf8] lg:col-span-7">
+              <Image
+                src={activePillar.image}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="scale-110 object-cover opacity-28 blur-xl"
+              />
               <Image
                 src={activePillar.image}
                 alt={activePillar.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 priority={activePillar.id === "nourish"}
-                className="object-cover"
+                className="object-contain p-2 sm:p-3"
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 0%, rgba(11,27,54,0.45) 100%)",
-                }}
-              />
-              <p className="pointer-events-none absolute bottom-4 left-5 right-5 font-[family-name:var(--font-display)] text-[0.9375rem] font-semibold text-white">
-                {activePillar.focusLabel}
-              </p>
             </div>
 
             <div className="flex flex-col justify-between rounded-[1.5rem] bg-[#f8fbff] p-6 sm:p-8 lg:col-span-5">
