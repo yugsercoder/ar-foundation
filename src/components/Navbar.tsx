@@ -47,9 +47,9 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
           className="focus-ring flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full py-1 pr-2"
           aria-label="AR Foundation home"
         >
-          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm ring-1 ring-[#d8e5f3]">
+          <span className="relative h-10 w-10 shrink-0">
             <Image
-              src="/images/ar-foundation-logo.jpg"
+              src="/images/ar-foundation-mark.png"
               alt="AR Foundation emblem"
               fill
               sizes="40px"

@@ -65,11 +65,11 @@ export function StorySection() {
               <div className="relative overflow-hidden rounded-[2.25rem] bg-white p-8 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.45)] sm:p-10">
                 <div className="relative aspect-square w-full">
                   <Image
-                    src="/images/ar-foundation-logo.jpg"
+                    src="/images/ar-foundation-logo.png"
                     alt="AR Foundation emblem showing two figures reaching together inside a golden heart"
                     fill
                     sizes="(max-width: 1024px) 85vw, 380px"
-                    className="object-contain"
+                    className="object-contain p-2"
                   />
                 </div>
                 <p className="mt-6 border-t border-[#eef5fc] pt-5 text-center text-[0.9375rem] font-medium text-[#455974]">

@@ -34,9 +34,9 @@ export function Footer({ onOpenPledge }: FooterProps) {
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm">
+              <span className="relative h-11 w-11 shrink-0">
                 <Image
-                  src="/images/ar-foundation-logo.jpg"
+                  src="/images/ar-foundation-mark.png"
                   alt="AR Foundation logo"
                   fill
                   sizes="44px"
