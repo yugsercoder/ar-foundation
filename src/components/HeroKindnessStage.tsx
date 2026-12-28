@@ -114,7 +114,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
             <div
               role="tablist"
               aria-label="Preview AR Foundation care areas"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#eef5fc] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-[#eef5fc] p-1 sm:rounded-full"
             >
               {SITE_CONTENT.pillars.map((pillar) => {
                 const isSelected = pillar.id === selectedId;
@@ -125,7 +125,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedId(pillar.id)}
-                    className={`focus-ring rounded-full px-4 py-2 text-[0.9375rem] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                    className={`focus-ring rounded-xl px-3 py-1.5 text-[0.9375rem] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] sm:rounded-full sm:px-4 sm:py-2 ${
                       isSelected
                         ? "bg-white text-[#0f1d36] shadow-sm"
                         : "text-[#4b5e78] hover:text-[#0f1d36]"
@@ -143,13 +143,14 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
                 triggerLogoBurst(e);
                 setWarmthCount((c) => c + 1);
               }}
-              className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fffbeb] px-4 py-2 text-[0.9375rem] font-semibold text-[#0f1d36] ring-1 ring-[#f5b82e]/40 transition-[transform,background-color] duration-150 hover:bg-[#fef3c7] active:scale-[0.97]"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fffbeb] px-3.5 py-2 text-[0.9375rem] font-semibold text-[#0f1d36] ring-1 ring-[#f5b82e]/40 transition-[transform,background-color] duration-150 hover:bg-[#fef3c7] active:scale-[0.97] sm:px-4"
               aria-label="Send a ripple of warmth"
             >
-              <Sparkles className="h-4 w-4 text-[#d97706]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#d97706]" aria-hidden="true" />
               <span className="tabular-nums">{warmthCount.toLocaleString()}</span>
               <span className="font-normal text-[#4b5e78]">
-                warmth ripples sent (tap anywhere)
+                warmth ripples sent{" "}
+                <span className="hidden sm:inline">(tap anywhere)</span>
               </span>
             </button>
           </div>

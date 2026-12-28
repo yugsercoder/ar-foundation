@@ -29,14 +29,22 @@ export function LatestEventHero({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_22%]"
+          className="object-cover object-[66%_10%] md:object-[center_12%]"
         />
-        {/* Luminous veil so the full background breathes while text stays crisp */}
+        {/* Mobile luminous veil so foreground text stays effortlessly readable */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 md:hidden"
           style={{
             background:
-              "linear-gradient(95deg, rgba(248,251,255,0.95) 0%, rgba(248,251,255,0.88) 42%, rgba(248,251,255,0.52) 74%, rgba(248,251,255,0.32) 100%)",
+              "linear-gradient(180deg, rgba(248,251,255,0.88) 0%, rgba(248,251,255,0.92) 55%, rgba(248,251,255,0.78) 100%)",
+          }}
+        />
+        {/* Desktop luminous veil: crisp left reading zone, breathing poster on the right */}
+        <div
+          className="absolute inset-0 hidden md:block"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(248,251,255,0.97) 0%, rgba(248,251,255,0.93) 44%, rgba(248,251,255,0.52) 72%, rgba(248,251,255,0.22) 100%)",
           }}
         />
       </div>
