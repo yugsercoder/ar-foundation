@@ -35,6 +35,12 @@ export interface ProjectItem {
 
 export const SITE_CONTENT = {
   name: "AR Foundation",
+  latestEvent: {
+    highlight: "Latest Event: Hero for All",
+    summary: "Honoring the stories of everyday Filipinos with AR Foundation and Casino Plus.",
+    ctaLabel: "View event",
+    projectId: "hero-for-all",
+  },
   tagline: "Where every helping hand becomes a home.",
   heroSubtitle:
     "We walk alongside children and families through everyday nourishment, learning, safe shelter, and community care. [Placeholder mission copy]",
@@ -128,6 +134,17 @@ export const SITE_CONTENT = {
   ] satisfies PillarItem[],
   projects: [
     {
+      id: "hero-for-all",
+      title: "Hero for All",
+      date: "Latest Event",
+      location: "AR Foundation x Casino Plus",
+      description:
+        "Honoring the stories of everyday Filipinos through a collaborative campaign celebrating resilience, generosity, and community service.",
+      image: "/images/projects/hero-for-all.jpg",
+      imageAlt: "Hero for All campaign backdrop honoring the stories of everyday Filipinos with AR Foundation",
+      accentColor: "sun",
+    },
+    {
       id: "arf-2026-general-assembly",
       title: "ARF 2026 General Assembly",
       date: "June 14, 2026",
@@ -137,17 +154,6 @@ export const SITE_CONTENT = {
       image: "/images/projects/arf-2026-general-assembly.jpg",
       imageAlt: "AR Foundation scholars and founder gathered together at the ARF 2026 General Assembly",
       accentColor: "blue",
-    },
-    {
-      id: "hero-for-all",
-      title: "Hero for All",
-      date: "Community Partnership",
-      location: "AR Foundation x Casino Plus",
-      description:
-        "Honoring the stories of everyday Filipinos through a collaborative campaign celebrating resilience, generosity, and community service.",
-      image: "/images/projects/hero-for-all.jpg",
-      imageAlt: "Hero for All campaign backdrop honoring the stories of everyday Filipinos with AR Foundation",
-      accentColor: "sun",
     },
     {
       id: "fun-and-fundraising-2024",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SITE_CONTENT } from "@/data/siteContent";
 import { Footer } from "./Footer";
 import { HeroKindnessStage } from "./HeroKindnessStage";
 import { ImpactBuilder, type PledgeSelection } from "./ImpactBuilder";
@@ -14,6 +15,10 @@ import { WallOfHope } from "./WallOfHope";
 
 export function FoundationPageClient() {
   const [pledgeOpen, setPledgeOpen] = useState(false);
+  const [focusProject, setFocusProject] = useState<{
+    projectId: string;
+    nonce: number;
+  } | null>(null);
   const [pledgeSelection, setPledgeSelection] = useState<PledgeSelection>({
     amount: 1500,
     currency: "PHP",
@@ -29,13 +34,23 @@ export function FoundationPageClient() {
     setPledgeOpen(true);
   };
 
+  const handleHighlightLatestEvent = () => {
+    setFocusProject({
+      projectId: SITE_CONTENT.latestEvent.projectId,
+      nonce: Date.now(),
+    });
+  };
+
   return (
     <>
-      <Navbar onOpenPledge={handleOpenDefaultPledge} />
+      <Navbar
+        onOpenPledge={handleOpenDefaultPledge}
+        onHighlightLatestEvent={handleHighlightLatestEvent}
+      />
       <main>
         <HeroKindnessStage onOpenPledge={handleOpenDefaultPledge} />
         <StorySection />
-        <ProjectsCarousel />
+        <ProjectsCarousel focusRequest={focusProject} />
         <ProgramsShowcase />
         <ImpactBuilder onCommitPledge={handleCommitPledge} />
         <WallOfHope />

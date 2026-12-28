@@ -52,7 +52,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
 
   return (
     <section
-      className="relative min-h-[100svh] overflow-hidden pt-[108px] pb-16 sm:pt-[124px] sm:pb-24"
+      className="relative min-h-[100svh] overflow-hidden pt-[152px] pb-16 sm:pt-[168px] sm:pb-24"
       style={{
         background:
           "radial-gradient(circle at 18% 12%, rgba(252, 211, 77, 0.24), transparent 44%), radial-gradient(circle at 84% 18%, rgba(11, 123, 230, 0.14), transparent 46%), radial-gradient(circle at 52% 92%, rgba(229, 72, 66, 0.10), transparent 45%), #f8fbff",

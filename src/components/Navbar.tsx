@@ -1,16 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 
 interface NavbarProps {
   onOpenPledge: () => void;
+  onHighlightLatestEvent: () => void;
 }
 
-export function Navbar({ onOpenPledge }: NavbarProps) {
+export function Navbar({ onOpenPledge, onHighlightLatestEvent }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -37,8 +38,33 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
           ? "border-b border-[#dde8f3] bg-[#f8fbff]/92 shadow-[0_8px_24px_-16px_rgba(15,29,54,0.18)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
+      {/* Top Latest Event Headline Bar */}
+      <div
+        className="bg-[#0f1d36] text-white"
+        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+      >
+        <div className="mx-auto flex min-h-[42px] max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[0.875rem] leading-snug sm:px-8">
+          <span className="font-[family-name:var(--font-display)] font-bold text-[#fcd34d]">
+            {SITE_CONTENT.latestEvent.highlight}
+          </span>
+          <span className="hidden text-white/85 md:inline">
+            {SITE_CONTENT.latestEvent.summary}
+          </span>
+          <a
+            href="#projects"
+            onClick={() => {
+              setMenuOpen(false);
+              onHighlightLatestEvent();
+            }}
+            className="focus-ring inline-flex items-center gap-1 rounded-md font-semibold text-white underline decoration-[#fcd34d]/70 underline-offset-4 transition-colors duration-150 hover:text-[#fcd34d]"
+          >
+            <span>{SITE_CONTENT.latestEvent.ctaLabel}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
       <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a
           href="#"

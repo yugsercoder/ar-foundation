@@ -11,7 +11,11 @@ const ACCENT_LINE = {
   sun: "bg-[#f5b82e]",
 } as const;
 
-export function ProjectsCarousel() {
+interface ProjectsCarouselProps {
+  focusRequest?: { projectId: string; nonce: number } | null;
+}
+
+export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const lockTimerRef = useRef<number | null>(null);
   const isProgrammaticRef = useRef(false);
@@ -98,11 +102,19 @@ export function ProjectsCarousel() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!focusRequest) return;
+    const idx = projects.findIndex((p) => p.id === focusRequest.projectId);
+    if (idx >= 0) {
+      scrollToIndex(idx);
+    }
+  }, [focusRequest, projects, scrollToIndex]);
+
   return (
     <section
       id="projects"
       aria-label="AR Foundation projects"
-      className="scroll-mt-24 border-t border-[#dde8f3] bg-white py-20 sm:py-28"
+      className="scroll-mt-32 border-t border-[#dde8f3] bg-white py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
