@@ -8,7 +8,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { Sparkles } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
 import { getDb, isFirebaseConfigured } from "@/lib/firebase";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
@@ -34,7 +34,11 @@ const RIPPLE_COLORS = ["#0068d6", "#e54842", "#f7b924"];
 export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
   const [selectedId, setSelectedId] = useState<PillarId>("nourish");
   const [ripples, setRipples] = useState<Ripple[]>([]);
-  const [warmthCount, setWarmthCount] = useState(DEFAULT_WARMTH);
+  const [serverCount, setServerCount] = useState(DEFAULT_WARMTH);
+  const [pendingCount, setPendingCount] = useState(0);
+  const queueRef = useRef<Promise<void>>(Promise.resolve());
+
+  const warmthCount = serverCount + pendingCount;
 
   const activePillar =
     SITE_CONTENT.pillars.find((p) => p.id === selectedId) ??
@@ -51,7 +55,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           if (snap.exists()) {
             const val = snap.data().warmthRipples;
             if (typeof val === "number" && Number.isFinite(val)) {
-              setWarmthCount(val);
+              setServerCount(val);
             }
           }
         },
@@ -67,7 +71,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
       if (saved) {
         const parsed = Number.parseInt(saved, 10);
         if (Number.isFinite(parsed) && parsed >= DEFAULT_WARMTH) {
-          setWarmthCount(parsed);
+          setServerCount(parsed);
         }
       }
     } catch {
@@ -76,42 +80,55 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
   }, []);
 
   const recordWarmthRipple = useCallback(() => {
-    // Immediate optimistic update for zero latency
-    setWarmthCount((prev) => {
-      const next = prev + 1;
-      if (!isFirebaseConfigured) {
+    const db = getDb();
+    if (!db || !isFirebaseConfigured) {
+      setServerCount((prev) => {
+        const next = prev + 1;
         try {
           window.localStorage.setItem(WARMTH_STORAGE_KEY, String(next));
         } catch {
           // Ignore storage quota errors
         }
-      }
-      return next;
-    });
+        return next;
+      });
+      return;
+    }
 
-    const db = getDb();
-    if (!db) return;
+    // Add to pending immediately so displayed total (serverCount + pendingCount) never jumps back
+    setPendingCount((prev) => prev + 1);
 
     const statsRef = doc(db, "siteStats", "community");
-    void runTransaction(db, async (tx) => {
-      const snap = await tx.get(statsRef);
-      if (!snap.exists()) {
-        tx.set(statsRef, {
-          warmthRipples: DEFAULT_WARMTH + 1,
-          updatedAt: serverTimestamp(),
+    // Serialize writes one-by-one so rapid clicks never collide or overwrite each other
+    queueRef.current = queueRef.current.then(async () => {
+      try {
+        const nextVal = await runTransaction(db, async (tx) => {
+          const snap = await tx.get(statsRef);
+          if (!snap.exists()) {
+            const created = DEFAULT_WARMTH + 1;
+            tx.set(statsRef, {
+              warmthRipples: created,
+              updatedAt: serverTimestamp(),
+            });
+            return created;
+          }
+          const current =
+            typeof snap.data().warmthRipples === "number"
+              ? snap.data().warmthRipples
+              : DEFAULT_WARMTH;
+          const updated = current + 1;
+          tx.update(statsRef, {
+            warmthRipples: updated,
+            updatedAt: serverTimestamp(),
+          });
+          return updated;
         });
-      } else {
-        const current =
-          typeof snap.data().warmthRipples === "number"
-            ? snap.data().warmthRipples
-            : DEFAULT_WARMTH;
-        tx.update(statsRef, {
-          warmthRipples: current + 1,
-          updatedAt: serverTimestamp(),
-        });
+
+        setServerCount((prev) => Math.max(prev, nextVal));
+      } catch {
+        // Ignore transient network errors
+      } finally {
+        setPendingCount((prev) => Math.max(0, prev - 1));
       }
-    }).catch(() => {
-      // Ignore transient network errors; optimistic count stays smooth
     });
   }, []);
 
