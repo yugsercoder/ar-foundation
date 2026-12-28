@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Joyful community circle illustration">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="55%" stop-color="#eef7ff" />
+      <stop offset="100%" stop-color="#f8fbff" />
+    </linearGradient>
+    <linearGradient id="figBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22b0ff" />
+      <stop offset="100%" stop-color="#0b7be6" />
+    </linearGradient>
+    <linearGradient id="figCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b63" />
+      <stop offset="100%" stop-color="#e54842" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg2)" />
+  <!-- Golden sketched heart center -->
+  <path d="M450 485 C300 385 180 300 180 195 C180 128 232 82 296 82 C356 82 410 122 450 180 C490 122 544 82 604 82 C668 82 720 128 720 195 C720 300 600 385 450 485 Z" fill="#fcd34d" opacity="0.34" />
+  <path d="M450 485 C300 385 180 300 180 195 C180 128 232 82 296 82 C356 82 410 122 450 180 C490 122 544 82 604 82 C668 82 720 128 720 195 C720 300 600 385 450 485 Z" fill="none" stroke="#f5b82e" stroke-width="14" stroke-linecap="round" stroke-dasharray="26 16" />
+  <!-- Reaching blue figure (A motif) -->
+  <circle cx="322" cy="222" r="34" fill="url(#figBlue)" />
+  <path d="M250 440 C275 360 322 290 386 242 C412 315 432 390 426 462 C410 472 385 462 374 432 C362 400 345 385 312 406 C284 424 264 452 250 440 Z" fill="url(#figBlue)" />
+  <!-- Reaching coral figure (R motif) -->
+  <circle cx="585" cy="228" r="34" fill="url(#figCoral)" />
+  <path d="M492 248 C515 242 536 272 548 312 C578 302 622 294 654 316 C666 328 656 355 624 374 C578 400 540 425 508 462 C516 385 512 312 492 248 Z" fill="url(#figCoral)" />
+  <!-- Warm sunbeams -->
+  <circle cx="155" cy="128" r="14" fill="#f5b82e" opacity="0.7" />
+  <circle cx="748" cy="140" r="18" fill="#0b7be6" opacity="0.25" />
+  <circle cx="715" cy="465" r="22" fill="#e54842" opacity="0.2" />
+  <circle cx="178" cy="470" r="20" fill="#f5b82e" opacity="0.45" />
+</svg>

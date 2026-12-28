@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import { Footer } from "./Footer";
+import { HeroKindnessStage } from "./HeroKindnessStage";
+import { ImpactBuilder, type PledgeSelection } from "./ImpactBuilder";
+import { Navbar } from "./Navbar";
+import { PledgeDialog } from "./PledgeDialog";
+import { ProgramsShowcase } from "./ProgramsShowcase";
+import { StorySection } from "./StorySection";
+import { WallOfHope } from "./WallOfHope";
+
+export function FoundationPageClient() {
+  const [pledgeOpen, setPledgeOpen] = useState(false);
+  const [pledgeSelection, setPledgeSelection] = useState<PledgeSelection>({
+    amount: 1500,
+    currency: "PHP",
+    frequency: "monthly",
+  });
+
+  const handleOpenDefaultPledge = () => {
+    setPledgeOpen(true);
+  };
+
+  const handleCommitPledge = (selection: PledgeSelection) => {
+    setPledgeSelection(selection);
+    setPledgeOpen(true);
+  };
+
+  return (
+    <>
+      <Navbar onOpenPledge={handleOpenDefaultPledge} />
+      <main>
+        <HeroKindnessStage onOpenPledge={handleOpenDefaultPledge} />
+        <StorySection />
+        <ProgramsShowcase />
+        <ImpactBuilder onCommitPledge={handleCommitPledge} />
+        <WallOfHope />
+      </main>
+      <Footer onOpenPledge={handleOpenDefaultPledge} />
+      <PledgeDialog
+        open={pledgeOpen}
+        selection={pledgeSelection}
+        onClose={() => setPledgeOpen(false)}
+      />
+    </>
+  );
+}

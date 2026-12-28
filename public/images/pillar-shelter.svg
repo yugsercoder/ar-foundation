@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Warm sunlit community shelter illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef7ff" />
+      <stop offset="60%" stop-color="#fff8e1" />
+      <stop offset="100%" stop-color="#fff0ee" />
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f05a52" />
+      <stop offset="100%" stop-color="#e54842" />
+    </linearGradient>
+    <linearGradient id="blueFig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1fa8f4" />
+      <stop offset="100%" stop-color="#0b7be6" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#sky)" />
+  <circle cx="715" cy="145" r="78" fill="#fcd34d" opacity="0.55" />
+  <circle cx="715" cy="145" r="52" fill="#f5b82e" opacity="0.72" />
+  <path d="M0 470 Q240 420 460 460 T900 445 L900 600 L0 600 Z" fill="#dceefb" />
+  <path d="M0 515 Q320 480 620 520 T900 500 L900 600 L0 600 Z" fill="#c7e4fa" />
+  <!-- Hand-drawn heart aura behind the home -->
+  <path d="M450 475 C325 385 215 310 215 215 C215 155 262 115 318 115 C368 115 415 148 450 198 C485 148 532 115 582 115 C638 115 685 155 685 215 C685 310 575 385 450 475 Z" fill="none" stroke="#f5b82e" stroke-width="18" stroke-linecap="round" stroke-dasharray="28 18" opacity="0.45" />
+  <!-- Welcoming care home -->
+  <rect x="275" y="290" width="350" height="205" rx="22" fill="#ffffff" stroke="#d5e5f5" stroke-width="4" />
+  <path d="M235 305 L450 160 L665 305" fill="none" stroke="url(#roof)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Warm glowing windows -->
+  <rect x="318" y="340" width="84" height="72" rx="14" fill="#fff3c4" stroke="#f5b82e" stroke-width="3" />
+  <line x1="360" y1="340" x2="360" y2="412" stroke="#f5b82e" stroke-width="3" />
+  <line x1="318" y1="376" x2="402" y2="376" stroke="#f5b82e" stroke-width="3" />
+  <rect x="498" y="340" width="84" height="72" rx="14" fill="#fff3c4" stroke="#f5b82e" stroke-width="3" />
+  <line x1="540" y1="340" x2="540" y2="412" stroke="#f5b82e" stroke-width="3" />
+  <line x1="498" y1="376" x2="582" y2="376" stroke="#f5b82e" stroke-width="3" />
+  <!-- Open doorway -->
+  <path d="M418 495 L418 395 A32 32 0 0 1 482 395 L482 495 Z" fill="url(#blueFig)" />
+  <circle cx="468" cy="442" r="5" fill="#fcd34d" />
+  <!-- Potted plants -->
+  <ellipse cx="220" cy="488" rx="34" ry="26" fill="#0b7be6" opacity="0.22" />
+  <ellipse cx="685" cy="488" rx="38" ry="28" fill="#e54842" opacity="0.18" />
+</svg>
