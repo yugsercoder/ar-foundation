@@ -27,7 +27,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
     (index: number) => {
       const track = trackRef.current;
       if (!track) return;
-      const clamped = (index + projects.length) % projects.length;
+      const clamped = Math.min(projects.length - 1, Math.max(0, index));
       const slide = track.children[clamped] as HTMLElement | undefined;
       if (!slide) return;
 
@@ -131,17 +131,19 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
           <div className="flex items-center gap-2.5 self-start sm:self-end">
             <button
               type="button"
+              disabled={activeIndex === 0}
               onClick={() => scrollToIndex(activeIndex - 1)}
               aria-label="Previous project"
-              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95"
+              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color,opacity] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-[#0b1b36] disabled:active:scale-100"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
+              disabled={activeIndex === projects.length - 1}
               onClick={() => scrollToIndex(activeIndex + 1)}
               aria-label="Next project"
-              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95"
+              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color,opacity] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-[#0b1b36] disabled:active:scale-100"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
