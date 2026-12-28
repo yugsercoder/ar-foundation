@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
 interface Ripple {
@@ -77,7 +78,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <ScrollReveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.2vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0b1b36]">
@@ -203,7 +204,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

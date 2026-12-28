@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_LINE = {
   blue: "bg-[#0068d6]",
@@ -115,6 +116,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
       aria-label="AR Foundation projects"
       className="scroll-mt-28 bg-[#eef5fc] py-24 sm:py-32"
     >
+      <ScrollReveal>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
@@ -246,6 +248,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
           );
         })}
       </div>
+      </ScrollReveal>
     </section>
   );
 }

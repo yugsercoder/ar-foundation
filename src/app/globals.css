@@ -245,11 +245,11 @@ dialog.ar-dialog[open]::backdrop {
   }
 }
 
-/* Choreographed one-shot hero entrance (lead -> support) */
+/* Choreographed minimal one-shot hero entrance (Lead -> Support -> Stage) */
 @keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -265,13 +265,40 @@ dialog.ar-dialog[open]::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-lead {
-    animation: riseIn 520ms var(--ease-out) both;
+    animation: riseIn 420ms var(--ease-out) both;
   }
   .hero-support {
-    animation: riseIn 460ms var(--ease-out) 90ms both;
+    animation: riseIn 380ms var(--ease-out) 70ms both;
   }
   .hero-stage {
-    animation: riseIn 560ms var(--ease-out) 160ms both;
+    animation: riseIn 400ms var(--ease-out) 130ms both;
+  }
+}
+
+/* Minimal one-shot scroll reveal (one gentle glide per section, compositor-only) */
+.scroll-reveal {
+  transition:
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.scroll-reveal-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-hidden,
+  .scroll-reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

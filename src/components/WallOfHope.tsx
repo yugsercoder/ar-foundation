@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { ScrollReveal } from "./ScrollReveal";
 
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 
@@ -78,7 +79,7 @@ export function WallOfHope() {
       id="wishes"
       className="scroll-mt-28 bg-[#fffdf7] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
@@ -218,7 +219,7 @@ export function WallOfHope() {
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

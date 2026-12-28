@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
+import { ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_MAP = {
   blue: {
@@ -40,7 +41,7 @@ export function ProgramsShowcase() {
       id="programs"
       className="scroll-mt-28 bg-white py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
             Practical care built around everyday family needs
@@ -135,7 +136,7 @@ export function ProgramsShowcase() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

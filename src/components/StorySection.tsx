@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function StorySection() {
   return (
@@ -11,7 +12,7 @@ export function StorySection() {
           "radial-gradient(circle at 82% 24%, rgba(31, 168, 244, 0.22), transparent 46%), radial-gradient(circle at 14% 88%, rgba(247, 185, 36, 0.16), transparent 44%)",
       }}
     >
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <ScrollReveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
@@ -79,7 +80,7 @@ export function StorySection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { BookOpen, Car, HeartHandshake, Utensils } from "lucide-react";
 import { useState } from "react";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
 export type Currency = "PHP" | "USD";
@@ -89,7 +90,7 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
       id="impact"
       className="scroll-mt-28 bg-white py-12 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
           className="relative overflow-hidden rounded-[2.5rem] p-6 text-white shadow-[0_36px_80px_-28px_rgba(0,79,168,0.45)] sm:p-12"
           style={{
@@ -238,7 +239,7 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
