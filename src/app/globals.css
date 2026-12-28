@@ -741,3 +741,70 @@ button,
     animation: none;
   }
 }
+
+/* Mobile burger icon morph + smooth menu panel reveal (anchored to trigger) */
+.burger-line {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 150ms ease;
+}
+
+.burger-line-top {
+  transform: translateY(-6px);
+}
+
+.burger-line-mid {
+  transform: translateY(0);
+}
+
+.burger-line-bot {
+  transform: translateY(6px);
+}
+
+.burger-btn[data-open="true"] .burger-line-top {
+  transform: translateY(0) rotate(45deg);
+}
+
+.burger-btn[data-open="true"] .burger-line-mid {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+
+.burger-btn[data-open="true"] .burger-line-bot {
+  transform: translateY(0) rotate(-45deg);
+}
+
+.mobile-menu-panel {
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 180ms;
+}
+
+.mobile-menu-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-line {
+    transition: opacity 120ms ease;
+  }
+
+  .mobile-menu-panel,
+  .mobile-menu-panel[data-open="true"] {
+    transform: none;
+    transition: opacity 150ms ease, visibility 150ms;
+  }
+}

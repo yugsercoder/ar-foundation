@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SITE_CONTENT, type PageId } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
@@ -149,58 +148,65 @@ export function Navbar({
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-panel"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0b1b36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 md:hidden"
+          data-open={menuOpen}
+          className="burger-btn focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0b1b36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 md:hidden"
         >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <span
+            aria-hidden="true"
+            className="relative flex h-4 w-5 flex-col items-center justify-center"
+          >
+            <span className="burger-line burger-line-top absolute h-[2px] w-5 rounded-full bg-current" />
+            <span className="burger-line burger-line-mid absolute h-[2px] w-5 rounded-full bg-current" />
+            <span className="burger-line burger-line-bot absolute h-[2px] w-5 rounded-full bg-current" />
+          </span>
         </button>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="mobile-nav-panel"
-          aria-label="Mobile page navigation"
-          className="glass-chrome mx-auto mt-2.5 max-w-6xl rounded-3xl border border-white/80 p-4 shadow-[0_20px_48px_-16px_rgba(11,27,54,0.22)] md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {SITE_CONTENT.pageTabs.map((tab) => {
-              const isActive = activePage === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => {
-                    onNavigate(tab.id);
-                    setMenuOpen(false);
-                  }}
-                  className={`focus-ring flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[1.0625rem] font-bold transition-colors duration-150 active:bg-[#eef5fc] ${
-                    isActive
-                      ? "bg-[#e6f1fe] text-[#0068d6]"
-                      : "text-[#0b1b36]"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 rounded-full bg-[#0068d6]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <div className="mt-4 border-t border-[#d8e5f3] pt-4">
-            <GiveWithHeartButton
-              onClick={() => {
-                setMenuOpen(false);
-                onGoDonate();
-              }}
-              className="w-full"
-            />
-          </div>
-        </nav>
-      )}
+      <nav
+        id="mobile-nav-panel"
+        aria-label="Mobile page navigation"
+        aria-hidden={!menuOpen}
+        data-open={menuOpen}
+        className="mobile-menu-panel glass-chrome mx-auto mt-2.5 max-w-6xl rounded-3xl border border-white/80 p-4 shadow-[0_20px_48px_-16px_rgba(11,27,54,0.22)] md:hidden"
+      >
+        <div className="flex flex-col gap-1">
+          {SITE_CONTENT.pageTabs.map((tab) => {
+            const isActive = activePage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                tabIndex={menuOpen ? 0 : -1}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => {
+                  onNavigate(tab.id);
+                  setMenuOpen(false);
+                }}
+                className={`focus-ring flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-[1.0625rem] font-bold transition-colors duration-150 active:bg-[#eef5fc] ${
+                  isActive ? "bg-[#e6f1fe] text-[#0068d6]" : "text-[#0b1b36]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 rounded-full bg-[#0068d6]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-4 border-t border-[#d8e5f3] pt-4">
+          <GiveWithHeartButton
+            onClick={() => {
+              setMenuOpen(false);
+              onGoDonate();
+            }}
+            className="w-full"
+          />
+        </div>
+      </nav>
     </header>
   );
 }
