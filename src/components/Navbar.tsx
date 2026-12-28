@@ -8,11 +8,17 @@ import { GiveWithHeartButton } from "./GiveWithHeartButton";
 
 interface NavbarProps {
   activePage: PageId;
+  transitionNonce: number;
   onNavigate: (page: PageId) => void;
   onGoDonate: () => void;
 }
 
-export function Navbar({ activePage, onNavigate, onGoDonate }: NavbarProps) {
+export function Navbar({
+  activePage,
+  transitionNonce,
+  onNavigate,
+  onGoDonate,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -74,7 +80,12 @@ export function Navbar({ activePage, onNavigate, onGoDonate }: NavbarProps) {
           className="focus-ring flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full py-1 pr-2 text-left"
           aria-label="AR Foundation home"
         >
-          <span className="relative h-10 w-10 shrink-0">
+          <span
+            key={transitionNonce}
+            className={`relative h-10 w-10 shrink-0 ${
+              transitionNonce > 0 ? "arf-nav-logo-hop" : ""
+            }`}
+          >
             <Image
               src="/images/ar-foundation-mark.png"
               alt="AR Foundation emblem"

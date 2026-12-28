@@ -10,6 +10,7 @@ import { HeroKindnessStage } from "./HeroKindnessStage";
 import { LatestEventHero } from "./LatestEventHero";
 import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
+import { PageTransitionVeil } from "./PageTransitionVeil";
 import { ProjectsPageView } from "./ProjectsPageView";
 import { StorySection } from "./StorySection";
 import { WallOfHope } from "./WallOfHope";
@@ -38,6 +39,7 @@ function parseHashToPage(hash: string): PageId {
 export function FoundationPageClient() {
   const [activePage, setActivePage] = useState<PageId>("home");
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
+  const [transitionNonce, setTransitionNonce] = useState(0);
   const [focusProject, setFocusProject] = useState<{
     projectId: string;
     nonce: number;
@@ -58,9 +60,12 @@ export function FoundationPageClient() {
     const onHashChange = () => {
       const next = parseHashToPage(window.location.hash);
       setActivePage((prev) => {
-        setDirection(
-          PAGE_ORDER[next] >= PAGE_ORDER[prev] ? "forward" : "backward"
-        );
+        if (next !== prev) {
+          setDirection(
+            PAGE_ORDER[next] >= PAGE_ORDER[prev] ? "forward" : "backward"
+          );
+          setTransitionNonce((n) => n + 1);
+        }
         return next;
       });
     };
@@ -71,10 +76,15 @@ export function FoundationPageClient() {
 
   const navigateTo = useCallback(
     (nextPage: PageId, options?: { projectId?: string }) => {
-      setDirection(
-        PAGE_ORDER[nextPage] >= PAGE_ORDER[activePage] ? "forward" : "backward"
-      );
-      setActivePage(nextPage);
+      if (nextPage !== activePage) {
+        setDirection(
+          PAGE_ORDER[nextPage] >= PAGE_ORDER[activePage]
+            ? "forward"
+            : "backward"
+        );
+        setActivePage(nextPage);
+        setTransitionNonce((n) => n + 1);
+      }
 
       if (options?.projectId) {
         setFocusProject({ projectId: options.projectId, nonce: Date.now() });
@@ -121,6 +131,7 @@ export function FoundationPageClient() {
     <>
       <Navbar
         activePage={activePage}
+        transitionNonce={transitionNonce}
         onNavigate={(page) => navigateTo(page)}
         onGoDonate={handleGoDonate}
       />
@@ -164,6 +175,10 @@ export function FoundationPageClient() {
       <Footer
         onNavigate={(page) => navigateTo(page)}
         onGoDonate={handleGoDonate}
+      />
+      <PageTransitionVeil
+        transitionNonce={transitionNonce}
+        direction={direction}
       />
       <LogoBurstLayer />
     </>
