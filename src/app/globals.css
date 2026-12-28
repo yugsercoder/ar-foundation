@@ -306,26 +306,55 @@ dialog.ar-dialog[open]::backdrop {
   }
 }
 
-/* Interactive ripple pulse for kindness canvas feedback */
-@keyframes softExpand {
-  from {
-    opacity: 0.78;
-    transform: translate(-50%, -50%) scale(0.4);
-  }
-  to {
+/* Interactive AR Foundation warmth heart bloom on stage press */
+@keyframes warmthHeartBloom {
+  0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(2.1);
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(
+        calc(-50% + var(--heart-drift, 0px) * 0.25),
+        calc(-50% - 16px)
+      )
+      scale(1.12)
+      rotate(var(--heart-tilt, 8deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--heart-drift, 0px)),
+        calc(-50% - 72px)
+      )
+      scale(0.9)
+      rotate(calc(var(--heart-tilt, 8deg) * -0.5));
   }
 }
 
-.kindness-ripple {
-  animation: softExpand 1.3s var(--ease-out) forwards;
+@keyframes warmthHeartFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.warmth-heart-bloom {
+  will-change: transform, opacity;
+  animation: warmthHeartBloom 920ms var(--ease-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kindness-ripple {
-    animation: none;
-    opacity: 0;
+  .warmth-heart-bloom {
+    animation: warmthHeartFade 480ms ease-out forwards;
   }
 }
 

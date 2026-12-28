@@ -7,7 +7,7 @@ import {
   runTransaction,
   serverTimestamp,
 } from "firebase/firestore";
-import { Sparkles } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
 import { getDb, isFirebaseConfigured } from "@/lib/firebase";
@@ -16,11 +16,13 @@ import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
-interface Ripple {
+interface WarmthHeartBloom {
   id: number;
   x: number;
   y: number;
-  color: string;
+  size: number;
+  driftPx: number;
+  tiltDeg: number;
 }
 
 interface HeroKindnessStageProps {
@@ -29,11 +31,10 @@ interface HeroKindnessStageProps {
 
 const DEFAULT_WARMTH = 128;
 const WARMTH_STORAGE_KEY = "ar-foundation-warmth-v1";
-const RIPPLE_COLORS = ["#0068d6", "#e54842", "#f7b924"];
 
 export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
   const [selectedId, setSelectedId] = useState<PillarId>("nourish");
-  const [ripples, setRipples] = useState<Ripple[]>([]);
+  const [hearts, setHearts] = useState<WarmthHeartBloom[]>([]);
   const [serverCount, setServerCount] = useState(DEFAULT_WARMTH);
   const [pendingCount, setPendingCount] = useState(0);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
@@ -79,7 +80,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     }
   }, []);
 
-  const recordWarmthRipple = useCallback(() => {
+  const recordWarmthHeart = useCallback(() => {
     const db = getDb();
     if (!db || !isFirebaseConfigured) {
       setServerCount((prev) => {
@@ -98,7 +99,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     setPendingCount((prev) => prev + 1);
 
     const statsRef = doc(db, "siteStats", "community");
-    // Serialize writes one-by-one so rapid clicks never collide or overwrite each other
+    // Serialize writes one-by-one so rapid presses never collide or overwrite each other
     queueRef.current = queueRef.current.then(async () => {
       try {
         const nextVal = await runTransaction(db, async (tx) => {
@@ -132,8 +133,10 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     });
   }, []);
 
-  const handleCanvasTap = useCallback(
-    (event: React.MouseEvent<HTMLDivElement>) => {
+  // Respond on pointer-down (0ms latency) to bloom an AR Foundation warmth heart
+  const handleStagePress = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
       const target = event.target as HTMLElement;
       if (target.closest("button, a")) return;
 
@@ -141,17 +144,24 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
       const x = ((event.clientX - rect.left) / rect.width) * 100;
       const y = ((event.clientY - rect.top) / rect.height) * 100;
       const id = Date.now() + Math.random();
-      const color =
-        RIPPLE_COLORS[Math.floor(Math.random() * RIPPLE_COLORS.length)];
 
-      setRipples((prev) => [...prev.slice(-8), { id, x, y, color }]);
-      recordWarmthRipple();
+      const bloom: WarmthHeartBloom = {
+        id,
+        x,
+        y,
+        size: 38 + Math.round(Math.random() * 12),
+        driftPx: Math.round((Math.random() - 0.5) * 32),
+        tiltDeg: Math.round((Math.random() - 0.5) * 22),
+      };
+
+      setHearts((prev) => [...prev.slice(-10), bloom]);
+      recordWarmthHeart();
 
       window.setTimeout(() => {
-        setRipples((prev) => prev.filter((item) => item.id !== id));
-      }, 1350);
+        setHearts((prev) => prev.filter((item) => item.id !== id));
+      }, 980);
     },
-    [recordWarmthRipple]
+    [recordWarmthHeart]
   );
 
   return (
@@ -194,27 +204,40 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           </div>
         </div>
 
-        {/* Interactive Kindness Ripple Stage */}
+        {/* Interactive Warmth Heart Stage */}
         <div
-          onClick={handleCanvasTap}
+          onPointerDown={handleStagePress}
           onMouseDown={(e) => {
             if (e.detail > 1) e.preventDefault();
           }}
-          className="relative mt-12 select-none overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
+          className="relative mt-12 cursor-pointer select-none overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
         >
-          {/* Interactive ripples on tap/click */}
-          {ripples.map((ripple) => (
+          {/* Floating AR Foundation warmth hearts spawned directly at press coordinates */}
+          {hearts.map((heart) => (
             <span
-              key={ripple.id}
+              key={heart.id}
               aria-hidden="true"
-              className="kindness-ripple pointer-events-none absolute z-30 h-28 w-28 rounded-full"
-              style={{
-                left: `${ripple.x}%`,
-                top: `${ripple.y}%`,
-                border: `2.5px solid ${ripple.color}`,
-                backgroundColor: `${ripple.color}1c`,
-              }}
-            />
+              className="warmth-heart-bloom pointer-events-none absolute z-30 flex items-center justify-center"
+              style={
+                {
+                  left: `${heart.x}%`,
+                  top: `${heart.y}%`,
+                  width: `${heart.size}px`,
+                  height: `${heart.size}px`,
+                  "--heart-drift": `${heart.driftPx}px`,
+                  "--heart-tilt": `${heart.tiltDeg}deg`,
+                } as React.CSSProperties
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/ar-foundation-mark.png"
+                alt=""
+                width={heart.size}
+                height={heart.size}
+                className="h-full w-full object-contain drop-shadow-[0_8px_16px_rgba(247,185,36,0.45)]"
+              />
+            </span>
           ))}
 
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 pb-5">
@@ -233,20 +256,20 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
               type="button"
               onClick={(e) => {
                 triggerLogoBurst(e);
-                recordWarmthRipple();
+                recordWarmthHeart();
               }}
               className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fff3c4] px-4 py-2 text-[0.9375rem] font-semibold text-[#0b1b36] transition-[transform,background-color] duration-150 hover:bg-[#fde68a] active:scale-[0.97]"
-              aria-label="Send a ripple of warmth"
+              aria-label="Send a warmth heart"
             >
-              <Sparkles
-                className="h-4 w-4 shrink-0 text-[#b45309]"
+              <Heart
+                className="h-4 w-4 shrink-0 fill-[#e54842] text-[#e54842]"
                 aria-hidden="true"
               />
               <span className="tabular-nums font-bold">
                 {warmthCount.toLocaleString()}
               </span>
               <span className="font-normal text-[#455974]">
-                warmth ripples{" "}
+                warmth hearts{" "}
                 <span className="hidden sm:inline">(tap anywhere)</span>
               </span>
             </button>
