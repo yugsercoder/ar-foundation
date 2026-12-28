@@ -16,39 +16,49 @@ export function LatestEventHero({
   return (
     <section
       aria-label="Latest Event: Hero for All"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f8fbff] pt-[76px]"
+      className="relative overflow-hidden bg-[#f8fbff] pt-[76px] md:flex md:min-h-[calc(100svh)] md:items-center"
     >
-      {/* Full-bleed background photography with subject framed on the right */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Mobile: clean uncropped top image so text never covers the face */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef5fc] md:hidden">
         <Image
           src="/images/projects/hero-for-all.jpg"
           alt="Hero for All event featuring Richard R. Faulkerson Jr. and AR Foundation"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_center] sm:object-[68%_center]"
+          className="object-cover object-[72%_15%]"
         />
-        {/* Soft luminous left-side clearing so headline & copy stay crisp */}
+      </div>
+
+      {/*
+        Desktop full-bleed background photo:
+        - Adjust `object-[75%_18%]` to shift the photo:
+          First % = horizontal focal point (0% left, 50% center, 100% right)
+          Second % = vertical focal point (0% top, 50% middle, 100% bottom)
+        - Adjust the gradient stops below to widen or narrow the left text clearing.
+      */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[76px] hidden md:block">
+        <Image
+          src="/images/projects/hero-for-all.jpg"
+          alt="Hero for All event featuring Richard R. Faulkerson Jr. and AR Foundation"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[78%_18%]"
+        />
         <div
-          className="absolute inset-0 md:hidden"
+          className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(248,251,255,0.92) 0%, rgba(248,251,255,0.82) 52%, rgba(248,251,255,0.42) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 hidden md:block"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(248,251,255,0.98) 0%, rgba(248,251,255,0.94) 36%, rgba(248,251,255,0.72) 52%, rgba(248,251,255,0.12) 70%, rgba(248,251,255,0) 100%)",
+              "linear-gradient(90deg, rgba(248,251,255,0.98) 0%, rgba(248,251,255,0.94) 32%, rgba(248,251,255,0.72) 45%, rgba(248,251,255,0) 58%)",
           }}
         />
       </div>
 
-      {/* Left-aligned editorial headline block matching the reference */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="max-w-xl">
-          <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(3.1rem,6.8vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#0759ad]">
+      {/* Left-aligned editorial headline block */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:py-20">
+        <div className="max-w-lg">
+          <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.9rem,6.2vw,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#0759ad]">
             Hero for All
           </h1>
 
@@ -57,7 +67,7 @@ export function LatestEventHero({
             className="hero-support mt-6 h-[3px] w-14 rounded-full bg-[#0b7be6]"
           />
 
-          <p className="hero-support mt-6 max-w-[38ch] font-[family-name:var(--font-display)] text-[clamp(1.2rem,2.1vw,1.6rem)] font-bold leading-[1.35] tracking-[-0.015em] text-[#1f3b5c]">
+          <p className="hero-support mt-6 max-w-[34ch] font-[family-name:var(--font-display)] text-[clamp(1.15rem,1.95vw,1.5rem)] font-bold leading-[1.35] tracking-[-0.015em] text-[#1f3b5c]">
             Honoring the stories of everyday Filipinos through our latest community celebration with AR Foundation and Casino Plus.
           </p>
 
