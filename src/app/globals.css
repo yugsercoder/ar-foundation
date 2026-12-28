@@ -385,3 +385,14 @@ dialog.ar-dialog[open]::backdrop {
     transform: none;
   }
 }
+
+/* Native scroll-snap carousel track */
+.projects-carousel-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+
+.projects-carousel-track::-webkit-scrollbar {
+  display: none;
+}

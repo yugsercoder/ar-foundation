@@ -8,6 +8,7 @@ import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
 import { PledgeDialog } from "./PledgeDialog";
 import { ProgramsShowcase } from "./ProgramsShowcase";
+import { ProjectsCarousel } from "./ProjectsCarousel";
 import { StorySection } from "./StorySection";
 import { WallOfHope } from "./WallOfHope";
 
@@ -34,6 +35,7 @@ export function FoundationPageClient() {
       <main>
         <HeroKindnessStage onOpenPledge={handleOpenDefaultPledge} />
         <StorySection />
+        <ProjectsCarousel />
         <ProgramsShowcase />
         <ImpactBuilder onCommitPledge={handleCommitPledge} />
         <WallOfHope />

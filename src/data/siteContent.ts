@@ -22,6 +22,17 @@ export interface WishNote {
   tone: "blue" | "coral" | "sun";
 }
 
+export interface ProjectItem {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  accentColor: "blue" | "coral" | "sun";
+}
+
 export const SITE_CONTENT = {
   name: "AR Foundation",
   tagline: "Where every helping hand becomes a home.",
@@ -30,6 +41,7 @@ export const SITE_CONTENT = {
   primaryCta: "Give with heart",
   navLinks: [
     { label: "Our Story", href: "#story" },
+    { label: "Projects", href: "#projects" },
     { label: "Programs", href: "#programs" },
     { label: "Impact Builder", href: "#impact" },
     { label: "Wall of Hope", href: "#wishes" },
@@ -114,6 +126,52 @@ export const SITE_CONTENT = {
       accentColor: "blue",
     },
   ] satisfies PillarItem[],
+  projects: [
+    {
+      id: "arf-2026-general-assembly",
+      title: "ARF 2026 General Assembly",
+      date: "June 14, 2026",
+      location: "McDo Biñan Highway",
+      description:
+        "Scholars, youth beneficiaries, and founder Richard R. Faulkerson Jr. came together to reconnect, celebrate milestones, and share plans for the year ahead.",
+      image: "/images/projects/arf-2026-general-assembly.jpg",
+      imageAlt: "AR Foundation scholars and founder gathered together at the ARF 2026 General Assembly",
+      accentColor: "blue",
+    },
+    {
+      id: "hero-for-all",
+      title: "Hero for All",
+      date: "Community Partnership",
+      location: "AR Foundation x Casino Plus",
+      description:
+        "Honoring the stories of everyday Filipinos through a collaborative campaign celebrating resilience, generosity, and community service.",
+      image: "/images/projects/hero-for-all.jpg",
+      imageAlt: "Hero for All campaign backdrop honoring the stories of everyday Filipinos with AR Foundation",
+      accentColor: "sun",
+    },
+    {
+      id: "fun-and-fundraising-2024",
+      title: "Fun & Fundraising",
+      date: "December 20, 2024",
+      location: "AR Foundation Community Gathering",
+      description:
+        "A joyful year-end gathering bringing scholars, volunteers, and supporters together to raise funds and give thanks for a meaningful year of shared impact.",
+      image: "/images/projects/fun-and-fundraising-2024.jpg",
+      imageAlt: "AR Foundation team and scholars smiling together during the December 20, 2024 Fun & Fundraising event",
+      accentColor: "coral",
+    },
+    {
+      id: "forward-documentary-concert",
+      title: "Forward: Meet Richard R. Faulkerson Jr.",
+      date: "January 30, 2022",
+      location: "Benefit Documentary Concert",
+      description:
+        "An original documentary concert directed by Frank Lloyd Mamaril and produced by FLM Creatives and Productions Inc. for the benefit of The AR Foundation.",
+      image: "/images/projects/forward-documentary-concert.jpg",
+      imageAlt: "Forward documentary concert poster featuring Richard R. Faulkerson Jr. for the benefit of The AR Foundation",
+      accentColor: "blue",
+    },
+  ] satisfies ProjectItem[],
   initialWishes: [
     {
       id: "wish-1",
