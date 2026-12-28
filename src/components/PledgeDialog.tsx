@@ -96,7 +96,7 @@ export function PledgeDialog({ open, selection, onClose }: PledgeDialogProps) {
             id={titleId}
             className="font-[family-name:var(--font-display)] text-[1.5rem] font-bold leading-tight tracking-[-0.02em] text-[#0f1d36]"
           >
-            Give with heart to AR Foundation
+            Give with care to AR Foundation
           </h1>
           <button
             type="button"

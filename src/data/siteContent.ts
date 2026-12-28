@@ -48,7 +48,7 @@ export const SITE_CONTENT = {
   tagline: "Where every helping hand becomes a home.",
   heroSubtitle:
     "We walk alongside children and families through everyday nourishment, learning, safe shelter, and community care. [Placeholder mission copy]",
-  primaryCta: "Give with heart",
+  primaryCta: "Give with care",
   navLinks: [
     { label: "Our Story", href: "#story" },
     { label: "Projects", href: "#projects" },
