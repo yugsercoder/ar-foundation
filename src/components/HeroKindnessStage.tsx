@@ -96,7 +96,10 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         {/* Interactive Kindness Ripple Stage */}
         <div
           onClick={handleCanvasTap}
-          className="relative mt-12 overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
+          onMouseDown={(e) => {
+            if (e.detail > 1) e.preventDefault();
+          }}
+          className="relative mt-12 select-none overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
         >
           {/* Interactive ripples on tap/click */}
           {ripples.map((ripple) => (
