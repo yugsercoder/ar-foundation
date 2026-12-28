@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 
@@ -9,6 +10,16 @@ interface GiveWithHeartButtonProps {
   variant?: "blue" | "sun";
   size?: "sm" | "md" | "lg";
   className?: string;
+}
+
+interface FloatingBubble {
+  id: number;
+  leftPct: number;
+  size: number;
+  durationMs: number;
+  risePx: number;
+  swayPx: number;
+  spinDeg: number;
 }
 
 const SIZE_CLASSES = {
@@ -22,13 +33,8 @@ const VARIANT_CLASSES = {
   sun: "!bg-[#f7b924] !text-[#0b1b36] hover:!bg-[#fcd34d] !shadow-[0_10px_26px_-8px_rgba(247,185,36,0.48)]",
 } as const;
 
-const HOVER_BUBBLES = [
-  { left: "16%", size: 22, delay: "0s", drift: "-10px", tilt: "-10deg", duration: "1.65s" },
-  { left: "36%", size: 28, delay: "0.34s", drift: "8px", tilt: "8deg", duration: "1.85s" },
-  { left: "58%", size: 20, delay: "0.68s", drift: "-6px", tilt: "-6deg", duration: "1.55s" },
-  { left: "76%", size: 26, delay: "1.02s", drift: "12px", tilt: "10deg", duration: "1.8s" },
-  { left: "88%", size: 18, delay: "1.36s", drift: "6px", tilt: "-8deg", duration: "1.6s" },
-] as const;
+// Balanced horizontal lanes so bubbles never clump in one spot
+const LANES = [14, 78, 42, 88, 26, 64];
 
 export function GiveWithHeartButton({
   onClick,
@@ -36,33 +42,102 @@ export function GiveWithHeartButton({
   size = "md",
   className = "",
 }: GiveWithHeartButtonProps) {
+  const [bubbles, setBubbles] = useState<FloatingBubble[]>([]);
+  const intervalRef = useRef<number | null>(null);
+  const laneRef = useRef(0);
+  const timersRef = useRef<number[]>([]);
+
+  const spawnBubble = useCallback(() => {
+    const lane = LANES[laneRef.current % LANES.length];
+    laneRef.current += 1;
+
+    const id = Date.now() + Math.random();
+    const durationMs = 1550 + Math.round(Math.random() * 400);
+    const bubble: FloatingBubble = {
+      id,
+      leftPct: Math.min(92, Math.max(8, lane + (Math.random() - 0.5) * 10)),
+      size: 24 + Math.round(Math.random() * 10),
+      durationMs,
+      risePx: 64 + Math.round(Math.random() * 24),
+      swayPx: Math.round((Math.random() - 0.5) * 26),
+      spinDeg: Math.round((Math.random() - 0.5) * 18),
+    };
+
+    setBubbles((prev) => [...prev.slice(-10), bubble]);
+
+    const removeTimer = window.setTimeout(() => {
+      setBubbles((prev) => prev.filter((item) => item.id !== id));
+      timersRef.current = timersRef.current.filter((t) => t !== removeTimer);
+    }, durationMs + 60);
+
+    timersRef.current.push(removeTimer);
+  }, []);
+
+  const stopSpawning = useCallback(() => {
+    if (intervalRef.current !== null) {
+      window.clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
+
+  const startSpawning = useCallback(
+    (pointerType?: string) => {
+      if (typeof window === "undefined") return;
+      if (pointerType === "touch") return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        return;
+      }
+
+      stopSpawning();
+      // Immediate first bubble on hover for zero latency
+      spawnBubble();
+      const quickSecond = window.setTimeout(spawnBubble, 120);
+      timersRef.current.push(quickSecond);
+
+      intervalRef.current = window.setInterval(spawnBubble, 240);
+    },
+    [spawnBubble, stopSpawning]
+  );
+
+  useEffect(() => {
+    return () => {
+      stopSpawning();
+      timersRef.current.forEach((t) => window.clearTimeout(t));
+    };
+  }, [stopSpawning]);
+
   return (
     <button
       type="button"
+      onPointerEnter={(e) => startSpawning(e.pointerType)}
+      onPointerLeave={stopSpawning}
+      onFocus={() => startSpawning("keyboard")}
+      onBlur={stopSpawning}
       onClick={(e) => {
         triggerLogoBurst(e);
         onClick();
       }}
       className={`btn-primary give-heart-btn relative whitespace-nowrap ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`}
     >
-      {/* Continuous stream of floating transparent AR Foundation logo bubbles while hovered */}
+      {/* Self-completing glassy AR Foundation logo bubbles rising smoothly */}
       <span
         aria-hidden="true"
-        className="give-heart-bubbles pointer-events-none absolute inset-x-0 -top-2 h-0 overflow-visible"
+        className="pointer-events-none absolute inset-x-0 top-1 h-0 overflow-visible"
       >
-        {HOVER_BUBBLES.map((bubble, idx) => (
+        {bubbles.map((bubble) => (
           <span
-            key={idx}
-            className="give-heart-bubble absolute top-0"
+            key={bubble.id}
+            className="ar-bubble-orb absolute top-0 flex items-center justify-center rounded-full"
             style={
               {
-                left: bubble.left,
+                left: `${bubble.leftPct}%`,
                 width: `${bubble.size}px`,
                 height: `${bubble.size}px`,
-                animationDelay: bubble.delay,
-                animationDuration: bubble.duration,
-                "--bubble-drift": bubble.drift,
-                "--bubble-tilt": bubble.tilt,
+                animationDuration: `${bubble.durationMs}ms`,
+                "--bubble-rise": `-${bubble.risePx}px`,
+                "--bubble-sway": `${bubble.swayPx}px`,
+                "--bubble-spin": `${bubble.spinDeg}deg`,
               } as React.CSSProperties
             }
           >
@@ -72,13 +147,13 @@ export function GiveWithHeartButton({
               alt=""
               width={bubble.size}
               height={bubble.size}
-              className="h-full w-full object-contain drop-shadow-[0_4px_10px_rgba(11,27,54,0.22)]"
+              className="h-[74%] w-[74%] object-contain"
             />
           </span>
         ))}
       </span>
 
-      {/* Fixed-size icon slot: Heart at rest, clean transparent AR mark on hover (zero layout shift) */}
+      {/* Fixed-size icon slot: Heart at rest, clean transparent AR mark on hover */}
       <span
         aria-hidden="true"
         className="relative inline-flex h-6 w-6 shrink-0 items-center justify-center"
