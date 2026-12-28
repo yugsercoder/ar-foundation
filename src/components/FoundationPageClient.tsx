@@ -13,16 +13,23 @@ import { Navbar } from "./Navbar";
 import { ProjectsPageView } from "./ProjectsPageView";
 import { StorySection } from "./StorySection";
 import { WallOfHope } from "./WallOfHope";
+import { WallOfHopePageView } from "./WallOfHopePageView";
 
 const PAGE_ORDER: Record<PageId, number> = {
   home: 0,
   projects: 1,
-  donate: 2,
+  wishes: 2,
+  donate: 3,
 };
 
 function parseHashToPage(hash: string): PageId {
   const clean = hash.replace("#", "").toLowerCase();
-  if (clean === "projects" || clean === "donate" || clean === "home") {
+  if (
+    clean === "projects" ||
+    clean === "wishes" ||
+    clean === "donate" ||
+    clean === "home"
+  ) {
     return clean;
   }
   return "home";
@@ -41,7 +48,7 @@ export function FoundationPageClient() {
     frequency: "monthly",
   });
 
-  // Sync with browser URL hash (#home, #projects, #donate) for Back/Forward navigation
+  // Sync with browser URL hash (#home, #projects, #wishes, #donate) for Back/Forward navigation
   useEffect(() => {
     const initial = parseHashToPage(window.location.hash);
     if (initial !== "home") {
@@ -51,7 +58,9 @@ export function FoundationPageClient() {
     const onHashChange = () => {
       const next = parseHashToPage(window.location.hash);
       setActivePage((prev) => {
-        setDirection(PAGE_ORDER[next] >= PAGE_ORDER[prev] ? "forward" : "backward");
+        setDirection(
+          PAGE_ORDER[next] >= PAGE_ORDER[prev] ? "forward" : "backward"
+        );
         return next;
       });
     };
@@ -81,7 +90,8 @@ export function FoundationPageClient() {
         if (!options?.projectId) {
           window.scrollTo({
             top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
               ? "auto"
               : "smooth",
           });
@@ -130,7 +140,7 @@ export function FoundationPageClient() {
               onReadMoreProject={handleOpenProject}
               onViewAllProjects={() => navigateTo("projects")}
             />
-            <WallOfHope />
+            <WallOfHope onOpenWallPage={() => navigateTo("wishes")} />
           </>
         )}
 
@@ -140,6 +150,8 @@ export function FoundationPageClient() {
             onGoDonate={handleGoDonate}
           />
         )}
+
+        {activePage === "wishes" && <WallOfHopePageView />}
 
         {activePage === "donate" && (
           <DonatePageView

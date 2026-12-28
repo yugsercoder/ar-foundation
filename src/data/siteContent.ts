@@ -1,4 +1,4 @@
-export type PageId = "home" | "projects" | "donate";
+export type PageId = "home" | "projects" | "wishes" | "donate";
 export type PillarId = "nourish" | "learn" | "shelter" | "uplift";
 
 export interface PillarItem {
@@ -65,6 +65,7 @@ export const SITE_CONTENT = {
   pageTabs: [
     { id: "home" as const, label: "Home" },
     { id: "projects" as const, label: "Projects" },
+    { id: "wishes" as const, label: "Wall of Hope" },
     { id: "donate" as const, label: "Donate" },
   ],
   missionVision: {
