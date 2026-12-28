@@ -1,9 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import {
+  doc,
+  onSnapshot,
+  runTransaction,
+  serverTimestamp,
+} from "firebase/firestore";
 import { Sparkles } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
+import { getDb, isFirebaseConfigured } from "@/lib/firebase";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
@@ -20,16 +27,93 @@ interface HeroKindnessStageProps {
   onOpenPledge: () => void;
 }
 
+const DEFAULT_WARMTH = 128;
+const WARMTH_STORAGE_KEY = "ar-foundation-warmth-v1";
 const RIPPLE_COLORS = ["#0068d6", "#e54842", "#f7b924"];
 
 export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
   const [selectedId, setSelectedId] = useState<PillarId>("nourish");
   const [ripples, setRipples] = useState<Ripple[]>([]);
-  const [warmthCount, setWarmthCount] = useState(128);
+  const [warmthCount, setWarmthCount] = useState(DEFAULT_WARMTH);
 
   const activePillar =
     SITE_CONTENT.pillars.find((p) => p.id === selectedId) ??
     SITE_CONTENT.pillars[0];
+
+  // Hydrate from Firestore (real-time shared across all visitors) or localStorage fallback
+  useEffect(() => {
+    const db = getDb();
+    if (db) {
+      const statsRef = doc(db, "siteStats", "community");
+      const unsubscribe = onSnapshot(
+        statsRef,
+        (snap) => {
+          if (snap.exists()) {
+            const val = snap.data().warmthRipples;
+            if (typeof val === "number" && Number.isFinite(val)) {
+              setWarmthCount(val);
+            }
+          }
+        },
+        () => {
+          // Fallback silently to local count if Firestore rules/network are not yet active
+        }
+      );
+      return () => unsubscribe();
+    }
+
+    try {
+      const saved = window.localStorage.getItem(WARMTH_STORAGE_KEY);
+      if (saved) {
+        const parsed = Number.parseInt(saved, 10);
+        if (Number.isFinite(parsed) && parsed >= DEFAULT_WARMTH) {
+          setWarmthCount(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const recordWarmthRipple = useCallback(() => {
+    // Immediate optimistic update for zero latency
+    setWarmthCount((prev) => {
+      const next = prev + 1;
+      if (!isFirebaseConfigured) {
+        try {
+          window.localStorage.setItem(WARMTH_STORAGE_KEY, String(next));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      return next;
+    });
+
+    const db = getDb();
+    if (!db) return;
+
+    const statsRef = doc(db, "siteStats", "community");
+    void runTransaction(db, async (tx) => {
+      const snap = await tx.get(statsRef);
+      if (!snap.exists()) {
+        tx.set(statsRef, {
+          warmthRipples: DEFAULT_WARMTH + 1,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        const current =
+          typeof snap.data().warmthRipples === "number"
+            ? snap.data().warmthRipples
+            : DEFAULT_WARMTH;
+        tx.update(statsRef, {
+          warmthRipples: current + 1,
+          updatedAt: serverTimestamp(),
+        });
+      }
+    }).catch(() => {
+      // Ignore transient network errors; optimistic count stays smooth
+    });
+  }, []);
 
   const handleCanvasTap = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
@@ -44,13 +128,13 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         RIPPLE_COLORS[Math.floor(Math.random() * RIPPLE_COLORS.length)];
 
       setRipples((prev) => [...prev.slice(-8), { id, x, y, color }]);
-      setWarmthCount((count) => count + 1);
+      recordWarmthRipple();
 
       window.setTimeout(() => {
         setRipples((prev) => prev.filter((item) => item.id !== id));
       }, 1350);
     },
-    []
+    [recordWarmthRipple]
   );
 
   return (
@@ -132,7 +216,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
               type="button"
               onClick={(e) => {
                 triggerLogoBurst(e);
-                setWarmthCount((c) => c + 1);
+                recordWarmthRipple();
               }}
               className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fff3c4] px-4 py-2 text-[0.9375rem] font-semibold text-[#0b1b36] transition-[transform,background-color] duration-150 hover:bg-[#fde68a] active:scale-[0.97]"
               aria-label="Send a ripple of warmth"

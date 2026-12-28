@@ -1,9 +1,19 @@
 "use client";
 
+import {
+  addDoc,
+  collection,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+} from "firebase/firestore";
 import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
+import { getDb } from "@/lib/firebase";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -22,14 +32,66 @@ const NOTE_ROTATIONS = [
   "sm:-rotate-[0.7deg]",
 ];
 
+function isValidTone(value: unknown): value is WishNote["tone"] {
+  return value === "sun" || value === "blue" || value === "coral";
+}
+
 export function WallOfHope() {
   const [wishes, setWishes] = useState<WishNote[]>([...SITE_CONTENT.initialWishes]);
   const [author, setAuthor] = useState("");
   const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
   const [tone, setTone] = useState<WishNote["tone"]>("sun");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    const db = getDb();
+    if (db) {
+      const wishesQuery = query(
+        collection(db, "wishes"),
+        orderBy("createdAt", "desc"),
+        limit(24)
+      );
+
+      const unsubscribe = onSnapshot(
+        wishesQuery,
+        (snapshot) => {
+          const liveWishes: WishNote[] = snapshot.docs.map((docSnap) => {
+            const data = docSnap.data();
+            return {
+              id: docSnap.id,
+              author:
+                typeof data.author === "string" && data.author.trim()
+                  ? data.author
+                  : "A kind neighbor",
+              city:
+                typeof data.city === "string" && data.city.trim()
+                  ? data.city
+                  : "Community Friend",
+              message: typeof data.message === "string" ? data.message : "",
+              tone: isValidTone(data.tone) ? data.tone : "sun",
+            };
+          });
+
+          if (liveWishes.length >= 4) {
+            setWishes(liveWishes);
+          } else {
+            // Keep the wall warm and populated alongside starter wishes
+            setWishes([
+              ...liveWishes,
+              ...SITE_CONTENT.initialWishes.slice(0, 4 - liveWishes.length),
+            ]);
+          }
+        },
+        () => {
+          // Keep current wishes if Firestore is unreachable or rules aren't deployed yet
+        }
+      );
+
+      return () => unsubscribe();
+    }
+
+    // Fallback: browser localStorage when Firebase env vars aren't configured yet
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -43,18 +105,47 @@ export function WallOfHope() {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const cleanMessage = message.trim();
-    if (!cleanMessage) {
+    if (cleanMessage.length < 2) {
       toast.error("Please write a short note of encouragement first.");
       return;
     }
 
+    const cleanAuthor = author.trim() || "A kind neighbor";
+    const cleanCity = city.trim() || "Community Friend";
+
+    const db = getDb();
+    if (db) {
+      setSubmitting(true);
+      try {
+        await addDoc(collection(db, "wishes"), {
+          author: cleanAuthor,
+          city: cleanCity,
+          message: cleanMessage,
+          tone,
+          createdAt: serverTimestamp(),
+        });
+        setAuthor("");
+        setCity("");
+        setMessage("");
+        toast.success("Your note of hope is saved for the whole community.");
+      } catch {
+        toast.error(
+          "Could not save your note right now. Please check your connection and try again."
+        );
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    // Fallback: localStorage persistence when Firebase isn't configured yet
     const nextWish: WishNote = {
       id: `wish-${Date.now()}`,
-      author: author.trim() || "A kind neighbor",
-      city: city.trim() || "Community Friend",
+      author: cleanAuthor,
+      city: cleanCity,
       message: cleanMessage,
       tone,
     };
@@ -103,6 +194,7 @@ export function WallOfHope() {
                 <textarea
                   id="wish-message"
                   rows={3}
+                  minLength={2}
                   maxLength={220}
                   required
                   value={message}
@@ -183,15 +275,16 @@ export function WallOfHope() {
 
                 <button
                   type="submit"
+                  disabled={submitting}
                   onClick={(e) => {
-                    if (message.trim()) {
+                    if (message.trim().length >= 2) {
                       triggerLogoBurst(e);
                     }
                   }}
-                  className="btn-primary !py-2.5 !px-5"
+                  className="btn-primary !py-2.5 !px-5 disabled:opacity-65"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  Post note
+                  {submitting ? "Saving..." : "Post note"}
                 </button>
               </div>
             </form>

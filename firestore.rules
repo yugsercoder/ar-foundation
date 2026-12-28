@@ -1,0 +1,168 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following public data structures
+// for the AR Foundation website (no visitor authentication required for
+// public community interactions; moderation is performed via Firebase
+// Console / Admin SDK).
+//
+// Collection: siteStats
+// Document ID: community (single public document; all other IDs denied)
+// Fields:
+//   - warmthRipples: int (required, >= 128, <= 9007199254740991)
+//       Create must initialize to 129; update must strictly increment by +1.
+//   - updatedAt: timestamp (required, must equal request.time / serverTimestamp())
+//
+// Collection: wishes (Wall of Hope encouragement notes)
+// Document ID: {wishId} (1..128 chars)
+// Fields:
+//   - author: string (required, 1..40 chars, trimmed non-empty)
+//   - city: string (required, 1..40 chars, trimmed non-empty)
+//   - message: string (required, 2..220 chars, trimmed non-empty)
+//   - tone: string (required, enum: 'sun' | 'blue' | 'coral')
+//   - createdAt: timestamp (required, immutable, must equal request.time / serverTimestamp())
+//
+// Note: Neither collection stores PII (emails, phone numbers, addresses,
+// or private user records). All other collections and subcollections are
+// denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated (reserved for future private collections)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if authenticated user owns a user-scoped document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify uid field matches caller on create when present
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        (isAuthenticated() && request.resource.data.uid == request.auth.uid);
+    }
+
+    // Ensure uid field is not modified on update when present
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that a map contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that a map contains all required fields
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Enforce strict schema: exact set of required fields, no extraneous keys
+    function hasExactFields(data, fields) {
+      return hasOnlyAllowedFields(data, fields) && hasRequiredFields(data, fields);
+    }
+
+    // Validate string type, raw size bounds (DoS protection), and non-empty trimmed length
+    function isValidTrimmedString(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen &&
+        value.trim().size() >= minLen;
+    }
+
+    // Enforce server-generated timestamp (prevents backdating/future-dating)
+    function isServerTimestamp(value) {
+      return value is timestamp && value == request.time;
+    }
+
+    // Enforce bounded list queries to mitigate unbounded full-collection scraping
+    function isValidListQuery(maxLimit) {
+      return request.query.limit != null &&
+        request.query.limit is int &&
+        request.query.limit > 0 &&
+        request.query.limit <= maxLimit;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidCommunityStats(data) {
+      return hasExactFields(data, ['warmthRipples', 'updatedAt']) &&
+        data.warmthRipples is int &&
+        data.warmthRipples >= 128 &&
+        data.warmthRipples <= 9007199254740991 &&
+        isServerTimestamp(data.updatedAt);
+    }
+
+    function isValidWishTone(tone) {
+      return tone is string && tone in ['sun', 'blue', 'coral'];
+    }
+
+    function isValidWish(data) {
+      return hasExactFields(data, ['author', 'city', 'message', 'tone', 'createdAt']) &&
+        isValidTrimmedString(data.author, 1, 40) &&
+        isValidTrimmedString(data.city, 1, 40) &&
+        isValidTrimmedString(data.message, 2, 220) &&
+        isValidWishTone(data.tone) &&
+        isServerTimestamp(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Single public community stats document (no collection listing or sibling docs)
+    match /siteStats/community {
+      allow get: if true;
+      allow list: if false;
+
+      // Initial creation allowed only at baseline + 1 (129) with server timestamp
+      allow create: if isValidCommunityStats(request.resource.data) &&
+        request.resource.data.warmthRipples == 129;
+
+      // Updates allowed only as strict +1 integer increments with server timestamp
+      allow update: if isValidCommunityStats(request.resource.data) &&
+        resource.data.warmthRipples is int &&
+        resource.data.warmthRipples >= 128 &&
+        request.resource.data.warmthRipples == resource.data.warmthRipples + 1;
+
+      allow delete: if false;
+    }
+
+    // Wall of Hope public encouragement notes (append-only from clients)
+    match /wishes/{wishId} {
+      allow get: if true;
+      allow list: if isValidListQuery(50);
+
+      allow create: if wishId.size() >= 1 &&
+        wishId.size() <= 128 &&
+        isValidWish(request.resource.data);
+
+      // Immutable from public clients; moderate via Firebase Console / Admin SDK
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

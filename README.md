@@ -1,19 +1,27 @@
 # AR Foundation Website
 
-A friendly, interactive Next.js + Tailwind CSS v4 website for **AR Foundation**, ready for GitHub and one-click Vercel deployment.
+A friendly, interactive Next.js + Tailwind CSS v4 website for **AR Foundation**, ready for GitHub, Vercel, and real-time Cloud Firestore storage.
 
 ## Features
-- **Interactive Kindness Ripple Stage** — Visitors can tap/click anywhere on the hero canvas to send ripples of warmth and preview AR Foundation's four care programs.
-- **Interactive Impact Builder** — Live PHP/USD and Monthly/One-time slider showing tangible real-world outcomes (warm meals, school kits, clinic/school rides, family care packs).
-- **Interactive Wall of Hope** — Visitors can read and post their own notes of encouragement for children, caregivers, and volunteers.
-- **Accessible Pledge Modal** — Built with the native HTML `<dialog>` element, keyboard dismissal, and instant toast feedback.
+- **Latest Event Spotlight** — Full-bleed opening hero showcasing AR Foundation's latest event.
+- **Interactive Kindness Ripple Stage** — Tap anywhere to send ripples of warmth (saved live in Cloud Firestore across all visitors, with automatic `localStorage` fallback).
+- **AR Foundation Projects Carousel** — Native swipeable carousel with keyboard and arrow controls.
+- **Interactive Impact Builder** — Live PHP/USD and Monthly/One-time slider showing tangible real-world outcomes.
+- **Interactive Wall of Hope** — Visitors can read and post encouragement notes saved permanently in Cloud Firestore for the whole community.
 
 ## Editing Placeholder Content
-All placeholder text, program stories, initial wishes, and contact details live in a single file:
-
+All placeholder text, event highlights, project slides, and contact details live in:
 - `src/data/siteContent.ts`
 
-Replace images inside `public/images/` whenever you have your own organization photos.
+## Enabling Permanent Cloud Storage (Firebase Firestore)
+Without environment variables, **Warmth Ripples** and **Wall of Hope** automatically save in the visitor's browser `localStorage`. To save them permanently and share them live across all visitors worldwide:
+
+1. Go to [console.firebase.google.com](https://console.firebase.google.com) and click **Create a project**.
+2. In the left sidebar, open **Build → Firestore Database** → **Create database** (Standard edition, Production mode).
+3. Open the **Rules** tab in Firestore, paste the contents of `firestore.rules` from this repo, and click **Publish**.
+4. Go to **Project Settings (gear icon) → General → Your apps → Web (`</>`)**, register a web app, and copy the `firebaseConfig` values.
+5. For local testing, copy `.env.example` to `.env.local` and fill in the 6 `NEXT_PUBLIC_FIREBASE_*` values.
+6. For your live Vercel website, open **Vercel → Your Project → Settings → Environment Variables**, add the same 6 `NEXT_PUBLIC_FIREBASE_*` keys, and click **Redeploy**.
 
 ## Local Development
 ```bash
@@ -21,13 +29,3 @@ npm install
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000).
-
-## Upload to GitHub & Deploy to Vercel
-1. Create a new empty repository on GitHub (e.g. `ar-foundation`).
-2. Push this project:
-   ```bash
-   git remote add origin https://github.com/<your-username>/ar-foundation.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Go to [vercel.com/new](https://vercel.com/new), import your GitHub repository, and click **Deploy** (Next.js is auto-detected with zero extra configuration).
