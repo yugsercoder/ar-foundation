@@ -11,26 +11,30 @@ export function Footer({ onOpenPledge }: FooterProps) {
   return (
     <footer
       id="contact"
-      className="scroll-mt-24 border-t border-[#dde8f3] bg-[#0f1d36] text-white"
-      style={{ paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))" }}
+      className="relative scroll-mt-28 overflow-hidden bg-[#0b1b36] text-white"
+      style={{
+        paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))",
+        backgroundImage:
+          "radial-gradient(circle at 20% 0%, rgba(247, 185, 36, 0.16), transparent 40%), radial-gradient(circle at 85% 10%, rgba(31, 168, 244, 0.18), transparent 42%)",
+      }}
     >
-      <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-20">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-14 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-white">
+            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
               Ready to walk alongside a family with AR Foundation?
             </h2>
-            <p className="mt-3 text-[1.0625rem] text-[#c7d7eb]">
+            <p className="mt-4 text-[1.0625rem] text-[#c8d8ed]">
               Whether you give monthly, volunteer a Saturday morning, or share a word of encouragement, your reach matters.
             </p>
           </div>
-          <GiveWithHeartButton onClick={onOpenPledge} variant="sun" />
+          <GiveWithHeartButton onClick={onOpenPledge} variant="sun" size="lg" />
         </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white p-0.5">
+              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm">
                 <Image
                   src="/images/ar-foundation-logo.jpg"
                   alt="AR Foundation logo"
@@ -43,7 +47,7 @@ export function Footer({ onOpenPledge }: FooterProps) {
                 AR Foundation
               </span>
             </div>
-            <p className="mt-4 max-w-[40ch] text-[0.9375rem] text-[#c7d7eb]">
+            <p className="mt-4 max-w-[40ch] text-[0.9375rem] text-[#c8d8ed]">
               Placeholder footer summary: Replace this line with your official nonprofit registration details and mission statement.
             </p>
           </div>
@@ -52,17 +56,17 @@ export function Footer({ onOpenPledge }: FooterProps) {
             <h3 className="font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-white">
               Reach us
             </h3>
-            <ul className="mt-4 space-y-3 text-[0.9375rem] text-[#c7d7eb]">
+            <ul className="mt-4 space-y-3 text-[0.9375rem] text-[#c8d8ed]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#f5b82e]" aria-hidden="true" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#f7b924]" aria-hidden="true" />
                 <span>{SITE_CONTENT.contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#f5b82e]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#f7b924]" aria-hidden="true" />
                 <span>{SITE_CONTENT.contact.phone}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#f5b82e]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#f7b924]" aria-hidden="true" />
                 <a
                   href={`mailto:${SITE_CONTENT.contact.email}`}
                   className="underline-offset-4 hover:text-white hover:underline"
@@ -77,7 +81,7 @@ export function Footer({ onOpenPledge }: FooterProps) {
             <h3 className="font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-white">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-[#c7d7eb]">
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-[#c8d8ed]">
               {SITE_CONTENT.navLinks.map((link) => (
                 <li key={link.href}>
                   <a

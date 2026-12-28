@@ -6,9 +6,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
 
 const ACCENT_LINE = {
-  blue: "bg-[#0b7be6]",
+  blue: "bg-[#0068d6]",
   coral: "bg-[#e54842]",
-  sun: "bg-[#f5b82e]",
+  sun: "bg-[#f7b924]",
 } as const;
 
 interface ProjectsCarouselProps {
@@ -57,7 +57,6 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
     [projects.length]
   );
 
-  // Sync active dot with native horizontal scroll/swipe
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -114,15 +113,15 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
     <section
       id="projects"
       aria-label="AR Foundation projects"
-      className="scroll-mt-32 border-t border-[#dde8f3] bg-white py-20 sm:py-28"
+      className="scroll-mt-28 bg-[#eef5fc] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f1d36]">
+            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
               Moments and projects we have built together
             </h2>
-            <p className="mt-4 max-w-[58ch] text-[1.0625rem] text-[#4b5e78]">
+            <p className="mt-4 max-w-[58ch] text-[1.0625rem] text-[#455974]">
               Swipe or use the arrows to browse gatherings, benefit concerts, and community initiatives made possible by AR Foundation supporters.
             </p>
           </div>
@@ -132,7 +131,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
               type="button"
               onClick={() => scrollToIndex(activeIndex - 1)}
               aria-label="Previous project"
-              className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dde8f3] bg-white text-[#0f1d36] transition-[background-color,transform,border-color] duration-150 hover:border-[#0b7be6] hover:bg-[#eef5fc] active:scale-95"
+              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -140,7 +139,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
               type="button"
               onClick={() => scrollToIndex(activeIndex + 1)}
               aria-label="Next project"
-              className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dde8f3] bg-white text-[#0f1d36] transition-[background-color,transform,border-color] duration-150 hover:border-[#0b7be6] hover:bg-[#eef5fc] active:scale-95"
+              className="focus-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0b1b36] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,transform,color] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-95"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -148,7 +147,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
         </div>
       </div>
 
-      {/* Native scroll-snap carousel track */}
+      {/* Native scroll-snap carousel track with Apple-style depth scale */}
       <div
         ref={trackRef}
         tabIndex={0}
@@ -161,7 +160,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
             scrollToIndex(activeIndex - 1);
           }
         }}
-        className="projects-carousel-track focus-ring relative mx-auto mt-10 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:px-8"
+        className="projects-carousel-track focus-ring relative mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
       >
         {projects.map((project, index) => {
           const isActive = index === activeIndex;
@@ -171,50 +170,49 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
               onClick={() => {
                 if (!isActive) scrollToIndex(index);
               }}
-              className={`w-[88vw] max-w-[780px] shrink-0 snap-center overflow-hidden rounded-[2rem] border bg-[#f8fbff] transition-[border-color,box-shadow,opacity] duration-200 ${
+              className={`w-[88vw] max-w-[800px] shrink-0 snap-center overflow-hidden rounded-[2.25rem] bg-white transition-[transform,box-shadow,opacity] duration-300 ${
                 isActive
-                  ? "border-[#bfd9f2] shadow-[0_24px_56px_-26px_rgba(15,29,54,0.18)] opacity-100"
-                  : "cursor-pointer border-[#dde8f3] opacity-85 hover:opacity-100"
+                  ? "scale-100 opacity-100 shadow-[0_32px_68px_-26px_rgba(11,27,54,0.22)] ring-1 ring-[#cfe0f2]"
+                  : "cursor-pointer scale-[0.96] opacity-75 shadow-[0_14px_34px_-22px_rgba(11,27,54,0.12)] ring-1 ring-[#d8e5f3] hover:opacity-95"
               }`}
             >
-              {/* Full-frame showcase so posters and group photos never get cropped */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eaf2fa]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#dfecf8]">
                 <Image
                   src={project.image}
                   alt=""
                   aria-hidden="true"
                   fill
-                  sizes="(max-width: 768px) 88vw, 780px"
-                  className="scale-110 object-cover opacity-25 blur-xl"
+                  sizes="(max-width: 768px) 88vw, 800px"
+                  className="scale-110 object-cover opacity-30 blur-xl"
                 />
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
-                  sizes="(max-width: 768px) 88vw, 780px"
+                  sizes="(max-width: 768px) 88vw, 800px"
                   priority={index === 0}
-                  className="object-contain p-2 sm:p-3"
+                  className="object-contain p-2.5 sm:p-4"
                 />
               </div>
 
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-3 text-[0.9375rem] text-[#4b5e78]">
+              <div className="p-6 sm:p-9">
+                <div className="flex flex-wrap items-center gap-3 text-[0.9375rem] text-[#455974]">
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${ACCENT_LINE[project.accentColor]}`}
                     aria-hidden="true"
                   />
-                  <span className="font-semibold text-[#0f1d36]">
+                  <span className="font-bold text-[#0b1b36]">
                     {project.date}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{project.location}</span>
                 </div>
 
-                <h3 className="mt-2.5 font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.2] tracking-[-0.02em] text-[#0f1d36]">
+                <h3 className="mt-2.5 font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0b1b36]">
                   {project.title}
                 </h3>
 
-                <p className="mt-3 max-w-[60ch] text-[1.0625rem] text-[#4b5e78]">
+                <p className="mt-3 max-w-[60ch] text-[1.0625rem] text-[#455974]">
                   {project.description}
                 </p>
               </div>
@@ -223,11 +221,11 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
         })}
       </div>
 
-      {/* Dot indicators */}
+      {/* Synced progress dots */}
       <div
         role="tablist"
         aria-label="Choose a project slide"
-        className="mx-auto mt-6 flex max-w-6xl items-center justify-center gap-2.5 px-5"
+        className="mx-auto mt-4 flex max-w-6xl items-center justify-center gap-2.5 px-5"
       >
         {projects.map((project, index) => {
           const isActive = index === activeIndex;
@@ -241,8 +239,8 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
               onClick={() => scrollToIndex(index)}
               className={`focus-ring h-2.5 rounded-full transition-[width,background-color] duration-200 ${
                 isActive
-                  ? "w-8 bg-[#0b7be6]"
-                  : "w-2.5 bg-[#cdddec] hover:bg-[#99bce0]"
+                  ? "w-9 bg-[#0068d6]"
+                  : "w-2.5 bg-[#bfd4ea] hover:bg-[#8cb6e0]"
               }`}
             />
           );

@@ -14,6 +14,7 @@ interface SegmentedTabsProps<T extends string> {
   ariaLabel: string;
   roleType?: "tablist" | "radiogroup";
   size?: "sm" | "md";
+  theme?: "light" | "dark";
 }
 
 export function SegmentedTabs<T extends string>({
@@ -23,6 +24,7 @@ export function SegmentedTabs<T extends string>({
   ariaLabel,
   roleType = "tablist",
   size = "md",
+  theme = "light",
 }: SegmentedTabsProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -73,11 +75,21 @@ export function SegmentedTabs<T extends string>({
       ? "px-3.5 py-1.5 text-[0.9375rem]"
       : "px-3 py-1.5 text-[0.9375rem] sm:px-4 sm:py-2";
 
+  const trackBg = theme === "dark" ? "bg-white/15 ring-1 ring-white/15" : "bg-[#eef5fc]";
+  const inactiveText =
+    theme === "dark"
+      ? "text-white/80 hover:text-white"
+      : "text-[#455974] hover:text-[#0b1b36]";
+  const activeBg =
+    theme === "dark"
+      ? "bg-white shadow-[0_4px_14px_-2px_rgba(11,27,54,0.3)]"
+      : "bg-white shadow-[0_2px_10px_-2px_rgba(15,29,54,0.16)]";
+
   return (
     <div
       role={roleType}
       aria-label={ariaLabel}
-      className="inline-flex rounded-full bg-[#eef5fc] p-1"
+      className={`inline-flex rounded-full p-1 ${trackBg}`}
     >
       <div ref={containerRef} className="relative flex items-center">
         {/* Base interactive layer (inactive text color) */}
@@ -94,7 +106,7 @@ export function SegmentedTabs<T extends string>({
               aria-selected={roleType === "tablist" ? isSelected : undefined}
               aria-checked={roleType === "radiogroup" ? isSelected : undefined}
               onClick={() => onChange(opt.value)}
-              className={`focus-ring relative z-10 rounded-full font-semibold text-[#4b5e78] transition-colors duration-150 hover:text-[#0f1d36] active:scale-[0.97] ${padClass}`}
+              className={`focus-ring relative z-10 rounded-full font-semibold transition-colors duration-150 active:scale-[0.97] ${inactiveText} ${padClass}`}
             >
               {opt.label}
             </button>
@@ -104,7 +116,7 @@ export function SegmentedTabs<T extends string>({
         {/* Duplicated active layer revealed via clip-path so pill & text color glide in sync */}
         <div
           aria-hidden="true"
-          className={`segmented-active-copy pointer-events-none absolute inset-0 z-20 flex items-center rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(15,29,54,0.16)] ${
+          className={`segmented-active-copy pointer-events-none absolute inset-0 z-20 flex items-center rounded-full ${activeBg} ${
             ready ? "segmented-active-animated" : ""
           }`}
           style={{ clipPath: clipInset }}
@@ -112,7 +124,7 @@ export function SegmentedTabs<T extends string>({
           {options.map((opt) => (
             <span
               key={opt.value}
-              className={`rounded-full font-semibold text-[#0759ad] ${padClass}`}
+              className={`rounded-full font-semibold text-[#005ec4] ${padClass}`}
             >
               {opt.label}
             </span>

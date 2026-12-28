@@ -32,50 +32,52 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-200 ${
-        scrolled || menuOpen
-          ? "border-b border-[#dde8f3] bg-white/95 shadow-[0_8px_24px_-16px_rgba(15,29,54,0.14)] backdrop-blur-md"
-          : "border-b border-[#eef5fc] bg-white/90 backdrop-blur-sm"
-      }`}
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+      className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4"
+      style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
     >
-      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div
+        className={`glass-chrome mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 rounded-full px-4 transition-[box-shadow,border-color,background-color] duration-200 sm:px-6 ${
+          scrolled || menuOpen
+            ? "border border-white/80 shadow-[0_14px_38px_-14px_rgba(11,27,54,0.22)]"
+            : "border border-[#d8e5f3]/80 shadow-[0_8px_24px_-16px_rgba(11,27,54,0.12)]"
+        }`}
+      >
         <a
           href="#"
-          className="focus-ring flex items-center gap-3 rounded-xl py-1"
+          className="focus-ring flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full py-1 pr-2"
           aria-label="AR Foundation home"
         >
-          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-[#dde8f3]">
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm ring-1 ring-[#d8e5f3]">
             <Image
               src="/images/ar-foundation-logo.jpg"
               alt="AR Foundation emblem"
               fill
-              sizes="44px"
+              sizes="40px"
               priority
               className="object-contain"
             />
           </span>
-          <span className="font-[family-name:var(--font-display)] text-[1.25rem] font-extrabold tracking-[-0.03em] text-[#0f1d36]">
-            <span className="text-[#0b7be6]">AR</span> Foundation
+          <span className="font-[family-name:var(--font-display)] text-[1.18rem] font-extrabold tracking-[-0.03em] text-[#0b1b36]">
+            <span className="text-[#0068d6]">AR</span> Foundation
           </span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-2 xl:gap-4 lg:flex"
         >
           {SITE_CONTENT.navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="focus-ring rounded-lg px-1 py-1 text-[0.9375rem] font-medium text-[#4b5e78] transition-colors duration-150 hover:text-[#0f1d36]"
+              className="focus-ring whitespace-nowrap rounded-full px-3 py-1.5 text-[0.9375rem] font-semibold text-[#455974] transition-colors duration-150 hover:bg-[#eef5fc] hover:text-[#0b1b36]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden shrink-0 lg:block">
           <GiveWithHeartButton onClick={onOpenPledge} size="sm" />
         </div>
 
@@ -85,9 +87,9 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-panel"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#0f1d36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 lg:hidden"
+          className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0b1b36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 lg:hidden"
         >
-          {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
@@ -95,7 +97,7 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
         <nav
           id="mobile-nav-panel"
           aria-label="Mobile navigation"
-          className="border-t border-[#dde8f3] bg-[#f8fbff] px-5 pb-6 pt-4 lg:hidden"
+          className="glass-chrome mx-auto mt-2.5 max-w-6xl rounded-3xl border border-white/80 p-4 shadow-[0_20px_48px_-16px_rgba(11,27,54,0.22)] lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {SITE_CONTENT.navLinks.map((link) => (
@@ -103,13 +105,13 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="focus-ring rounded-xl px-3 py-3 text-[1.0625rem] font-medium text-[#0f1d36] transition-colors duration-150 active:bg-[#eef5fc]"
+                className="focus-ring rounded-2xl px-4 py-3 text-[1.0625rem] font-semibold text-[#0b1b36] transition-colors duration-150 active:bg-[#eef5fc]"
               >
                 {link.label}
               </a>
             ))}
           </div>
-          <div className="mt-4 pt-3 border-t border-[#dde8f3]">
+          <div className="mt-4 border-t border-[#d8e5f3] pt-4">
             <GiveWithHeartButton
               onClick={() => {
                 setMenuOpen(false);

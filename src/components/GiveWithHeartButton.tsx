@@ -35,7 +35,7 @@ export function GiveWithHeartButton({
         triggerLogoBurst(e);
         onClick();
       }}
-      className={`btn-primary give-heart-btn relative ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`btn-primary give-heart-btn relative whitespace-nowrap ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {/* Floating AR Foundation emblem badge that peeks up on desktop hover */}
       <span

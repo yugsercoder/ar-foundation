@@ -19,7 +19,7 @@ interface HeroKindnessStageProps {
   onOpenPledge: () => void;
 }
 
-const RIPPLE_COLORS = ["#0b7be6", "#e54842", "#f5b82e"];
+const RIPPLE_COLORS = ["#0068d6", "#e54842", "#f7b924"];
 
 export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
   const [selectedId, setSelectedId] = useState<PillarId>("nourish");
@@ -39,37 +39,55 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
       const x = ((event.clientX - rect.left) / rect.width) * 100;
       const y = ((event.clientY - rect.top) / rect.height) * 100;
       const id = Date.now() + Math.random();
-      const color = RIPPLE_COLORS[Math.floor(Math.random() * RIPPLE_COLORS.length)];
+      const color =
+        RIPPLE_COLORS[Math.floor(Math.random() * RIPPLE_COLORS.length)];
 
-      setRipples((prev) => [...prev.slice(-7), { id, x, y, color }]);
+      setRipples((prev) => [...prev.slice(-8), { id, x, y, color }]);
       setWarmthCount((count) => count + 1);
 
       window.setTimeout(() => {
         setRipples((prev) => prev.filter((item) => item.id !== id));
-      }, 1400);
+      }, 1350);
     },
     []
   );
 
   return (
     <section
-      className="relative overflow-hidden border-t border-[#dde8f3] py-20 sm:py-28"
+      className="relative overflow-hidden py-24 sm:py-32"
       style={{
         background:
-          "radial-gradient(circle at 18% 12%, rgba(252, 211, 77, 0.24), transparent 44%), radial-gradient(circle at 84% 18%, rgba(11, 123, 230, 0.14), transparent 46%), radial-gradient(circle at 52% 92%, rgba(229, 72, 66, 0.10), transparent 45%), #f8fbff",
+          "radial-gradient(circle at 12% 18%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 88% 82%, rgba(229, 72, 66, 0.12), transparent 48%), #fff9eb",
       }}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0f1d36]">
-            {SITE_CONTENT.tagline}
-          </h2>
+      {/* Large subtle hand-sketched AR heart background motif */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 520"
+        className="pointer-events-none absolute -right-24 top-8 h-[420px] w-[520px] opacity-[0.14]"
+        fill="none"
+      >
+        <path
+          d="M400 470C270 375 130 295 130 185C130 112 188 60 258 60C320 60 368 100 400 156C432 100 480 60 542 60C612 60 670 112 670 185C670 295 530 375 400 470Z"
+          stroke="#f59e0b"
+          strokeWidth="22"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray="34 22"
+        />
+      </svg>
 
-          <p className="mx-auto mt-5 max-w-[54ch] text-[1.0625rem] leading-[1.65] text-[#4b5e78]">
-            {SITE_CONTENT.heroSubtitle}
-          </p>
-
-          <div className="mt-7 flex justify-center">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.2vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0b1b36]">
+              {SITE_CONTENT.tagline}
+            </h2>
+            <p className="mt-4 max-w-[56ch] text-[1.0625rem] leading-[1.65] text-[#455974]">
+              {SITE_CONTENT.heroSubtitle}
+            </p>
+          </div>
+          <div className="flex lg:col-span-4 lg:justify-end">
             <GiveWithHeartButton onClick={onOpenPledge} size="lg" />
           </div>
         </div>
@@ -77,41 +95,24 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         {/* Interactive Kindness Ripple Stage */}
         <div
           onClick={handleCanvasTap}
-          className="hero-stage relative mt-12 overflow-hidden rounded-[2rem] border border-[#dde8f3] bg-white/90 p-5 shadow-[0_24px_60px_-24px_rgba(15,29,54,0.14)] backdrop-blur-sm sm:mt-14 sm:p-8"
+          className="relative mt-12 overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
         >
-          {/* Subtle hand-drawn golden heart watermark inspired by the AR logo */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 320"
-            className="pointer-events-none absolute -right-14 -top-10 h-72 w-72 opacity-[0.14]"
-            fill="none"
-          >
-            <path
-              d="M300 285C210 218 112 162 112 96C112 52 146 22 190 22C232 22 268 48 300 88C332 48 368 22 410 22C454 22 488 52 488 96C488 162 390 218 300 285Z"
-              stroke="#f5b82e"
-              strokeWidth="16"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="24 14"
-            />
-          </svg>
-
           {/* Interactive ripples on tap/click */}
           {ripples.map((ripple) => (
             <span
               key={ripple.id}
               aria-hidden="true"
-              className="kindness-ripple pointer-events-none absolute z-10 h-24 w-24 rounded-full"
+              className="kindness-ripple pointer-events-none absolute z-30 h-28 w-28 rounded-full"
               style={{
                 left: `${ripple.x}%`,
                 top: `${ripple.y}%`,
-                border: `2px solid ${ripple.color}`,
-                backgroundColor: `${ripple.color}18`,
+                border: `2.5px solid ${ripple.color}`,
+                backgroundColor: `${ripple.color}1c`,
               }}
             />
           ))}
 
-          <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-[#eef5fc] pb-5">
+          <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 pb-5">
             <SegmentedTabs
               ariaLabel="Preview AR Foundation care areas"
               roleType="tablist"
@@ -129,13 +130,18 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
                 triggerLogoBurst(e);
                 setWarmthCount((c) => c + 1);
               }}
-              className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fffbeb] px-3.5 py-2 text-[0.9375rem] font-semibold text-[#0f1d36] ring-1 ring-[#f5b82e]/40 transition-[transform,background-color] duration-150 hover:bg-[#fef3c7] active:scale-[0.97] sm:px-4"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-[#fff3c4] px-4 py-2 text-[0.9375rem] font-semibold text-[#0b1b36] transition-[transform,background-color] duration-150 hover:bg-[#fde68a] active:scale-[0.97]"
               aria-label="Send a ripple of warmth"
             >
-              <Sparkles className="h-4 w-4 shrink-0 text-[#d97706]" aria-hidden="true" />
-              <span className="tabular-nums">{warmthCount.toLocaleString()}</span>
-              <span className="font-normal text-[#4b5e78]">
-                warmth ripples sent{" "}
+              <Sparkles
+                className="h-4 w-4 shrink-0 text-[#b45309]"
+                aria-hidden="true"
+              />
+              <span className="tabular-nums font-bold">
+                {warmthCount.toLocaleString()}
+              </span>
+              <span className="font-normal text-[#455974]">
+                warmth ripples{" "}
                 <span className="hidden sm:inline">(tap anywhere)</span>
               </span>
             </button>
@@ -143,9 +149,9 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
 
           <div
             key={activePillar.id}
-            className="stage-swap relative z-20 mt-6 grid items-center gap-7 lg:grid-cols-12"
+            className="stage-swap relative z-20 grid items-stretch gap-6 lg:grid-cols-12"
           >
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#eef5fc] lg:col-span-7">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] bg-[#eef5fc] lg:col-span-7">
               <Image
                 src={activePillar.image}
                 alt={activePillar.imageAlt}
@@ -154,21 +160,49 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
                 priority={activePillar.id === "nourish"}
                 className="object-cover"
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                style={{
+                  background:
+                    "linear-gradient(180deg, transparent 0%, rgba(11,27,54,0.45) 100%)",
+                }}
+              />
+              <p className="pointer-events-none absolute bottom-4 left-5 right-5 font-[family-name:var(--font-display)] text-[0.9375rem] font-semibold text-white">
+                {activePillar.focusLabel}
+              </p>
             </div>
 
-            <div className="flex flex-col justify-center lg:col-span-5">
-              <h3 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f1d36]">
-                {activePillar.title}
-              </h3>
-              <p className="mt-3 text-[1.0625rem] text-[#4b5e78]">
-                {activePillar.summary}
-              </p>
-              <p className="mt-4 border-l-2 border-[#f5b82e] pl-4 text-[0.9375rem] italic text-[#0f1d36]">
-                &ldquo;{activePillar.quote}&rdquo;
-              </p>
-              <p className="mt-2 pl-4 text-[0.9375rem] text-[#4b5e78]">
-                {activePillar.quoteAuthor}
-              </p>
+            <div className="flex flex-col justify-between rounded-[1.5rem] bg-[#f8fbff] p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl font-[family-name:var(--font-display)] text-[1rem] font-extrabold text-white ${
+                      activePillar.letter === "A"
+                        ? "bg-[#0068d6]"
+                        : "bg-[#e54842]"
+                    }`}
+                  >
+                    {activePillar.letter}
+                  </span>
+                  <h3 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-none tracking-[-0.025em] text-[#0b1b36]">
+                    {activePillar.title}
+                  </h3>
+                </div>
+
+                <p className="mt-4 text-[1.0625rem] text-[#455974]">
+                  {activePillar.summary}
+                </p>
+              </div>
+
+              <blockquote className="mt-6 rounded-2xl bg-white p-5 shadow-[0_8px_24px_-16px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3]/70">
+                <p className="text-[0.9375rem] font-medium italic leading-relaxed text-[#0b1b36]">
+                  &ldquo;{activePillar.quote}&rdquo;
+                </p>
+                <footer className="mt-2.5 text-[0.9375rem] text-[#455974]">
+                  {activePillar.quoteAuthor}
+                </footer>
+              </blockquote>
             </div>
           </div>
         </div>

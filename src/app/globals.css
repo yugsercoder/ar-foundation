@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette derived directly from the AR Foundation emblem */
+  /* Bold, friendly palette derived directly from the AR Foundation emblem */
   --surface-page: #f8fbff;
   --surface-card: #ffffff;
   --surface-soft: #eef5fc;
-  --surface-warm: #fffbeb;
+  --surface-sun: #fff9eb;
+  --surface-navy: #0b1b36;
   --surface-coral-soft: #fff3f2;
-  --ink-primary: #0f1d36;
-  --ink-muted: #4b5e78;
-  --brand-blue: #0b7be6;
-  --brand-blue-deep: #0759ad;
+  --ink-primary: #0b1b36;
+  --ink-muted: #455974;
+  --brand-blue: #0068d6;
+  --brand-blue-deep: #004fa8;
+  --brand-sky: #1fa8f4;
   --brand-coral: #e54842;
-  --brand-sun: #f5b82e;
-  --border-subtle: #dde8f3;
+  --brand-sun: #f7b924;
+  --border-subtle: #d8e5f3;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 2.8vw, 2.4rem);
+  --text-heading: clamp(1.85rem, 3vw, 2.65rem);
   --text-body: 1.0625rem;
   --text-sm: 0.9375rem;
 
-  /* Motion tokens */
+  /* Motion tokens (Emil Kowalski & Apple fluid standards) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -53,7 +55,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display), system-ui, -apple-system, sans-serif;
-  color: var(--ink-primary);
+  font-optical-sizing: auto;
 }
 
 /* Mobile-native input & control hygiene */
@@ -78,7 +80,22 @@ button,
   -webkit-touch-callout: none;
 }
 
-/* Tactile press feedback on all buttons */
+/* Apple-inspired translucent floating material */
+.glass-chrome {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass-chrome {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Tactile press feedback on primary buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -93,10 +110,10 @@ button,
   padding: 0.875rem 1.75rem;
   cursor: pointer;
   transition:
-    transform 150ms var(--ease-out),
+    transform 140ms var(--ease-out),
     background-color 180ms ease,
     box-shadow 180ms var(--ease-out);
-  box-shadow: 0 8px 24px -8px rgba(11, 123, 230, 0.45);
+  box-shadow: 0 10px 26px -8px rgba(0, 104, 214, 0.45);
 }
 
 .btn-primary:active {
@@ -106,7 +123,7 @@ button,
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
     background-color: var(--brand-blue-deep);
-    box-shadow: 0 12px 28px -8px rgba(7, 89, 173, 0.5);
+    box-shadow: 0 14px 30px -8px rgba(0, 79, 168, 0.52);
   }
 }
 
@@ -116,14 +133,14 @@ button,
   outline-offset: 3px;
 }
 
-/* Custom range slider for the Impact Builder */
+/* Custom range slider for the Cobalt Impact Builder */
 .impact-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 10px;
   border-radius: 9999px;
-  background: var(--surface-soft);
+  background: rgba(255, 255, 255, 0.24);
   outline: none;
   cursor: pointer;
 }
@@ -131,28 +148,28 @@ button,
 .impact-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
-  background: var(--brand-blue);
+  background: #f7b924;
   border: 4px solid #ffffff;
-  box-shadow: 0 4px 14px rgba(11, 123, 230, 0.4);
+  box-shadow: 0 6px 18px rgba(11, 27, 54, 0.35);
   cursor: grab;
-  transition: transform 150ms var(--ease-out), background-color 150ms ease;
+  transition: transform 140ms var(--ease-out), background-color 150ms ease;
 }
 
 .impact-slider::-webkit-slider-thumb:active {
   cursor: grabbing;
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 .impact-slider::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
-  background: var(--brand-blue);
+  background: #f7b924;
   border: 4px solid #ffffff;
-  box-shadow: 0 4px 14px rgba(11, 123, 230, 0.4);
+  box-shadow: 0 6px 18px rgba(11, 27, 54, 0.35);
   cursor: grab;
 }
 
@@ -161,13 +178,13 @@ dialog.ar-dialog {
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
+  border-radius: 1.75rem;
   background: var(--surface-card);
   color: var(--ink-primary);
   width: min(92vw, 520px);
   max-height: 88dvh;
   overflow-y: auto;
-  box-shadow: 0 28px 60px -16px rgba(15, 29, 54, 0.25);
+  box-shadow: 0 32px 72px -18px rgba(11, 27, 54, 0.32);
   opacity: 0;
   transform: scale(0.95) translateY(8px);
   transition:
@@ -194,15 +211,15 @@ dialog.ar-dialog:modal {
 }
 
 dialog.ar-dialog::backdrop {
-  background: rgba(15, 29, 54, 0.42);
-  backdrop-filter: blur(4px);
+  background: rgba(11, 27, 54, 0.48);
+  backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
   opacity: 0;
   transition:
     opacity 200ms var(--ease-out),
-    display 200ms allow-discrete,
-    overlay 200ms allow-discrete;
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
 dialog.ar-dialog[open]::backdrop {
@@ -258,20 +275,20 @@ dialog.ar-dialog[open]::backdrop {
   }
 }
 
-/* Interactive ripple pulse for canvas feedback */
+/* Interactive ripple pulse for kindness canvas feedback */
 @keyframes softExpand {
   from {
-    opacity: 0.72;
-    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.4);
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.85);
+    transform: translate(-50%, -50%) scale(2.1);
   }
 }
 
 .kindness-ripple {
-  animation: softExpand 1.35s var(--ease-out) forwards;
+  animation: softExpand 1.3s var(--ease-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -397,7 +414,7 @@ dialog.ar-dialog[open]::backdrop {
   display: none;
 }
 
-/* Clip-path sliding segmented tab indicator (compositor-only, synced text + pill) */
+/* Clip-path sliding segmented tab indicator */
 .segmented-active-animated {
   transition: clip-path 240ms var(--ease-in-out);
 }
@@ -450,5 +467,26 @@ dialog.ar-dialog[open]::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .impact-bar-fill {
     transition: none;
+  }
+}
+
+/* Wall of Hope stationery note cards: tactile settle on desktop hover */
+.wish-note-card {
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wish-note-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 20px 38px -18px rgba(11, 27, 54, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-note-card {
+    transform: none !important;
+    transition: box-shadow 160ms ease;
   }
 }

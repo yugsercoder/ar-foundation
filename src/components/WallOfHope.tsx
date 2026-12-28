@@ -9,10 +9,17 @@ import { triggerLogoBurst } from "./LogoBurstLayer";
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 
 const TONE_SURFACE: Record<WishNote["tone"], string> = {
-  sun: "bg-[#fffbeb] border-[#f5b82e]/35",
-  blue: "bg-[#eef5fc] border-[#0b7be6]/20",
-  coral: "bg-[#fff3f2] border-[#e54842]/20",
+  sun: "bg-[#fff6d6] ring-[#f7b924]/45",
+  blue: "bg-[#e7f3ff] ring-[#0068d6]/25",
+  coral: "bg-[#ffeceb] ring-[#e54842]/25",
 };
+
+const NOTE_ROTATIONS = [
+  "sm:-rotate-[0.9deg]",
+  "sm:rotate-[0.8deg]",
+  "sm:rotate-[0.6deg]",
+  "sm:-rotate-[0.7deg]",
+];
 
 export function WallOfHope() {
   const [wishes, setWishes] = useState<WishNote[]>([...SITE_CONTENT.initialWishes]);
@@ -69,26 +76,26 @@ export function WallOfHope() {
   return (
     <section
       id="wishes"
-      className="scroll-mt-24 border-t border-[#dde8f3] bg-white py-20 sm:py-28"
+      className="scroll-mt-28 bg-[#fffdf7] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f1d36]">
+            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
               Leave a note of encouragement
             </h2>
-            <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-[#4b5e78]">
+            <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-[#455974]">
               Words of warmth matter just as much as supplies. Pin a message for the children, parents, and volunteers of AR Foundation.
             </p>
 
             <form
               onSubmit={handleSubmit}
-              className="mt-8 space-y-4 rounded-3xl border border-[#dde8f3] bg-[#f8fbff] p-6"
+              className="mt-8 space-y-4 rounded-[2rem] bg-white p-6 shadow-[0_22px_50px_-24px_rgba(11,27,54,0.14)] ring-1 ring-[#e6dfd0]"
             >
               <div>
                 <label
                   htmlFor="wish-message"
-                  className="block text-[0.9375rem] font-semibold text-[#0f1d36]"
+                  className="block text-[0.9375rem] font-bold text-[#0b1b36]"
                 >
                   Your message
                 </label>
@@ -100,7 +107,7 @@ export function WallOfHope() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write something encouraging for a child or caregiver..."
-                  className="focus-ring mt-2 w-full rounded-2xl border border-[#dde8f3] bg-white px-4 py-3 text-[#0f1d36] placeholder:text-[#4b5e78]/70"
+                  className="focus-ring mt-2 w-full rounded-2xl border border-[#d8e5f3] bg-[#f8fbff] px-4 py-3 text-[#0b1b36] placeholder:text-[#455974]/70"
                 />
               </div>
 
@@ -108,7 +115,7 @@ export function WallOfHope() {
                 <div>
                   <label
                     htmlFor="wish-author"
-                    className="block text-[0.9375rem] font-semibold text-[#0f1d36]"
+                    className="block text-[0.9375rem] font-bold text-[#0b1b36]"
                   >
                     Your name
                   </label>
@@ -119,13 +126,13 @@ export function WallOfHope() {
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
                     placeholder="Optional"
-                    className="focus-ring mt-1.5 w-full rounded-xl border border-[#dde8f3] bg-white px-3.5 py-2.5 text-[#0f1d36] placeholder:text-[#4b5e78]/70"
+                    className="focus-ring mt-1.5 w-full rounded-xl border border-[#d8e5f3] bg-[#f8fbff] px-3.5 py-2.5 text-[#0b1b36] placeholder:text-[#455974]/70"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="wish-city"
-                    className="block text-[0.9375rem] font-semibold text-[#0f1d36]"
+                    className="block text-[0.9375rem] font-bold text-[#0b1b36]"
                   >
                     City
                   </label>
@@ -136,7 +143,7 @@ export function WallOfHope() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Optional"
-                    className="focus-ring mt-1.5 w-full rounded-xl border border-[#dde8f3] bg-white px-3.5 py-2.5 text-[#0f1d36] placeholder:text-[#4b5e78]/70"
+                    className="focus-ring mt-1.5 w-full rounded-xl border border-[#d8e5f3] bg-[#f8fbff] px-3.5 py-2.5 text-[#0b1b36] placeholder:text-[#455974]/70"
                   />
                 </div>
               </div>
@@ -145,14 +152,16 @@ export function WallOfHope() {
                 <div
                   role="radiogroup"
                   aria-label="Note paper color"
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2.5"
                 >
-                  <span className="text-[0.9375rem] text-[#4b5e78]">Color</span>
+                  <span className="text-[0.9375rem] font-medium text-[#455974]">
+                    Paper
+                  </span>
                   {(
                     [
-                      { id: "sun", bg: "bg-[#fcd34d]", label: "Sunlit yellow" },
-                      { id: "blue", bg: "bg-[#60a5fa]", label: "Sky blue" },
-                      { id: "coral", bg: "bg-[#f87171]", label: "Warm coral" },
+                      { id: "sun", bg: "bg-[#f7b924]", label: "Sunlit yellow" },
+                      { id: "blue", bg: "bg-[#3b9eff]", label: "Sky blue" },
+                      { id: "coral", bg: "bg-[#f26660]", label: "Warm coral" },
                     ] as const
                   ).map((swatch) => (
                     <button
@@ -162,9 +171,9 @@ export function WallOfHope() {
                       aria-checked={tone === swatch.id}
                       aria-label={swatch.label}
                       onClick={() => setTone(swatch.id)}
-                      className={`focus-ring h-7 w-7 rounded-full ${swatch.bg} transition-transform duration-150 ${
+                      className={`focus-ring h-7 w-7 rounded-full ${swatch.bg} transition-transform duration-150 active:scale-90 ${
                         tone === swatch.id
-                          ? "scale-110 ring-2 ring-[#0f1d36] ring-offset-2"
+                          ? "scale-110 ring-2 ring-[#0b1b36] ring-offset-2"
                           : "opacity-75 hover:opacity-100"
                       }`}
                     />
@@ -187,18 +196,20 @@ export function WallOfHope() {
             </form>
           </div>
 
-          <div className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-7">
-            {wishes.map((wish) => (
+          <div className="grid content-start gap-5 sm:grid-cols-2 lg:col-span-7">
+            {wishes.map((wish, idx) => (
               <article
                 key={wish.id}
-                className={`rounded-3xl border p-6 ${TONE_SURFACE[wish.tone]}`}
+                className={`wish-note-card rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                  TONE_SURFACE[wish.tone]
+                } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
               >
-                <p className="text-[1.0625rem] leading-[1.6] text-[#0f1d36]">
+                <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
                   &ldquo;{wish.message}&rdquo;
                 </p>
-                <p className="mt-4 text-[0.9375rem] font-semibold text-[#0f1d36]">
+                <p className="mt-5 text-[0.9375rem] font-bold text-[#0b1b36]">
                   {wish.author}
-                  <span className="font-normal text-[#4b5e78]">
+                  <span className="font-normal text-[#455974]">
                     {" "}
                     · {wish.city}
                   </span>
