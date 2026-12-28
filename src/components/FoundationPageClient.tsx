@@ -5,6 +5,7 @@ import { SITE_CONTENT } from "@/data/siteContent";
 import { Footer } from "./Footer";
 import { HeroKindnessStage } from "./HeroKindnessStage";
 import { ImpactBuilder, type PledgeSelection } from "./ImpactBuilder";
+import { LatestEventHero } from "./LatestEventHero";
 import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
 import { PledgeDialog } from "./PledgeDialog";
@@ -43,11 +44,12 @@ export function FoundationPageClient() {
 
   return (
     <>
-      <Navbar
-        onOpenPledge={handleOpenDefaultPledge}
-        onHighlightLatestEvent={handleHighlightLatestEvent}
-      />
+      <Navbar onOpenPledge={handleOpenDefaultPledge} />
       <main>
+        <LatestEventHero
+          onOpenPledge={handleOpenDefaultPledge}
+          onViewEvent={handleHighlightLatestEvent}
+        />
         <HeroKindnessStage onOpenPledge={handleOpenDefaultPledge} />
         <StorySection />
         <ProjectsCarousel focusRequest={focusProject} />

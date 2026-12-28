@@ -52,7 +52,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
 
   return (
     <section
-      className="relative min-h-[100svh] overflow-hidden pt-[152px] pb-16 sm:pt-[168px] sm:pb-24"
+      className="relative overflow-hidden border-t border-[#dde8f3] py-20 sm:py-28"
       style={{
         background:
           "radial-gradient(circle at 18% 12%, rgba(252, 211, 77, 0.24), transparent 44%), radial-gradient(circle at 84% 18%, rgba(11, 123, 230, 0.14), transparent 46%), radial-gradient(circle at 52% 92%, rgba(229, 72, 66, 0.10), transparent 45%), #f8fbff",
@@ -60,15 +60,15 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.6rem,6.4vw,5.15rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0f1d36]">
+          <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0f1d36]">
             {SITE_CONTENT.tagline}
-          </h1>
+          </h2>
 
-          <p className="hero-support mx-auto mt-6 max-w-[54ch] text-[1.0625rem] leading-[1.65] text-[#4b5e78]">
+          <p className="mx-auto mt-5 max-w-[54ch] text-[1.0625rem] leading-[1.65] text-[#4b5e78]">
             {SITE_CONTENT.heroSubtitle}
           </p>
 
-          <div className="hero-support mt-8 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <GiveWithHeartButton onClick={onOpenPledge} size="lg" />
           </div>
         </div>
@@ -168,9 +168,9 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
             </div>
 
             <div className="flex flex-col justify-center lg:col-span-5">
-              <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f1d36]">
+              <h3 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f1d36]">
                 {activePillar.title}
-              </h2>
+              </h3>
               <p className="mt-3 text-[1.0625rem] text-[#4b5e78]">
                 {activePillar.summary}
               </p>
