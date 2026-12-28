@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  /* Font families loaded via Google Fonts in layout.tsx */
+  --font-display: "Plus Jakarta Sans";
+  --font-body: "DM Sans";
+
   /* Bold, friendly palette derived directly from the AR Foundation emblem */
   --surface-page: #f8fbff;
   --surface-card: #ffffff;
