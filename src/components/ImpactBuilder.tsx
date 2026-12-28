@@ -1,84 +1,69 @@
 "use client";
 
 import { BookOpen, Car, HeartHandshake, Utensils } from "lucide-react";
-import { useState } from "react";
+import {
+  CURRENCY_CONFIG,
+  calculateImpact,
+  formatPledgeAmount,
+  type Currency,
+  type Frequency,
+  type PledgeSelection,
+} from "@/lib/impact";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
-export type Currency = "PHP" | "USD";
-export type Frequency = "monthly" | "once";
-
-export interface PledgeSelection {
-  amount: number;
-  currency: Currency;
-  frequency: Frequency;
-}
+export type { Currency, Frequency, PledgeSelection };
 
 interface ImpactBuilderProps {
+  selection: PledgeSelection;
+  onChangeSelection: (next: PledgeSelection) => void;
   onCommitPledge: (selection: PledgeSelection) => void;
 }
 
-const CURRENCY_CONFIG: Record<
-  Currency,
-  {
-    symbol: string;
-    min: number;
-    max: number;
-    step: number;
-    defaultVal: number;
-    usdRate: number;
-  }
-> = {
-  PHP: { symbol: "₱", min: 250, max: 15000, step: 250, defaultVal: 1500, usdRate: 56 },
-  USD: { symbol: "$", min: 10, max: 300, step: 5, defaultVal: 30, usdRate: 1 },
-};
-
-export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
-  const [currency, setCurrency] = useState<Currency>("PHP");
-  const [frequency, setFrequency] = useState<Frequency>("monthly");
-  const [amount, setAmount] = useState<number>(CURRENCY_CONFIG.PHP.defaultVal);
-
+export function ImpactBuilder({
+  selection,
+  onChangeSelection,
+  onCommitPledge,
+}: ImpactBuilderProps) {
+  const { amount, currency, frequency } = selection;
   const cfg = CURRENCY_CONFIG[currency];
-  const usdEquivalent = amount / cfg.usdRate;
+  const impact = calculateImpact(amount, currency);
+  const formattedAmount = formatPledgeAmount(amount, currency);
 
-  const warmMeals = Math.max(2, Math.round(usdEquivalent * 4.2));
-  const schoolKits = Math.max(1, Math.round(usdEquivalent / 9));
-  const transitRides = Math.max(1, Math.round(usdEquivalent / 6));
-  const carePacks = Math.max(1, Math.round(usdEquivalent / 14));
-
-  const switchCurrency = (next: Currency) => {
-    setCurrency(next);
-    setAmount(CURRENCY_CONFIG[next].defaultVal);
+  const switchCurrency = (nextCurrency: Currency) => {
+    onChangeSelection({
+      ...selection,
+      currency: nextCurrency,
+      amount: CURRENCY_CONFIG[nextCurrency].defaultVal,
+    });
   };
-
-  const formattedAmount = `${cfg.symbol}${amount.toLocaleString()}`;
 
   const metrics = [
     {
       label: "Warm meals shared",
-      value: warmMeals,
+      value: impact.warmMeals,
       maxRef: 1100,
       color: "bg-[#f7b924]",
       icon: Utensils,
     },
     {
       label: "School & art kits",
-      value: schoolKits,
+      value: impact.schoolKits,
       maxRef: 34,
       color: "bg-[#60c5ff]",
       icon: BookOpen,
     },
     {
       label: "Safe clinic or school rides",
-      value: transitRides,
+      value: impact.transitRides,
       maxRef: 50,
       color: "bg-[#ff746e]",
       icon: Car,
     },
     {
       label: "Family care packs",
-      value: carePacks,
+      value: impact.carePacks,
       maxRef: 22,
       color: "bg-white",
       icon: HeartHandshake,
@@ -86,10 +71,7 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
   ];
 
   return (
-    <section
-      id="impact"
-      className="scroll-mt-28 bg-white py-12 sm:py-20"
-    >
+    <section id="impact" className="scroll-mt-28 bg-white py-12 sm:py-20">
       <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
           className="relative overflow-hidden rounded-[2.5rem] p-6 text-white shadow-[0_36px_80px_-28px_rgba(0,79,168,0.45)] sm:p-12"
@@ -118,7 +100,9 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
                     size="sm"
                     theme="dark"
                     value={frequency}
-                    onChange={setFrequency}
+                    onChange={(nextFreq) =>
+                      onChangeSelection({ ...selection, frequency: nextFreq })
+                    }
                     options={[
                       { value: "monthly", label: "Monthly" },
                       { value: "once", label: "One-time" },
@@ -163,7 +147,12 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
                       max={cfg.max}
                       step={cfg.step}
                       value={amount}
-                      onChange={(e) => setAmount(Number(e.target.value))}
+                      onChange={(e) =>
+                        onChangeSelection({
+                          ...selection,
+                          amount: Number(e.target.value),
+                        })
+                      }
                       className="impact-slider"
                     />
                     <div className="mt-2.5 flex justify-between text-[0.9375rem] text-[#dbeafe] tabular-nums">
@@ -185,7 +174,7 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
                   type="button"
                   onClick={(e) => {
                     triggerLogoBurst(e);
-                    onCommitPledge({ amount, currency, frequency });
+                    onCommitPledge(selection);
                   }}
                   className="btn-primary w-full !bg-[#f7b924] !text-[#0b1b36] !shadow-[0_14px_30px_-8px_rgba(11,27,54,0.4)] hover:!bg-[#fcd34d]"
                 >

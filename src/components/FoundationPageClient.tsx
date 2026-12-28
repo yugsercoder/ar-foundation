@@ -54,13 +54,18 @@ export function FoundationPageClient() {
         <StorySection />
         <ProjectsCarousel focusRequest={focusProject} />
         <ProgramsShowcase />
-        <ImpactBuilder onCommitPledge={handleCommitPledge} />
+        <ImpactBuilder
+          selection={pledgeSelection}
+          onChangeSelection={setPledgeSelection}
+          onCommitPledge={handleCommitPledge}
+        />
         <WallOfHope />
       </main>
       <Footer onOpenPledge={handleOpenDefaultPledge} />
       <PledgeDialog
         open={pledgeOpen}
         selection={pledgeSelection}
+        onChangeSelection={setPledgeSelection}
         onClose={() => setPledgeOpen(false)}
       />
       <LogoBurstLayer />
