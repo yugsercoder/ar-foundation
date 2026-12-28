@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { Compass, HeartHandshake } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { ScrollReveal } from "./ScrollReveal";
 
 export function StorySection() {
+  const { missionVision } = SITE_CONTENT;
+
   return (
     <section
       id="story"
@@ -16,23 +19,51 @@ export function StorySection() {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-              {SITE_CONTENT.story.heading}
+              {missionVision.heading}
             </h2>
 
-            <div className="mt-7 space-y-5 text-[1.0625rem] leading-[1.7] text-[#c8d8ed]">
-              {SITE_CONTENT.story.paragraphs.map((paragraph, index) => (
-                <p key={index} className="max-w-[58ch]">
-                  {paragraph}
+            <p className="mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.7] text-[#c8d8ed]">
+              {missionVision.storyParagraph}
+            </p>
+
+            {/* Mission & Vision side-by-side panels */}
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1fa8f4]/20 text-[#60c5ff]">
+                    <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
+                    {missionVision.missionTitle}
+                  </h3>
+                </div>
+                <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
+                  {missionVision.missionBody}
                 </p>
-              ))}
+              </div>
+
+              <div className="rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f7b924]/20 text-[#fcd34d]">
+                    <Compass className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
+                    {missionVision.visionTitle}
+                  </h3>
+                </div>
+                <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
+                  {missionVision.visionBody}
+                </p>
+              </div>
             </div>
 
-            <div className="mt-10 grid gap-8 border-t border-white/15 pt-9 sm:grid-cols-2">
-              {SITE_CONTENT.story.principles.map((item) => (
+            {/* A & R Core Principles */}
+            <div className="mt-9 grid gap-7 border-t border-white/15 pt-8 sm:grid-cols-2">
+              {missionVision.principles.map((item) => (
                 <div key={item.letter}>
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl font-[family-name:var(--font-display)] text-[1.1rem] font-extrabold text-white shadow-lg ${
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl font-[family-name:var(--font-display)] text-[1.05rem] font-extrabold text-white shadow-lg ${
                         item.letter === "A"
                           ? "bg-[#1fa8f4] shadow-[#1fa8f4]/30"
                           : "bg-[#e54842] shadow-[#e54842]/30"
@@ -44,7 +75,7 @@ export function StorySection() {
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#c8d8ed]">
+                  <p className="mt-3 text-[0.9375rem] leading-[1.65] text-[#c8d8ed]">
                     {item.description}
                   </p>
                 </div>
@@ -54,7 +85,6 @@ export function StorySection() {
 
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md">
-              {/* Soft sunlit halo behind the emblem showcase */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 rounded-[2.75rem] opacity-55 blur-2xl"

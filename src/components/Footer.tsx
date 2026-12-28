@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { SITE_CONTENT } from "@/data/siteContent";
+import { SITE_CONTENT, type PageId } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 
 interface FooterProps {
-  onOpenPledge: () => void;
+  onNavigate: (page: PageId) => void;
+  onGoDonate: () => void;
 }
 
-export function Footer({ onOpenPledge }: FooterProps) {
+export function Footer({ onNavigate, onGoDonate }: FooterProps) {
   return (
     <footer
       id="contact"
@@ -25,10 +26,10 @@ export function Footer({ onOpenPledge }: FooterProps) {
               Ready to walk alongside a family with AR Foundation?
             </h2>
             <p className="mt-4 text-[1.0625rem] text-[#c8d8ed]">
-              Whether you give monthly, volunteer a Saturday morning, or share a word of encouragement, your reach matters.
+              Scan to donate, explore our projects, or share a word of encouragement. Every act of care matters.
             </p>
           </div>
-          <GiveWithHeartButton onClick={onOpenPledge} variant="sun" size="lg" />
+          <GiveWithHeartButton onClick={onGoDonate} variant="sun" size="lg" />
         </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
@@ -79,17 +80,18 @@ export function Footer({ onOpenPledge }: FooterProps) {
 
           <div className="lg:col-span-3">
             <h3 className="font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-white">
-              Explore
+              Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-[#c8d8ed]">
-              {SITE_CONTENT.navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+              {SITE_CONTENT.pageTabs.map((tab) => (
+                <li key={tab.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(tab.id)}
                     className="transition-colors duration-150 hover:text-white"
                   >
-                    {link.label}
-                  </a>
+                    {tab.label}
+                  </button>
                 </li>
               ))}
             </ul>

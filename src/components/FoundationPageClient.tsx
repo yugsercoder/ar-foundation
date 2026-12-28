@@ -1,21 +1,36 @@
 "use client";
 
-import { useState } from "react";
-import { SITE_CONTENT } from "@/data/siteContent";
+import { useCallback, useEffect, useState } from "react";
+import { SITE_CONTENT, type PageId } from "@/data/siteContent";
+import type { PledgeSelection } from "@/lib/impact";
+import { DonatePageView } from "./DonatePageView";
+import { EventsPreviewSection } from "./EventsPreviewSection";
 import { Footer } from "./Footer";
 import { HeroKindnessStage } from "./HeroKindnessStage";
-import { ImpactBuilder, type PledgeSelection } from "./ImpactBuilder";
 import { LatestEventHero } from "./LatestEventHero";
 import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
-import { PledgeDialog } from "./PledgeDialog";
-import { ProgramsShowcase } from "./ProgramsShowcase";
-import { ProjectsCarousel } from "./ProjectsCarousel";
+import { ProjectsPageView } from "./ProjectsPageView";
 import { StorySection } from "./StorySection";
 import { WallOfHope } from "./WallOfHope";
 
+const PAGE_ORDER: Record<PageId, number> = {
+  home: 0,
+  projects: 1,
+  donate: 2,
+};
+
+function parseHashToPage(hash: string): PageId {
+  const clean = hash.replace("#", "").toLowerCase();
+  if (clean === "projects" || clean === "donate" || clean === "home") {
+    return clean;
+  }
+  return "home";
+}
+
 export function FoundationPageClient() {
-  const [pledgeOpen, setPledgeOpen] = useState(false);
+  const [activePage, setActivePage] = useState<PageId>("home");
+  const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const [focusProject, setFocusProject] = useState<{
     projectId: string;
     nonce: number;
@@ -26,47 +41,117 @@ export function FoundationPageClient() {
     frequency: "monthly",
   });
 
-  const handleOpenDefaultPledge = () => {
-    setPledgeOpen(true);
-  };
+  // Sync with browser URL hash (#home, #projects, #donate) for Back/Forward navigation
+  useEffect(() => {
+    const initial = parseHashToPage(window.location.hash);
+    if (initial !== "home") {
+      setActivePage(initial);
+    }
 
-  const handleCommitPledge = (selection: PledgeSelection) => {
-    setPledgeSelection(selection);
-    setPledgeOpen(true);
-  };
+    const onHashChange = () => {
+      const next = parseHashToPage(window.location.hash);
+      setActivePage((prev) => {
+        setDirection(PAGE_ORDER[next] >= PAGE_ORDER[prev] ? "forward" : "backward");
+        return next;
+      });
+    };
 
-  const handleHighlightLatestEvent = () => {
-    setFocusProject({
-      projectId: SITE_CONTENT.latestEvent.projectId,
-      nonce: Date.now(),
-    });
-  };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const navigateTo = useCallback(
+    (nextPage: PageId, options?: { projectId?: string }) => {
+      setDirection(
+        PAGE_ORDER[nextPage] >= PAGE_ORDER[activePage] ? "forward" : "backward"
+      );
+      setActivePage(nextPage);
+
+      if (options?.projectId) {
+        setFocusProject({ projectId: options.projectId, nonce: Date.now() });
+      } else {
+        setFocusProject(null);
+      }
+
+      if (typeof window !== "undefined") {
+        const nextHash = `#${nextPage}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, "", nextHash);
+        }
+        if (!options?.projectId) {
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          });
+        }
+      }
+    },
+    [activePage]
+  );
+
+  const handleGoDonate = useCallback(() => {
+    navigateTo("donate");
+  }, [navigateTo]);
+
+  const handleOpenProject = useCallback(
+    (projectId: string) => {
+      navigateTo("projects", { projectId });
+    },
+    [navigateTo]
+  );
+
+  const transitionClass =
+    direction === "forward"
+      ? "page-transition-forward"
+      : "page-transition-backward";
 
   return (
     <>
-      <Navbar onOpenPledge={handleOpenDefaultPledge} />
-      <main>
-        <LatestEventHero
-          onOpenPledge={handleOpenDefaultPledge}
-          onViewEvent={handleHighlightLatestEvent}
-        />
-        <HeroKindnessStage onOpenPledge={handleOpenDefaultPledge} />
-        <StorySection />
-        <ProjectsCarousel focusRequest={focusProject} />
-        <ProgramsShowcase />
-        <ImpactBuilder
-          selection={pledgeSelection}
-          onChangeSelection={setPledgeSelection}
-          onCommitPledge={handleCommitPledge}
-        />
-        <WallOfHope />
+      <Navbar
+        activePage={activePage}
+        onNavigate={(page) => navigateTo(page)}
+        onGoDonate={handleGoDonate}
+      />
+
+      <main key={activePage} className={transitionClass}>
+        {activePage === "home" && (
+          <>
+            <LatestEventHero
+              onGoDonate={handleGoDonate}
+              onViewEvent={() =>
+                handleOpenProject(SITE_CONTENT.latestEvent.projectId)
+              }
+            />
+            <HeroKindnessStage onOpenPledge={handleGoDonate} />
+            <StorySection />
+            <EventsPreviewSection
+              onReadMoreProject={handleOpenProject}
+              onViewAllProjects={() => navigateTo("projects")}
+            />
+            <WallOfHope />
+          </>
+        )}
+
+        {activePage === "projects" && (
+          <ProjectsPageView
+            focusRequest={focusProject}
+            onGoDonate={handleGoDonate}
+          />
+        )}
+
+        {activePage === "donate" && (
+          <DonatePageView
+            selection={pledgeSelection}
+            onChangeSelection={setPledgeSelection}
+          />
+        )}
       </main>
-      <Footer onOpenPledge={handleOpenDefaultPledge} />
-      <PledgeDialog
-        open={pledgeOpen}
-        selection={pledgeSelection}
-        onChangeSelection={setPledgeSelection}
-        onClose={() => setPledgeOpen(false)}
+
+      <Footer
+        onNavigate={(page) => navigateTo(page)}
+        onGoDonate={handleGoDonate}
       />
       <LogoBurstLayer />
     </>

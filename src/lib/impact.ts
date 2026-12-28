@@ -36,19 +36,47 @@ export const CURRENCY_CONFIG: Record<
   },
 };
 
+/**
+ * Placeholder per-unit cost basis (in PHP) used for the rough estimate slider.
+ * Update these figures once AR Foundation's official program unit costs are finalized.
+ */
+export const IMPACT_BASIS = {
+  phpPerPersonReached: 350, // Combined everyday care support for 1 child or family member
+  phpPerWarmMeal: 135, // 1 nutritious hot meal
+  phpPerSchoolKit: 500, // 1 student notebook, writing, and art kit
+  phpPerTransitRide: 335, // 1 round-trip clinic or school ride subsidy
+  phpPerCarePack: 785, // 1 family pantry & basic hygiene pack
+} as const;
+
 export function formatPledgeAmount(amount: number, currency: Currency) {
   const { symbol } = CURRENCY_CONFIG[currency];
   return `${symbol}${amount.toLocaleString()}`;
 }
 
 export function calculateImpact(amount: number, currency: Currency) {
-  const { usdRate } = CURRENCY_CONFIG[currency];
-  const usdEquivalent = amount / usdRate;
+  const phpEquivalent =
+    currency === "PHP" ? amount : amount * CURRENCY_CONFIG.PHP.usdRate;
 
   return {
-    warmMeals: Math.max(2, Math.round(usdEquivalent * 4.2)),
-    schoolKits: Math.max(1, Math.round(usdEquivalent / 9)),
-    transitRides: Math.max(1, Math.round(usdEquivalent / 6)),
-    carePacks: Math.max(1, Math.round(usdEquivalent / 14)),
+    peopleHelped: Math.max(
+      1,
+      Math.round(phpEquivalent / IMPACT_BASIS.phpPerPersonReached)
+    ),
+    warmMeals: Math.max(
+      1,
+      Math.round(phpEquivalent / IMPACT_BASIS.phpPerWarmMeal)
+    ),
+    schoolKits: Math.max(
+      1,
+      Math.round(phpEquivalent / IMPACT_BASIS.phpPerSchoolKit)
+    ),
+    transitRides: Math.max(
+      1,
+      Math.round(phpEquivalent / IMPACT_BASIS.phpPerTransitRide)
+    ),
+    carePacks: Math.max(
+      1,
+      Math.round(phpEquivalent / IMPACT_BASIS.phpPerCarePack)
+    ),
   };
 }
