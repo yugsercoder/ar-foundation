@@ -400,94 +400,116 @@ dialog.ar-dialog[open]::backdrop {
   }
 }
 
-/* Give with heart button: hover AR Foundation logo morph & silky glassy bubbles */
-.give-heart-icon {
-  opacity: 1;
-  transform: scale(1);
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 200ms var(--ease-out);
+/* Give with care button: pointer-tracked warmth aura + specular sheen + 3D coin-flip emblem */
+.care-btn {
+  --spot-x: 50%;
+  --spot-y: 50%;
 }
 
-.give-heart-logo {
+.care-btn-spotlight {
   opacity: 0;
-  transform: scale(0.72) rotate(-10deg);
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 220ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out);
 }
 
-.ar-bubble-orb {
+.care-btn-blue .care-btn-spotlight {
   background: radial-gradient(
-    circle at 30% 28%,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.36) 45%,
-    rgba(31, 168, 244, 0.14) 100%
+    115px circle at var(--spot-x) var(--spot-y),
+    rgba(247, 185, 36, 0.42) 0%,
+    rgba(229, 72, 66, 0.22) 42%,
+    transparent 74%
   );
-  box-shadow:
-    inset 0 1px 4px rgba(255, 255, 255, 0.9),
-    0 6px 14px -4px rgba(11, 27, 54, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  will-change: transform, opacity;
-  animation-name: arBubbleGlide;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
 }
 
-/* Single continuous glide (linear timing = zero stop-start jerks between keyframes) */
-@keyframes arBubbleGlide {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 6px) scale(0.42) rotate(0deg);
-  }
-  16% {
-    opacity: 0.96;
-    transform: translate(calc(-50% + var(--bubble-sway, 0px) * 0.25), calc(var(--bubble-rise, -72px) * 0.18)) scale(0.92) rotate(calc(var(--bubble-spin, 8deg) * 0.3));
-  }
-  55% {
-    opacity: 0.94;
-    transform: translate(calc(-50% - var(--bubble-sway, 0px) * 0.35), calc(var(--bubble-rise, -72px) * 0.6)) scale(1.04) rotate(calc(var(--bubble-spin, 8deg) * -0.4));
-  }
-  84% {
-    opacity: 0.45;
-    transform: translate(calc(-50% + var(--bubble-sway, 0px) * 0.55), calc(var(--bubble-rise, -72px) * 0.88)) scale(1) rotate(calc(var(--bubble-spin, 8deg) * 0.6));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--bubble-sway, 0px) * 0.75), var(--bubble-rise, -72px)) scale(0.88) rotate(var(--bubble-spin, 8deg));
-  }
+.care-btn-sun .care-btn-spotlight {
+  background: radial-gradient(
+    115px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(229, 72, 66, 0.16) 46%,
+    transparent 74%
+  );
+}
+
+.care-btn-sheen {
+  opacity: 0;
+  transform: translateX(-120%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+}
+
+.care-coin-stage {
+  perspective: 320px;
+}
+
+.care-coin-inner {
+  transform-style: preserve-3d;
+  transition: transform 360ms var(--ease-out);
+}
+
+.care-coin-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.care-coin-back {
+  transform: rotateY(180deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .give-heart-btn:hover .give-heart-icon,
-  .give-heart-btn:focus-visible .give-heart-icon {
-    opacity: 0;
-    transform: scale(0.72);
+  .care-btn:hover .care-btn-spotlight,
+  .care-btn:focus-visible .care-btn-spotlight {
+    opacity: 1;
   }
 
-  .give-heart-btn:hover .give-heart-logo,
-  .give-heart-btn:focus-visible .give-heart-logo {
+  .care-btn:hover .care-btn-sheen {
     opacity: 1;
-    transform: scale(1.08) rotate(0deg);
+    transform: translateX(340%) skewX(-22deg);
+    transition:
+      transform 560ms var(--ease-out),
+      opacity 120ms ease-out;
+  }
+
+  .care-btn:hover .care-coin-inner,
+  .care-btn:focus-visible .care-coin-inner {
+    transform: rotateY(180deg) scale(1.08);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .give-heart-icon,
-  .give-heart-logo {
+  .care-btn-sheen {
+    display: none;
+  }
+
+  .care-coin-inner {
+    transition: none;
+  }
+
+  .care-coin-front,
+  .care-coin-back {
     transform: none;
     transition: opacity 160ms ease;
   }
 
-  .give-heart-btn:hover .give-heart-icon,
-  .give-heart-btn:focus-visible .give-heart-icon,
-  .give-heart-btn:hover .give-heart-logo,
-  .give-heart-btn:focus-visible .give-heart-logo {
+  .care-coin-back {
+    opacity: 0;
+  }
+
+  .care-btn:hover .care-coin-inner,
+  .care-btn:focus-visible .care-coin-inner {
     transform: none;
   }
 
-  .ar-bubble-orb {
-    display: none;
+  .care-btn:hover .care-coin-front,
+  .care-btn:focus-visible .care-coin-front {
+    opacity: 0;
+  }
+
+  .care-btn:hover .care-coin-back,
+  .care-btn:focus-visible .care-coin-back {
+    opacity: 1;
   }
 }
 
