@@ -3,6 +3,7 @@
 import { BookOpen, Car, HeartHandshake, Utensils } from "lucide-react";
 import { useState } from "react";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { SegmentedTabs } from "./SegmentedTabs";
 
 export type Currency = "PHP" | "USD";
 export type Frequency = "monthly" | "once";
@@ -97,59 +98,29 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                {/* Segmented frequency control */}
-                <div
-                  role="radiogroup"
-                  aria-label="Giving frequency"
-                  className="inline-flex rounded-full bg-[#eef5fc] p-1"
-                >
-                  {(["monthly", "once"] as const).map((freq) => {
-                    const active = frequency === freq;
-                    return (
-                      <button
-                        key={freq}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => setFrequency(freq)}
-                        className={`focus-ring rounded-full px-4 py-1.5 text-[0.9375rem] font-semibold transition-[background-color,color] duration-150 ${
-                          active
-                            ? "bg-white text-[#0f1d36] shadow-sm"
-                            : "text-[#4b5e78] hover:text-[#0f1d36]"
-                        }`}
-                      >
-                        {freq === "monthly" ? "Monthly" : "One-time"}
-                      </button>
-                    );
-                  })}
-                </div>
+                <SegmentedTabs
+                  ariaLabel="Giving frequency"
+                  roleType="radiogroup"
+                  size="sm"
+                  value={frequency}
+                  onChange={setFrequency}
+                  options={[
+                    { value: "monthly", label: "Monthly" },
+                    { value: "once", label: "One-time" },
+                  ]}
+                />
 
-                {/* Currency segmented control */}
-                <div
-                  role="radiogroup"
-                  aria-label="Currency"
-                  className="inline-flex rounded-full bg-[#eef5fc] p-1"
-                >
-                  {(["PHP", "USD"] as const).map((curr) => {
-                    const active = currency === curr;
-                    return (
-                      <button
-                        key={curr}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => switchCurrency(curr)}
-                        className={`focus-ring rounded-full px-3.5 py-1.5 text-[0.9375rem] font-semibold transition-[background-color,color] duration-150 ${
-                          active
-                            ? "bg-white text-[#0f1d36] shadow-sm"
-                            : "text-[#4b5e78] hover:text-[#0f1d36]"
-                        }`}
-                      >
-                        {curr}
-                      </button>
-                    );
-                  })}
-                </div>
+                <SegmentedTabs
+                  ariaLabel="Currency"
+                  roleType="radiogroup"
+                  size="sm"
+                  value={currency}
+                  onChange={switchCurrency}
+                  options={[
+                    { value: "PHP", label: "PHP" },
+                    { value: "USD", label: "USD" },
+                  ]}
+                />
               </div>
 
               <div className="mt-8">
@@ -241,8 +212,8 @@ export function ImpactBuilder({ onCommitPledge }: ImpactBuilderProps) {
                     </div>
                     <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#e6f0fa]">
                       <div
-                        className={`h-full rounded-full ${metric.color} transition-[width] duration-200 ease-out`}
-                        style={{ width: `${widthPct}%` }}
+                        className={`impact-bar-fill h-full w-full rounded-full ${metric.color}`}
+                        style={{ transform: `scaleX(${widthPct / 100})` }}
                       />
                     </div>
                   </div>

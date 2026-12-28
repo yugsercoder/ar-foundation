@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { SegmentedTabs } from "./SegmentedTabs";
 
 interface Ripple {
   id: number;
@@ -111,31 +112,16 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           ))}
 
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-[#eef5fc] pb-5">
-            <div
-              role="tablist"
-              aria-label="Preview AR Foundation care areas"
-              className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-[#eef5fc] p-1 sm:rounded-full"
-            >
-              {SITE_CONTENT.pillars.map((pillar) => {
-                const isSelected = pillar.id === selectedId;
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setSelectedId(pillar.id)}
-                    className={`focus-ring rounded-xl px-3 py-1.5 text-[0.9375rem] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] sm:rounded-full sm:px-4 sm:py-2 ${
-                      isSelected
-                        ? "bg-white text-[#0f1d36] shadow-sm"
-                        : "text-[#4b5e78] hover:text-[#0f1d36]"
-                    }`}
-                  >
-                    {pillar.title}
-                  </button>
-                );
-              })}
-            </div>
+            <SegmentedTabs
+              ariaLabel="Preview AR Foundation care areas"
+              roleType="tablist"
+              value={selectedId}
+              onChange={setSelectedId}
+              options={SITE_CONTENT.pillars.map((pillar) => ({
+                value: pillar.id,
+                label: pillar.title,
+              }))}
+            />
 
             <button
               type="button"
@@ -155,16 +141,18 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
             </button>
           </div>
 
-          <div className="relative z-20 mt-6 grid items-center gap-7 lg:grid-cols-12">
+          <div
+            key={activePillar.id}
+            className="stage-swap relative z-20 mt-6 grid items-center gap-7 lg:grid-cols-12"
+          >
             <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#eef5fc] lg:col-span-7">
               <Image
-                key={activePillar.image}
                 src={activePillar.image}
                 alt={activePillar.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 priority={activePillar.id === "nourish"}
-                className="object-cover transition-opacity duration-300"
+                className="object-cover"
               />
             </div>
 

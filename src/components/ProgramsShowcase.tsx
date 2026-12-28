@@ -88,27 +88,28 @@ export function ProgramsShowcase() {
             aria-label={active.title}
             className="rounded-3xl bg-[#f8fbff] p-5 sm:p-7 lg:col-span-7"
           >
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#eef5fc]">
-              <Image
-                key={active.id}
-                src={active.image}
-                alt={active.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 56vw"
-                className="object-cover"
-              />
-            </div>
+            <div key={active.id} className="stage-swap">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[#eef5fc]">
+                <Image
+                  src={active.image}
+                  alt={active.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover"
+                />
+              </div>
 
-            <div className="mt-6">
-              <p className={`text-[0.9375rem] font-semibold ${accent.text}`}>
-                {active.focusLabel}
-              </p>
-              <h3 className="mt-2 font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.2] tracking-[-0.02em] text-[#0f1d36]">
-                {active.title}
-              </h3>
-              <p className="mt-3 max-w-[60ch] text-[1.0625rem] text-[#4b5e78]">
-                {active.story}
-              </p>
+              <div className="mt-6">
+                <p className={`text-[0.9375rem] font-semibold ${accent.text}`}>
+                  {active.focusLabel}
+                </p>
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-[var(--text-heading)] font-bold leading-[1.2] tracking-[-0.02em] text-[#0f1d36]">
+                  {active.title}
+                </h3>
+                <p className="mt-3 max-w-[60ch] text-[1.0625rem] text-[#4b5e78]">
+                  {active.story}
+                </p>
+              </div>
             </div>
           </div>
         </div>

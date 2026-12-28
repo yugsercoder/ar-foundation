@@ -396,3 +396,59 @@ dialog.ar-dialog[open]::backdrop {
 .projects-carousel-track::-webkit-scrollbar {
   display: none;
 }
+
+/* Clip-path sliding segmented tab indicator (compositor-only, synced text + pill) */
+.segmented-active-animated {
+  transition: clip-path 240ms var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-active-animated {
+    transition: none;
+  }
+}
+
+/* Blur-masked crossfade for program/stage content swaps */
+@keyframes stageSwapIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.stage-swap {
+  animation: stageSwapIn 220ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes stageSwapFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .stage-swap {
+    animation: stageSwapFade 150ms ease-out both;
+  }
+}
+
+/* GPU-composited progress bars for Impact Builder */
+.impact-bar-fill {
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-bar-fill {
+    transition: none;
+  }
+}
