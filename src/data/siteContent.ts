@@ -51,7 +51,7 @@ export const SITE_CONTENT = {
   latestEvent: {
     heading: "Latest Event",
     summary:
-      "Honoring the stories of everyday Filipinos through our latest community celebration with AR Foundation and Casino Plus.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     ctaLabel: "See event highlights",
     image: "/images/projects/hero-for-all-poster.jpg",
     imageAlt:
@@ -70,25 +70,25 @@ export const SITE_CONTENT = {
   missionVision: {
     heading: "Two hands reaching inside one shared heart",
     storyParagraph:
-      "AR Foundation began with a simple promise: no child or family should navigate hardship alone. Inspired by our emblem of two people reaching toward one another inside a warm heart, we connect caring neighbors directly with scholars and families who need steady, dignified support.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     missionTitle: "Our Mission",
     missionBody:
-      "To walk beside scholars, children, and everyday Filipino families by providing dependable educational assistance, nourishment, community gatherings, and compassionate support that keeps hope alive. [Placeholder mission]",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet.",
     visionTitle: "Our Vision",
     visionBody:
-      "A connected community where every young dreamer has the tools to finish school, every family feels supported through hard seasons, and kindness multiplies from one generation to the next. [Placeholder vision]",
+      "Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla, class aptent taciti sociosqu ad litora torquent.",
     principles: [
       {
         letter: "A" as const,
         title: "Action with warmth",
         description:
-          "We show up with practical help, school kits, warm meals, and dependable care delivered with dignity.",
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero sed dignissim lacinia nunc.",
       },
       {
         letter: "R" as const,
         title: "Reach that stays",
         description:
-          "We stay beside scholars and families beyond a single day, building steady community circles where everyone belongs.",
+          "Sed aliquet risus a tortor. Integer id quam. Morbi mi quisque nisl felis, venenatis tristique dignissim in ultrices sit amet.",
       },
     ],
   },
@@ -169,13 +169,13 @@ export const SITE_CONTENT = {
       date: "Latest Event",
       location: "AR Foundation x Casino Plus",
       shortSummary:
-        "Honoring the stories of everyday Filipinos through a collaborative community celebration.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
       description:
-        "Honoring the stories of everyday Filipinos through a collaborative campaign with Casino Plus celebrating resilience, generosity, and quiet acts of service across communities.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       highlights: [
-        "Spotlighted inspiring real-life stories of everyday Filipino workers and community leaders.",
-        "Brought partners and supporters together to amplify AR Foundation's scholarship and family care mission.",
-        "Placeholder detail: Add final event date, number of honorees, and beneficiary count here.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
       ],
       image: "/images/projects/hero-for-all-poster.jpg",
       imageAlt:
@@ -188,13 +188,13 @@ export const SITE_CONTENT = {
       date: "June 14, 2026",
       location: "McDo Biñan Highway",
       shortSummary:
-        "Scholars, youth beneficiaries, and founder Richard R. Faulkerson Jr. gathering for the year ahead.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero.",
       description:
-        "Scholars, youth beneficiaries, and founder Richard R. Faulkerson Jr. came together at McDo Biñan Highway to reconnect, celebrate academic milestones, and share plans for the year ahead.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet duis sagittis ipsum.",
       highlights: [
-        "Face-to-face fellowship with AR Foundation scholars and volunteers.",
-        "Shared school year updates, encouragement, and goal setting for every scholar.",
-        "Placeholder detail: Add total scholars attended and next assembly date here.",
+        "Praesent mauris fusce nec tellus sed augue semper porta mauris massa.",
+        "Vestibulum lacinia arcu eget nulla class aptent taciti sociosqu ad litora.",
+        "Curabitur tortor pellentesque nibh aenean quam in scelerisque sem at dolor.",
       ],
       image: "/images/projects/arf-2026-general-assembly.jpg",
       imageAlt:
@@ -207,13 +207,13 @@ export const SITE_CONTENT = {
       date: "December 20, 2024",
       location: "AR Foundation Community Gathering",
       shortSummary:
-        "A joyful year-end gathering bringing scholars and supporters together to raise funds and give thanks.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa vestibulum lacinia arcu.",
       description:
-        "A joyful year-end gathering bringing scholars, volunteers, and supporters together to raise funds, share games and laughter, and give thanks for a meaningful year of shared impact.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas mattis sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor morbi lectus risus iaculis vel suscipit quis.",
       highlights: [
-        "Year-end community fundraising drive supporting continuing education grants.",
-        "Celebrated volunteer dedication and scholar achievements before the holidays.",
-        "Placeholder detail: Add funds raised and activities featured here.",
+        "Maecenas mattis sed convallis tristique sem proin ut ligula vel nunc.",
+        "Morbi lectus risus iaculis vel suscipit quis luctus non massa fusce ac turpis.",
+        "Nulla metus metus ullamcorper vel tincidunt sed euismod in nibh quisque.",
       ],
       image: "/images/projects/fun-and-fundraising-2024.jpg",
       imageAlt:
@@ -226,13 +226,13 @@ export const SITE_CONTENT = {
       date: "January 30, 2022",
       location: "Benefit Documentary Concert",
       shortSummary:
-        "An original documentary concert directed by Frank Lloyd Mamaril for the benefit of The AR Foundation.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque volutpat condimentum velit.",
       description:
-        "An original documentary concert directed by Frank Lloyd Mamaril and produced by FLM Creatives and Productions Inc. for the benefit of The AR Foundation, helping fund scholarships for deserving students.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque volutpat condimentum velit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos nam nec ante.",
       highlights: [
-        "Milestone benefit documentary concert dedicated to expanding AR Foundation's reach.",
-        "Proceeds directly supported education assistance for Filipino youth.",
-        "Original production by FLM Creatives and Productions Inc., streamed via Ticket2Me.",
+        "Quisque volutpat condimentum velit class aptent taciti sociosqu ad litora.",
+        "Sed lacinia urna non tincidunt mattis tortor neque adipiscing diam.",
+        "Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere.",
       ],
       image: "/images/projects/forward-documentary-concert.jpg",
       imageAlt:
