@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { Heart, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
+import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 
 interface Ripple {
@@ -68,17 +69,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           </p>
 
           <div className="hero-support mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={(e) => {
-                triggerLogoBurst(e);
-                onOpenPledge();
-              }}
-              className="btn-primary !px-8 !py-3.5 !text-[1rem]"
-            >
-              <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
-              {SITE_CONTENT.primaryCta}
-            </button>
+            <GiveWithHeartButton onClick={onOpenPledge} size="lg" />
           </div>
         </div>
 

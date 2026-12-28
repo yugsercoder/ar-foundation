@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
-import { triggerLogoBurst } from "./LogoBurstLayer";
+import { GiveWithHeartButton } from "./GiveWithHeartButton";
 
 interface FooterProps {
   onOpenPledge: () => void;
@@ -24,16 +24,7 @@ export function Footer({ onOpenPledge }: FooterProps) {
               Whether you give monthly, volunteer a Saturday morning, or share a word of encouragement, your reach matters.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              triggerLogoBurst(e);
-              onOpenPledge();
-            }}
-            className="btn-primary !bg-[#f5b82e] !text-[#0f1d36] hover:!bg-[#fcd34d]"
-          >
-            {SITE_CONTENT.primaryCta}
-          </button>
+          <GiveWithHeartButton onClick={onOpenPledge} variant="sun" />
         </div>
 
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">

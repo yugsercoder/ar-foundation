@@ -322,3 +322,66 @@ dialog.ar-dialog[open]::backdrop {
     animation: logoBurstFade 420ms ease-out forwards;
   }
 }
+
+/* Give with heart button: hover AR Foundation logo morph & peek */
+.give-heart-icon {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.give-heart-logo {
+  opacity: 0;
+  transform: scale(0.75) rotate(-10deg);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.give-heart-peek {
+  opacity: 0;
+  transform: translateY(8px) scale(0.78) rotate(-8deg);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .give-heart-btn:hover .give-heart-icon,
+  .give-heart-btn:focus-visible .give-heart-icon {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  .give-heart-btn:hover .give-heart-logo,
+  .give-heart-btn:focus-visible .give-heart-logo {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .give-heart-btn:hover .give-heart-peek,
+  .give-heart-btn:focus-visible .give-heart-peek {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .give-heart-icon,
+  .give-heart-logo,
+  .give-heart-peek {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+
+  .give-heart-btn:hover .give-heart-icon,
+  .give-heart-btn:focus-visible .give-heart-icon,
+  .give-heart-btn:hover .give-heart-logo,
+  .give-heart-btn:focus-visible .give-heart-logo,
+  .give-heart-btn:hover .give-heart-peek,
+  .give-heart-btn:focus-visible .give-heart-peek {
+    transform: none;
+  }
+}

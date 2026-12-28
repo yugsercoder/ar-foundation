@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
-import { triggerLogoBurst } from "./LogoBurstLayer";
+import { GiveWithHeartButton } from "./GiveWithHeartButton";
 
 interface NavbarProps {
   onOpenPledge: () => void;
@@ -76,16 +76,7 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
         </nav>
 
         <div className="hidden lg:block">
-          <button
-            type="button"
-            onClick={(e) => {
-              triggerLogoBurst(e);
-              onOpenPledge();
-            }}
-            className="btn-primary !py-2.5 !px-5"
-          >
-            {SITE_CONTENT.primaryCta}
-          </button>
+          <GiveWithHeartButton onClick={onOpenPledge} size="sm" />
         </div>
 
         <button
@@ -119,17 +110,13 @@ export function Navbar({ onOpenPledge }: NavbarProps) {
             ))}
           </div>
           <div className="mt-4 pt-3 border-t border-[#dde8f3]">
-            <button
-              type="button"
-              onClick={(e) => {
-                triggerLogoBurst(e);
+            <GiveWithHeartButton
+              onClick={() => {
                 setMenuOpen(false);
                 onOpenPledge();
               }}
-              className="btn-primary w-full"
-            >
-              {SITE_CONTENT.primaryCta}
-            </button>
+              className="w-full"
+            />
           </div>
         </nav>
       )}
