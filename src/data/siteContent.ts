@@ -36,9 +36,13 @@ export interface ProjectItem {
 export const SITE_CONTENT = {
   name: "AR Foundation",
   latestEvent: {
-    highlight: "Latest Event: Hero for All",
-    summary: "Honoring the stories of everyday Filipinos with AR Foundation and Casino Plus.",
-    ctaLabel: "View event",
+    heading: "Latest Event",
+    summary:
+      "Honoring the stories of everyday Filipinos through our latest community celebration with AR Foundation and Casino Plus.",
+    ctaLabel: "See event highlights",
+    image: "/images/projects/hero-for-all-poster.jpg",
+    imageAlt:
+      "Latest AR Foundation event background featuring Hero for All and everyday Filipino heroes",
     projectId: "hero-for-all",
   },
   tagline: "Where every helping hand becomes a home.",
