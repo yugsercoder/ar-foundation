@@ -13,6 +13,8 @@ const ACCENT_LINE = {
 
 export function ProjectsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const lockTimerRef = useRef<number | null>(null);
+  const isProgrammaticRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const projects = SITE_CONTENT.projects;
 
@@ -24,15 +26,29 @@ export function ProjectsCarousel() {
       const slide = track.children[clamped] as HTMLElement | undefined;
       if (!slide) return;
 
-      const targetLeft =
-        slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      const trackRect = track.getBoundingClientRect();
+      const slideRect = slide.getBoundingClientRect();
+      const slideLeftInTrack =
+        slideRect.left - trackRect.left + track.scrollLeft;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetLeft = Math.min(
+        maxScroll,
+        Math.max(0, slideLeftInTrack - (track.clientWidth - slideRect.width) / 2)
+      );
+
+      isProgrammaticRef.current = true;
+      if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = window.setTimeout(() => {
+        isProgrammaticRef.current = false;
+      }, 500);
+
+      setActiveIndex(clamped);
       track.scrollTo({
-        left: Math.max(0, targetLeft),
+        left: targetLeft,
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
       });
-      setActiveIndex(clamped);
     },
     [projects.length]
   );
@@ -44,15 +60,17 @@ export function ProjectsCarousel() {
 
     let rafId = 0;
     const onScroll = () => {
+      if (isProgrammaticRef.current) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        const trackRect = track.getBoundingClientRect();
+        const trackCenter = trackRect.left + trackRect.width / 2;
         let closestIdx = 0;
         let closestDist = Infinity;
 
         Array.from(track.children).forEach((child, idx) => {
-          const el = child as HTMLElement;
-          const elCenter = el.offsetLeft + el.clientWidth / 2;
+          const rect = (child as HTMLElement).getBoundingClientRect();
+          const elCenter = rect.left + rect.width / 2;
           const dist = Math.abs(trackCenter - elCenter);
           if (dist < closestDist) {
             closestDist = dist;
@@ -64,10 +82,19 @@ export function ProjectsCarousel() {
       });
     };
 
+    const unlock = () => {
+      isProgrammaticRef.current = false;
+    };
+
     track.addEventListener("scroll", onScroll, { passive: true });
+    track.addEventListener("pointerdown", unlock, { passive: true });
+    track.addEventListener("wheel", unlock, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
+      if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
       track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("pointerdown", unlock);
+      track.removeEventListener("wheel", unlock);
     };
   }, []);
 
@@ -122,7 +149,7 @@ export function ProjectsCarousel() {
             scrollToIndex(activeIndex - 1);
           }
         }}
-        className="projects-carousel-track focus-ring mx-auto mt-10 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:px-8"
+        className="projects-carousel-track focus-ring relative mx-auto mt-10 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:px-8"
       >
         {projects.map((project, index) => {
           const isActive = index === activeIndex;
