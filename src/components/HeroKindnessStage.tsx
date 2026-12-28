@@ -45,28 +45,8 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     SITE_CONTENT.pillars.find((p) => p.id === selectedId) ??
     SITE_CONTENT.pillars[0];
 
-  // Hydrate from Firestore (real-time shared across all visitors) or localStorage fallback
+  // Hydrate immediately from local cache (prevents stale 128 flash), then sync live from Firestore
   useEffect(() => {
-    const db = getDb();
-    if (db) {
-      const statsRef = doc(db, "siteStats", "community");
-      const unsubscribe = onSnapshot(
-        statsRef,
-        (snap) => {
-          if (snap.exists()) {
-            const val = snap.data().warmthRipples;
-            if (typeof val === "number" && Number.isFinite(val)) {
-              setServerCount(val);
-            }
-          }
-        },
-        () => {
-          // Fallback silently to local count if Firestore rules/network are not yet active
-        }
-      );
-      return () => unsubscribe();
-    }
-
     try {
       const saved = window.localStorage.getItem(WARMTH_STORAGE_KEY);
       if (saved) {
@@ -78,6 +58,31 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
     } catch {
       // Ignore storage access errors
     }
+
+    const db = getDb();
+    if (!db) return;
+
+    const statsRef = doc(db, "siteStats", "community");
+    const unsubscribe = onSnapshot(
+      statsRef,
+      (snap) => {
+        if (snap.exists()) {
+          const val = snap.data().warmthRipples;
+          if (typeof val === "number" && Number.isFinite(val)) {
+            setServerCount(val);
+            try {
+              window.localStorage.setItem(WARMTH_STORAGE_KEY, String(val));
+            } catch {
+              // Ignore storage quota errors
+            }
+          }
+        }
+      },
+      (err) => {
+        console.warn("Firestore warmth counter listener error:", err.message);
+      }
+    );
+    return () => unsubscribe();
   }, []);
 
   const recordWarmthHeart = useCallback(() => {
@@ -124,9 +129,20 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           return updated;
         });
 
-        setServerCount((prev) => Math.max(prev, nextVal));
-      } catch {
-        // Ignore transient network errors
+        setServerCount((prev) => {
+          const resolved = Math.max(prev, nextVal);
+          try {
+            window.localStorage.setItem(WARMTH_STORAGE_KEY, String(resolved));
+          } catch {
+            // Ignore storage quota errors
+          }
+          return resolved;
+        });
+      } catch (err) {
+        console.warn(
+          "Firestore warmth counter write failed:",
+          err instanceof Error ? err.message : err
+        );
       } finally {
         setPendingCount((prev) => Math.max(0, prev - 1));
       }
