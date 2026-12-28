@@ -16,41 +16,40 @@ export function LatestEventHero({
   return (
     <section
       aria-label="Latest Event: Hero for All"
-      className="relative overflow-hidden bg-[#f8fbff] pt-[76px] md:flex md:min-h-[calc(100svh)] md:items-center"
+      className="relative overflow-hidden bg-white pt-[76px] md:flex md:min-h-[100svh] md:items-center"
     >
-      {/* Mobile: clean uncropped top image so text never covers the face */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef5fc] md:hidden">
+      {/* Mobile: full uncropped poster above the headline */}
+      <div className="relative aspect-square w-full max-w-md mx-auto overflow-hidden bg-white md:hidden">
         <Image
-          src="/images/projects/hero-for-all.jpg"
-          alt="Hero for All event featuring Richard R. Faulkerson Jr. and AR Foundation"
+          src="/images/projects/hero-for-all-poster.jpg"
+          alt="Hero for All official poster featuring Richard R. Faulkerson Jr. and everyday Filipino heroes with AR Foundation"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_15%]"
+          className="object-contain p-3"
         />
       </div>
 
       {/*
-        Desktop full-bleed background photo:
-        - Adjust `object-[75%_18%]` to shift the photo:
-          First % = horizontal focal point (0% left, 50% center, 100% right)
-          Second % = vertical focal point (0% top, 50% middle, 100% bottom)
-        - Adjust the gradient stops below to widen or narrow the left text clearing.
+        Desktop right-anchored artwork:
+        - Uses `object-contain object-right` on a matching white surface so the
+          face and every portrait in the Hero for All collage stay 100% visible.
+        - Adjust `md:w-[58%]` or `object-right` if you ever swap in a wider photo.
       */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[76px] hidden md:block">
+      <div className="pointer-events-none absolute inset-y-0 right-0 top-[76px] hidden md:block md:w-[58%] lg:w-[56%]">
         <Image
-          src="/images/projects/hero-for-all.jpg"
-          alt="Hero for All event featuring Richard R. Faulkerson Jr. and AR Foundation"
+          src="/images/projects/hero-for-all-poster.jpg"
+          alt="Hero for All official poster featuring Richard R. Faulkerson Jr. and everyday Filipino heroes with AR Foundation"
           fill
           priority
-          sizes="100vw"
-          className="object-cover object-[78%_18%]"
+          sizes="58vw"
+          className="object-contain object-right p-4 lg:p-6"
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-y-0 left-0 w-24"
           style={{
             background:
-              "linear-gradient(90deg, rgba(248,251,255,0.98) 0%, rgba(248,251,255,0.94) 32%, rgba(248,251,255,0.72) 45%, rgba(248,251,255,0) 58%)",
+              "linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0) 100%)",
           }}
         />
       </div>

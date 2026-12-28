@@ -140,8 +140,8 @@ export const SITE_CONTENT = {
       location: "AR Foundation x Casino Plus",
       description:
         "Honoring the stories of everyday Filipinos through a collaborative campaign celebrating resilience, generosity, and community service.",
-      image: "/images/projects/hero-for-all.jpg",
-      imageAlt: "Hero for All campaign backdrop honoring the stories of everyday Filipinos with AR Foundation",
+      image: "/images/projects/hero-for-all-poster.jpg",
+      imageAlt: "Hero for All official poster featuring Richard R. Faulkerson Jr. and everyday Filipino heroes with AR Foundation",
       accentColor: "sun",
     },
     {
