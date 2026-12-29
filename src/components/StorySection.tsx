@@ -16,48 +16,54 @@ export function StorySection() {
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
-          <div className="scroll-slide-left lg:col-span-7">
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-              {missionVision.heading}
-            </h2>
+          <div className="lg:col-span-7">
+            <div className="scroll-slide-left">
+              <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+                {missionVision.heading}
+              </h2>
 
-            <p className="mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.7] text-[#c8d8ed]">
-              {missionVision.storyParagraph}
-            </p>
+              <p className="mt-6 max-w-[58ch] text-[1.0625rem] leading-[1.7] text-[#c8d8ed]">
+                {missionVision.storyParagraph}
+              </p>
+            </div>
 
             {/* Mission & Vision side-by-side panels */}
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <div className="scroll-driven-card rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1fa8f4]/20 text-[#60c5ff]">
-                    <HeartHandshake className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
-                    {missionVision.missionTitle}
-                  </h3>
+              <div className="scroll-card-left flex">
+                <div className="interactive-card w-full rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1fa8f4]/20 text-[#60c5ff]">
+                      <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
+                      {missionVision.missionTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
+                    {missionVision.missionBody}
+                  </p>
                 </div>
-                <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
-                  {missionVision.missionBody}
-                </p>
               </div>
 
-              <div className="scroll-driven-card rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f7b924]/20 text-[#fcd34d]">
-                    <Compass className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
-                    {missionVision.visionTitle}
-                  </h3>
+              <div className="scroll-card-right flex">
+                <div className="interactive-card w-full rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f7b924]/20 text-[#fcd34d]">
+                      <Compass className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-white">
+                      {missionVision.visionTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
+                    {missionVision.visionBody}
+                  </p>
                 </div>
-                <p className="mt-3.5 text-[0.9375rem] leading-[1.65] text-[#d5e3f5]">
-                  {missionVision.visionBody}
-                </p>
               </div>
             </div>
 
             {/* A & R Core Principles */}
-            <div className="mt-9 grid gap-7 border-t border-white/15 pt-8 sm:grid-cols-2">
+            <div className="scroll-driven-section mt-9 grid gap-7 border-t border-white/15 pt-8 sm:grid-cols-2">
               {missionVision.principles.map((item) => (
                 <div key={item.letter}>
                   <div className="flex items-center gap-3.5">
@@ -92,7 +98,7 @@ export function StorySection() {
                     "linear-gradient(135deg, rgba(31,168,244,0.42), rgba(247,185,36,0.38), rgba(229,72,66,0.36))",
                 }}
               />
-              <div className="relative overflow-hidden rounded-[2.25rem] bg-white p-8 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.45)] sm:p-10">
+              <div className="interactive-card relative rounded-[2.25rem] bg-white p-8 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.45)] sm:p-10">
                 <div className="relative aspect-square w-full">
                   <Image
                     src="/images/ar-foundation-logo.png"

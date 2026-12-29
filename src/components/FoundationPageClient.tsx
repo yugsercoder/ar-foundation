@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { SITE_CONTENT, type PageId } from "@/data/siteContent";
 import type { PledgeSelection } from "@/lib/impact";
+import { ClickSparkLayer } from "./ClickSparkLayer";
 import { DonatePageView } from "./DonatePageView";
 import { EventsPreviewSection } from "./EventsPreviewSection";
 import { Footer } from "./Footer";
@@ -213,6 +214,7 @@ export function FoundationPageClient() {
         direction={direction}
       />
       <LogoBurstLayer />
+      <ClickSparkLayer />
     </>
   );
 }

@@ -97,6 +97,7 @@ export function WallOfHopePageView() {
   const [message, setMessage] = useState("");
   const [tone, setTone] = useState<WishNote["tone"]>("sun");
   const [submitting, setSubmitting] = useState(false);
+  const [recentNoteId, setRecentNoteId] = useState<string | null>(null);
 
   // Hydrate immediately from local cache (prevents flashing old starter notes on refresh),
   // then sync live from Cloud Firestore
@@ -220,13 +221,17 @@ export function WallOfHopePageView() {
     if (db) {
       setSubmitting(true);
       try {
-        await addDoc(collection(db, "wishes"), {
+        const docRef = await addDoc(collection(db, "wishes"), {
           author: cleanAuthor,
           city: cleanCity,
           message: cleanMessage,
           tone,
           createdAt: serverTimestamp(),
         });
+        setRecentNoteId(docRef.id);
+        window.setTimeout(() => {
+          setRecentNoteId((cur) => (cur === docRef.id ? null : cur));
+        }, 900);
         setAuthor("");
         setCity("");
         setMessage("");
@@ -251,6 +256,10 @@ export function WallOfHopePageView() {
 
     const updated = [nextWish, ...liveWishes];
     setLiveWishes(updated);
+    setRecentNoteId(nextWish.id);
+    window.setTimeout(() => {
+      setRecentNoteId((cur) => (cur === nextWish.id ? null : cur));
+    }, 900);
     setAuthor("");
     setCity("");
     setMessage("");
@@ -275,13 +284,13 @@ export function WallOfHopePageView() {
     <div>
       {/* Wall of Hope opening header */}
       <section
-        className="relative overflow-clip bg-[#fff9eb] pb-12 pt-[120px] sm:pb-14 sm:pt-[134px]"
+        className="hero-scroll-stage relative overflow-clip bg-[#fff9eb] pb-12 pt-[120px] sm:pb-14 sm:pt-[134px]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 14% 20%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 86% 80%, rgba(229, 72, 66, 0.14), transparent 46%)",
         }}
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="hero-scroll-copy mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.4rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1b36]">
               Wall of Hope
@@ -302,7 +311,7 @@ export function WallOfHopePageView() {
       </section>
 
       {/* Main Wall Workspace: Sticky Composer (Left) + Full Messages Grid (Right) */}
-      <section className="bg-[#fffdf7] py-12 sm:py-20">
+      <section className="relative overflow-clip bg-[#fffdf7] py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* LEFT: Sticky Note Composer */}
@@ -452,13 +461,24 @@ export function WallOfHopePageView() {
                 </div>
               ) : (
                 <div className="grid content-start gap-5 sm:grid-cols-2">
-                  {allWishes.map((wish, idx) => (
-                    <div key={wish.id} className="scroll-driven-card">
-                      <article
-                        className={`wish-note-card flex h-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
-                          TONE_SURFACE[wish.tone]
-                        } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
+                  {allWishes.map((wish, idx) => {
+                    const isFresh = wish.id === recentNoteId;
+                    return (
+                      <div
+                        key={wish.id}
+                        className={
+                          isFresh
+                            ? "wish-note-pop"
+                            : idx % 2 === 0
+                              ? "scroll-card-left"
+                              : "scroll-card-right"
+                        }
                       >
+                        <article
+                          className={`interactive-card wish-note-card flex h-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                            TONE_SURFACE[wish.tone]
+                          } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
+                        >
                         <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
                           &ldquo;{wish.message}&rdquo;
                         </p>
@@ -476,9 +496,10 @@ export function WallOfHopePageView() {
                             </span>
                           )}
                         </div>
-                      </article>
-                    </div>
-                  ))}
+                        </article>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 

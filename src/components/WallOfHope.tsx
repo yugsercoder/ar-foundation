@@ -109,30 +109,35 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
   }, []);
 
   return (
-    <section id="wishes" className="scroll-mt-28 bg-[#fffdf7] py-24 sm:py-32">
-      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
-              Notes of encouragement from our community
-            </h2>
-            <p className="mt-4 max-w-[54ch] text-[1.0625rem] text-[#455974]">
-              Words of warmth matter just as much as supplies. Visit the full Wall of Hope to read more community notes or pin your own message.
-            </p>
-          </div>
+    <section
+      id="wishes"
+      className="relative scroll-mt-28 overflow-clip bg-[#fffdf7] py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ScrollReveal>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
+                Notes of encouragement from our community
+              </h2>
+              <p className="mt-4 max-w-[54ch] text-[1.0625rem] text-[#455974]">
+                Words of warmth matter just as much as supplies. Visit the full Wall of Hope to read more community notes or pin your own message.
+              </p>
+            </div>
 
-          <InteractiveButton
-            variant="primary"
-            onClick={onOpenWallPage}
-            className="self-start sm:self-end"
-          >
-            <span>Open Wall of Hope</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </InteractiveButton>
-        </div>
+            <InteractiveButton
+              variant="primary"
+              onClick={onOpenWallPage}
+              className="self-start sm:self-end"
+            >
+              <span>Open Wall of Hope</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </InteractiveButton>
+          </div>
+        </ScrollReveal>
 
         {!hydrated ? (
           <div
@@ -151,7 +156,7 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
             {wishes.slice(0, 4).map((wish, idx) => (
               <div key={wish.id} className="scroll-driven-card flex">
                 <article
-                  className={`wish-note-card flex w-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                  className={`interactive-card wish-note-card flex w-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
                     TONE_SURFACE[wish.tone]
                   } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
                 >
@@ -170,7 +175,7 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
             ))}
           </div>
         )}
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

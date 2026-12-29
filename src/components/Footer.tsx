@@ -20,7 +20,7 @@ export function Footer({ onNavigate, onGoDonate }: FooterProps) {
       }}
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-14 lg:flex-row lg:items-end">
+        <div className="scroll-driven-section flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-14 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.12] tracking-[-0.03em] text-white">
               Ready to walk alongside a family with AR Foundation?

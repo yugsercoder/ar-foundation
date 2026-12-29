@@ -44,13 +44,13 @@ export function ProjectsPageView({
     <div>
       {/* Projects page header */}
       <section
-        className="relative overflow-clip bg-[#f8fbff] pb-14 pt-[124px] sm:pb-16 sm:pt-[140px]"
+        className="hero-scroll-stage relative overflow-clip bg-[#f8fbff] pb-14 pt-[124px] sm:pb-16 sm:pt-[140px]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 86% 20%, rgba(31, 168, 244, 0.16), transparent 44%), radial-gradient(circle at 14% 85%, rgba(247, 185, 36, 0.2), transparent 46%)",
         }}
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="hero-scroll-copy mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.5rem,5.4vw,4.2rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1b36]">
@@ -82,27 +82,32 @@ export function ProjectsPageView({
       {/* Detailed project stories */}
       <section
         aria-label="Detailed project stories"
-        className="bg-white py-20 sm:py-28"
+        className="relative overflow-clip bg-white py-20 sm:py-28"
       >
-        <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1b36]">
-              Inside every project
-            </h2>
-            <p className="mt-4 max-w-[58ch] text-[1.0625rem] text-[#455974]">
-              A closer look at what each gathering accomplished and how our community came together.
-            </p>
-          </div>
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <ScrollReveal>
+            <div className="max-w-2xl">
+              <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1b36]">
+                Inside every project
+              </h2>
+              <p className="mt-4 max-w-[58ch] text-[1.0625rem] text-[#455974]">
+                A closer look at what each gathering accomplished and how our community came together.
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="mt-12 space-y-10">
             {SITE_CONTENT.projects.map((project, idx) => {
               const isHighlighted = focusRequest?.projectId === project.id;
               const reverse = idx % 2 === 1;
               return (
-                <article
+                <div
                   key={project.id}
                   id={`project-detail-${project.id}`}
-                  className={`scroll-driven-card scroll-mt-32 grid items-center gap-8 rounded-[2.25rem] p-5 transition-[box-shadow,border-color] duration-200 sm:p-8 lg:grid-cols-12 ${
+                  className={`${reverse ? "scroll-card-right" : "scroll-card-left"} scroll-mt-32`}
+                >
+                <article
+                  className={`interactive-card grid items-center gap-8 rounded-[2.25rem] p-5 sm:p-8 lg:grid-cols-12 ${
                     isHighlighted
                       ? "bg-[#f4f9ff] shadow-[0_24px_60px_-24px_rgba(0,104,214,0.22)] ring-2 ring-[#0068d6]/40"
                       : "bg-[#f8fbff] ring-1 ring-[#d8e5f3]"
@@ -113,21 +118,23 @@ export function ProjectsPageView({
                       reverse ? "lg:order-2" : ""
                     }`}
                   >
-                    <Image
-                      src={project.image}
-                      alt=""
-                      aria-hidden="true"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="scale-110 object-cover opacity-28 blur-xl"
-                    />
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-contain p-3"
-                    />
+                    <div className="scroll-media-zoom relative h-full w-full">
+                      <Image
+                        src={project.image}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="scale-110 object-cover opacity-28 blur-xl"
+                      />
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-contain p-3"
+                      />
+                    </div>
                   </div>
 
                   <div className={`lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
@@ -167,10 +174,11 @@ export function ProjectsPageView({
                     </ul>
                   </div>
                 </article>
+                </div>
               );
             })}
           </div>
-        </ScrollReveal>
+        </div>
       </section>
 
       {/* Ongoing care pillars */}

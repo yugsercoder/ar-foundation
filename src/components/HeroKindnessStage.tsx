@@ -205,24 +205,27 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         />
       </svg>
 
-      <ScrollReveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.2vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0b1b36]">
-              {SITE_CONTENT.tagline}
-            </h2>
-            <p className="mt-4 max-w-[56ch] text-[1.0625rem] leading-[1.65] text-[#455974]">
-              {SITE_CONTENT.heroSubtitle}
-            </p>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <ScrollReveal>
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.2vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0b1b36]">
+                {SITE_CONTENT.tagline}
+              </h2>
+              <p className="mt-4 max-w-[56ch] text-[1.0625rem] leading-[1.65] text-[#455974]">
+                {SITE_CONTENT.heroSubtitle}
+              </p>
+            </div>
+            <div className="flex lg:col-span-4 lg:justify-end">
+              <GiveWithHeartButton onClick={onOpenPledge} size="lg" />
+            </div>
           </div>
-          <div className="flex lg:col-span-4 lg:justify-end">
-            <GiveWithHeartButton onClick={onOpenPledge} size="lg" />
-          </div>
-        </div>
+        </ScrollReveal>
 
         {/* Interactive Warmth Heart Stage */}
         <div className="scroll-driven-card mt-12">
         <div
+          data-no-click-spark="true"
           onPointerDown={handleStagePress}
           onMouseDown={(e) => {
             if (e.detail > 1) e.preventDefault();
@@ -349,7 +352,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           </div>
         </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

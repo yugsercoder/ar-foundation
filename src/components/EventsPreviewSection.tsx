@@ -25,54 +25,61 @@ export function EventsPreviewSection({
     <section
       id="events-preview"
       aria-label="Foundation events"
-      className="bg-[#eef5fc] py-24 sm:py-32"
+      className="relative overflow-clip bg-[#eef5fc] py-24 sm:py-32"
     >
-      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
-              Gatherings and events shaping our community
-            </h2>
-            <p className="mt-4 max-w-[56ch] text-[1.0625rem] text-[#455974]">
-              Explore highlights from AR Foundation celebrations, scholar assemblies, and benefit concerts. Select any event to read the full story.
-            </p>
-          </div>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ScrollReveal>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
+                Gatherings and events shaping our community
+              </h2>
+              <p className="mt-4 max-w-[56ch] text-[1.0625rem] text-[#455974]">
+                Explore highlights from AR Foundation celebrations, scholar assemblies, and benefit concerts. Select any event to read the full story.
+              </p>
+            </div>
 
-          <InteractiveButton
-            variant="secondary"
-            onClick={onViewAllProjects}
-            className="self-start sm:self-end"
-          >
-            <span>See all projects</span>
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </InteractiveButton>
-        </div>
+            <InteractiveButton
+              variant="secondary"
+              onClick={onViewAllProjects}
+              className="self-start sm:self-end"
+            >
+              <span>See all projects</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </InteractiveButton>
+          </div>
+        </ScrollReveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {SITE_CONTENT.projects.map((project) => (
-            <div key={project.id} className="scroll-driven-card flex">
+          {SITE_CONTENT.projects.map((project, idx) => (
+            <div
+              key={project.id}
+              className={`${idx % 2 === 0 ? "scroll-card-left" : "scroll-card-right"} flex`}
+            >
             <article
-              className="group flex w-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(11,27,54,0.22)]"
+              className="interactive-card group flex w-full flex-col rounded-[2rem] bg-white shadow-[0_20px_50px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#dfecf8]">
-                <Image
-                  src={project.image}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="scale-110 object-cover opacity-28 blur-xl"
-                />
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
-                />
+                <div className="scroll-media-zoom relative h-full w-full">
+                  <Image
+                    src={project.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="scale-110 object-cover opacity-28 blur-xl"
+                  />
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
@@ -116,7 +123,7 @@ export function EventsPreviewSection({
             </div>
           ))}
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

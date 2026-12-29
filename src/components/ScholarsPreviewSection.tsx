@@ -183,7 +183,7 @@ export function ScholarsPreviewSection({
             scrollToIndex(activeIndex - 1);
           }
         }}
-        className="projects-carousel-track focus-ring relative mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
+        className="scroll-driven-section projects-carousel-track focus-ring relative mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
       >
         {scholars.map((scholar) => (
           <div
@@ -194,7 +194,7 @@ export function ScholarsPreviewSection({
               type="button"
               onClick={() => onSelectScholar(scholar.id)}
               aria-label={`Read ${scholar.name}'s full scholar spotlight`}
-              className="focus-ring group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[2rem] bg-[#f8fbff] text-left shadow-[0_18px_46px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_26px_58px_-24px_rgba(11,27,54,0.22)] active:scale-[0.98]"
+              className="interactive-card focus-ring group flex h-full w-full cursor-pointer flex-col rounded-[2rem] bg-[#f8fbff] text-left shadow-[0_18px_46px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3]"
             >
               <div className="relative aspect-square w-full overflow-hidden bg-[#eaf2fa]">
                 <Image

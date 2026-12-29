@@ -130,13 +130,13 @@ export function ScholarsPageView({
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid gap-8 md:grid-cols-2">
-            {SITE_CONTENT.scholars.map((scholar) => (
+            {SITE_CONTENT.scholars.map((scholar, idx) => (
               <div
                 key={scholar.id}
                 id={`scholar-${scholar.id}`}
-                className="scroll-driven-card flex scroll-mt-28"
+                className={`${idx % 2 === 0 ? "scroll-card-left" : "scroll-card-right"} flex scroll-mt-28`}
               >
-                <article className="group flex w-full flex-col overflow-hidden rounded-[2.25rem] bg-white shadow-[0_24px_56px_-26px_rgba(11,27,54,0.18)] ring-1 ring-[#d8e5f3] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_32px_68px_-26px_rgba(11,27,54,0.24)]">
+                <article className="interactive-card group flex w-full flex-col rounded-[2.25rem] bg-white shadow-[0_24px_56px_-26px_rgba(11,27,54,0.18)] ring-1 ring-[#d8e5f3]">
                   {/* Clickable full square graduation graphic */}
                   <button
                     type="button"
@@ -144,13 +144,15 @@ export function ScholarsPageView({
                     aria-label={`View full achievement card for ${scholar.name}`}
                     className="focus-ring relative aspect-square w-full overflow-hidden bg-[#eaf2fa] text-left"
                   >
-                    <Image
-                      src={scholar.image}
-                      alt={scholar.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
+                    <div className="scroll-media-zoom relative h-full w-full">
+                      <Image
+                        src={scholar.image}
+                        alt={scholar.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <span
                       aria-hidden="true"
                       className="glass-chrome pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.8125rem] font-bold text-[#0b1b36] opacity-90 shadow-sm ring-1 ring-white/80 transition-opacity duration-150 group-hover:opacity-100"

@@ -313,11 +313,42 @@ button,
 @keyframes scrollCardGlideIn {
   from {
     opacity: 0;
-    transform: translateY(48px) scale(0.86);
+    transform: perspective(900px) translateY(56px) rotateX(7deg) scale(0.9);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes scrollCardLeftIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate(-30px, 46px) rotateY(5deg) scale(0.91);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate(0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes scrollCardRightIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate(30px, 46px) rotateY(-5deg) scale(0.91);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate(0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes scrollMediaSettle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
@@ -390,7 +421,25 @@ button,
     .scroll-driven-card {
       animation: scrollCardGlideIn auto linear both;
       animation-timeline: view(block);
-      animation-range: entry 0% cover 36%;
+      animation-range: entry 0% cover 34%;
+    }
+
+    .scroll-card-left {
+      animation: scrollCardLeftIn auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 34%;
+    }
+
+    .scroll-card-right {
+      animation: scrollCardRightIn auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 34%;
+    }
+
+    .scroll-media-zoom {
+      animation: scrollMediaSettle auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 48%;
     }
 
     .scroll-slide-left {
@@ -431,6 +480,9 @@ button,
   .hero-scroll-card,
   .scroll-driven-section,
   .scroll-driven-card,
+  .scroll-card-left,
+  .scroll-card-right,
+  .scroll-media-zoom,
   .scroll-slide-left,
   .scroll-slide-right {
     animation: none;
@@ -1119,6 +1171,148 @@ button,
   .program-support-down,
   .program-support-up {
     animation: pageFadeOnly 150ms ease-out both;
+  }
+}
+
+/* Global tactile pointer-down click sparks (GPU transform + opacity only) */
+@keyframes clickSparkRing {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.32);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+@keyframes clickSparkDot {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--spark-x, 14px)),
+        calc(-50% + var(--spark-y, -14px))
+      )
+      scale(0.35);
+  }
+}
+
+.click-spark-origin {
+  pointer-events: none;
+}
+
+.click-spark-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 104, 214, 0.45);
+  will-change: transform, opacity;
+  animation: clickSparkRing 360ms var(--ease-out) forwards;
+}
+
+.click-spark-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  animation: clickSparkDot 380ms var(--ease-out) forwards;
+}
+
+/* Tactile card hover elevation + glass sheen sweep + press depth */
+.interactive-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
+    border-color 200ms ease;
+}
+
+.interactive-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 68%
+  );
+  opacity: 0;
+  transform: translateX(-115%);
+  z-index: 20;
+}
+
+.interactive-card:active {
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 68px -24px rgba(11, 27, 54, 0.24);
+  }
+
+  .interactive-card:hover::after {
+    opacity: 1;
+    transform: translateX(115%);
+    transition:
+      transform 580ms var(--ease-out),
+      opacity 140ms ease-out;
+  }
+}
+
+/* Freshly posted Wall of Hope note pin-drop spring arrival */
+@keyframes wishNotePinDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92) rotate(-2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.wish-note-pop {
+  animation: wishNotePinDrop 420ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-spark-dot {
+    display: none;
+  }
+
+  .click-spark-ring {
+    animation: pageFadeOnly 180ms ease-out forwards;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .interactive-card,
+  .interactive-card:hover,
+  .interactive-card:active {
+    transform: none;
+  }
+
+  .interactive-card::after {
+    display: none;
+  }
+
+  .wish-note-pop {
+    animation: pageFadeOnly 180ms ease-out both;
   }
 }
 
