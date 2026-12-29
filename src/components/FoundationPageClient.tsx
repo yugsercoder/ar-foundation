@@ -12,20 +12,24 @@ import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
 import { PageTransitionVeil } from "./PageTransitionVeil";
 import { ProjectsPageView } from "./ProjectsPageView";
+import { ScholarsPageView } from "./ScholarsPageView";
+import { ScholarsPreviewSection } from "./ScholarsPreviewSection";
 import { StorySection } from "./StorySection";
 import { WallOfHope } from "./WallOfHope";
 import { WallOfHopePageView } from "./WallOfHopePageView";
 
 const PAGE_ORDER: Record<PageId, number> = {
   home: 0,
-  projects: 1,
-  wishes: 2,
-  donate: 3,
+  scholars: 1,
+  projects: 2,
+  wishes: 3,
+  donate: 4,
 };
 
 function parseHashToPage(hash: string): PageId {
   const clean = hash.replace("#", "").toLowerCase();
   if (
+    clean === "scholars" ||
     clean === "projects" ||
     clean === "wishes" ||
     clean === "donate" ||
@@ -50,7 +54,7 @@ export function FoundationPageClient() {
     frequency: "monthly",
   });
 
-  // Sync with browser URL hash (#home, #projects, #wishes, #donate) for Back/Forward navigation
+  // Sync with browser URL hash (#home, #scholars, #projects, #wishes, #donate)
   useEffect(() => {
     const initial = parseHashToPage(window.location.hash);
     if (initial !== "home") {
@@ -146,6 +150,9 @@ export function FoundationPageClient() {
               }
             />
             <HeroKindnessStage onOpenPledge={handleGoDonate} />
+            <ScholarsPreviewSection
+              onMeetAllScholars={() => navigateTo("scholars")}
+            />
             <StorySection />
             <EventsPreviewSection
               onReadMoreProject={handleOpenProject}
@@ -153,6 +160,10 @@ export function FoundationPageClient() {
             />
             <WallOfHope onOpenWallPage={() => navigateTo("wishes")} />
           </>
+        )}
+
+        {activePage === "scholars" && (
+          <ScholarsPageView onGoDonate={handleGoDonate} />
         )}
 
         {activePage === "projects" && (

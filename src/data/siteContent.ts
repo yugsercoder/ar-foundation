@@ -1,5 +1,17 @@
-export type PageId = "home" | "projects" | "wishes" | "donate";
+export type PageId = "home" | "scholars" | "projects" | "wishes" | "donate";
 export type PillarId = "nourish" | "learn" | "shelter" | "uplift";
+
+export interface ScholarItem {
+  id: string;
+  name: string;
+  school: string;
+  degree: string;
+  awards: string[];
+  description: string;
+  image: string;
+  imageAlt: string;
+  accentColor: "blue" | "sun" | "coral";
+}
 
 export interface PillarItem {
   id: PillarId;
@@ -64,6 +76,7 @@ export const SITE_CONTENT = {
   primaryCta: "Give with care",
   pageTabs: [
     { id: "home" as const, label: "Home" },
+    { id: "scholars" as const, label: "Scholars" },
     { id: "projects" as const, label: "Projects" },
     { id: "wishes" as const, label: "Wall of Hope" },
     { id: "donate" as const, label: "Donate" },
@@ -241,6 +254,135 @@ export const SITE_CONTENT = {
       accentColor: "blue",
     },
   ] satisfies ProjectItem[],
+  scholars: [
+    {
+      id: "seanvinser-dones",
+      name: "Seanvinser R. Dones",
+      school: "Polytechnic University of the Philippines, Sta. Rosa, Laguna",
+      degree: "Bachelor of Secondary Education Major in English",
+      awards: ["Magna Cum Laude"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      image: "/images/scholars/seanvinser-dones.jpg",
+      imageAlt: "AR Foundation scholar Seanvinser R. Dones, Magna Cum Laude graduate from PUP Sta. Rosa, Laguna",
+      accentColor: "sun",
+    },
+    {
+      id: "kaye-anne-torres",
+      name: "Kaye Anne Torres",
+      school: "Pamantasan ng Lungsod ng Pasig",
+      degree: "Bachelor of Secondary Education Major in Mathematics",
+      awards: [
+        "Passed Licensure Examination for Professional Teachers (Secondary, Dec 2025)",
+        "President's Lister",
+        "Student Organization Service Award",
+      ],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam sed nisi nulla quis sem at nibh elementum imperdiet.",
+      image: "/images/scholars/kaye-anne-torres.jpg",
+      imageAlt: "AR Foundation scholar Kaye Anne Torres, Licensed Professional Teacher and President's Lister",
+      accentColor: "blue",
+    },
+    {
+      id: "michaela-timbol",
+      name: "Michaela Timbol",
+      school: "Pamantasan ng Lungsod ng Pasig",
+      degree: "Bachelor of Science in Nursing",
+      awards: ["Passed Nurses Licensure Examination (Nov 2025)"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sagittis ipsum praesent mauris fusce nec tellus sed augue semper porta mauris massa vestibulum lacinia.",
+      image: "/images/scholars/michaela-timbol.jpg",
+      imageAlt: "AR Foundation scholar Michaela Timbol, Bachelor of Science in Nursing graduate and Registered Nurse",
+      accentColor: "coral",
+    },
+    {
+      id: "justin-kays-modina",
+      name: "Justin Kays Modina",
+      school: "Visayas State University",
+      degree: "Secondary Education",
+      awards: [
+        "Passed Professional Teachers (Secondary) Licensure Examination (May 2025)",
+        "Academic Honor (2nd Sem AY 2022-2023 & 1st Sem AY 2023-2024)",
+      ],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero sed dignissim lacinia nunc curabitur tortor pellentesque nibh aenean quam.",
+      image: "/images/scholars/justin-kays-modina.jpg",
+      imageAlt: "AR Foundation scholar Justin Kays Modina, Academic Honor awardee and Licensed Professional Teacher from Visayas State University",
+      accentColor: "sun",
+    },
+    {
+      id: "julianne-evans-jauco",
+      name: "Julianne Evans Jauco",
+      school: "Technological University of the Philippines",
+      degree: "Bachelor of Science in Electrical Engineering",
+      awards: ["Passed Electrical Engineers Licensure Exam"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas mattis sed convallis tristique sem proin ut ligula vel nunc egestas porttitor morbi lectus risus.",
+      image: "/images/scholars/julianne-evans-jauco.jpg",
+      imageAlt: "AR Foundation scholar Julianne Evans Jauco, Electrical Engineering graduate and Board Exam Passer from TUP",
+      accentColor: "blue",
+    },
+    {
+      id: "reena-red-anzures",
+      name: "Reena Red Anzures",
+      school: "AR Foundation Engineering Scholar",
+      degree: "Electronics Engineering",
+      awards: ["Passed Electronics Engineers Licensure Examination (April 2024)"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque volutpat condimentum velit class aptent taciti sociosqu ad litora torquent per conubia nostra.",
+      image: "/images/scholars/reena-red-anzures.jpg",
+      imageAlt: "AR Foundation scholar Reena Red Anzures, Electronics Engineers Licensure Examination passer",
+      accentColor: "coral",
+    },
+    {
+      id: "cye-jsha-bronto",
+      name: "Cye Jsha Bronto",
+      school: "University of Perpetual Help System Laguna",
+      degree: "Bachelor of Science in Business Administration / Marketing Management",
+      awards: ["College Graduate"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec ante sed lacinia urna non tincidunt mattis tortor neque adipiscing diam a cursus ipsum ante quis turpis.",
+      image: "/images/scholars/cye-jsha-bronto.jpg",
+      imageAlt: "AR Foundation scholar Cye Jsha Bronto, BS Business Administration Marketing Management graduate",
+      accentColor: "sun",
+    },
+    {
+      id: "jonas-cererio",
+      name: "Jonas Cererio",
+      school: "University of Perpetual Help System Laguna",
+      degree: "Bachelor of Science in Management Accounting",
+      awards: ["College Graduate"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi ut fringilla suspendisse potenti nunc feugiat mi a tellus consequat imperdiet vestibulum sapien.",
+      image: "/images/scholars/jonas-cererio.jpg",
+      imageAlt: "AR Foundation scholar Jonas Cererio, BS Management Accounting graduate",
+      accentColor: "blue",
+    },
+    {
+      id: "maria-elena-miguel",
+      name: "Maria Elena Miguel",
+      school: "University of Perpetual Help System Laguna",
+      degree: "Bachelor of Science in Hospitality Management",
+      awards: ["College Graduate"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quam etiam ultrices suspendisse in justo eu magna luctus suscipit sed lectus integer euismod lacus.",
+      image: "/images/scholars/maria-elena-miguel.jpg",
+      imageAlt: "AR Foundation scholar Maria Elena Miguel, BS Hospitality Management graduate",
+      accentColor: "coral",
+    },
+    {
+      id: "paul-adrean-reyes",
+      name: "Paul Adrean Reyes",
+      school: "Philippine Merchant Marine School Las Piñas",
+      degree: "Bachelor of Science in Marine Engineering",
+      awards: ["College Graduate"],
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae morbi lacinia molestie dui.",
+      image: "/images/scholars/paul-adrean-reyes.jpg",
+      imageAlt: "AR Foundation scholar Paul Adrean Reyes, BS Marine Engineering graduate from PMMS Las Piñas",
+      accentColor: "blue",
+    },
+  ] satisfies ScholarItem[],
   donationChannels: [
     {
       id: "gcash",

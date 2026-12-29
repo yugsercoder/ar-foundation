@@ -39,7 +39,7 @@ export function Navbar({
   useLayoutEffect(() => {
     const updatePill = () => {
       const activeEl = tabRefs.current[activePage];
-      if (!activeEl) return;
+      if (!activeEl || activeEl.offsetWidth === 0) return;
       setPillStyle({
         left: activeEl.offsetLeft,
         width: activeEl.offsetWidth,
@@ -109,11 +109,11 @@ export function Navbar({
           </span>
         </button>
 
-        {/* 3-page top bar navigation with gliding active pill */}
+        {/* Multi-page top bar navigation with gliding active pill */}
         <nav
           ref={navRef}
           aria-label="Page navigation"
-          className="relative hidden items-center gap-1 rounded-full bg-[#f1f6fc]/80 p-1 md:flex"
+          className="relative hidden items-center gap-1 rounded-full bg-[#f1f6fc]/80 p-1 lg:flex"
         >
           <span
             aria-hidden="true"
@@ -136,7 +136,7 @@ export function Navbar({
                 type="button"
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => onNavigate(tab.id)}
-                className={`focus-ring relative z-10 whitespace-nowrap rounded-full px-5 py-1.5 text-[0.9375rem] font-bold transition-colors duration-150 active:scale-[0.97] ${
+                className={`focus-ring relative z-10 whitespace-nowrap rounded-full px-4 py-1.5 text-[0.9375rem] font-bold transition-colors duration-150 active:scale-[0.97] xl:px-5 ${
                   isActive
                     ? "text-[#0068d6]"
                     : "text-[#455974] hover:text-[#0b1b36]"
@@ -148,7 +148,7 @@ export function Navbar({
           })}
         </nav>
 
-        <div className="hidden shrink-0 md:block">
+        <div className="hidden shrink-0 lg:block">
           <GiveWithHeartButton onClick={onGoDonate} size="sm" />
         </div>
 
@@ -159,7 +159,7 @@ export function Navbar({
           aria-controls="mobile-nav-panel"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           data-open={menuOpen}
-          className="burger-btn focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0b1b36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 md:hidden"
+          className="burger-btn focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0b1b36] transition-colors duration-150 hover:bg-[#eef5fc] active:scale-95 lg:hidden"
         >
           <span
             aria-hidden="true"
@@ -177,7 +177,7 @@ export function Navbar({
         aria-label="Mobile page navigation"
         aria-hidden={!menuOpen}
         data-open={menuOpen}
-        className="mobile-menu-panel glass-chrome mx-auto mt-2.5 max-w-6xl rounded-3xl border border-white/80 p-4 shadow-[0_20px_48px_-16px_rgba(11,27,54,0.22)] md:hidden"
+        className="mobile-menu-panel glass-chrome mx-auto mt-2.5 max-w-6xl rounded-3xl border border-white/80 p-4 shadow-[0_20px_48px_-16px_rgba(11,27,54,0.22)] lg:hidden"
       >
         <div className="flex flex-col gap-1">
           {SITE_CONTENT.pageTabs.map((tab) => {
