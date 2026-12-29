@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Award, GraduationCap, School, X, ZoomIn } from "lucide-react";
+import { Award, GraduationCap, School, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { SITE_CONTENT, type ScholarItem } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
@@ -158,13 +158,6 @@ export function ScholarsPageView({
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className="glass-chrome pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.8125rem] font-bold text-[#0b1b36] opacity-90 shadow-sm ring-1 ring-white/80 transition-opacity duration-150 group-hover:opacity-100"
-                    >
-                      <ZoomIn className="h-3.5 w-3.5 text-[#0068d6]" />
-                      View full
-                    </span>
                   </button>
 
                   {/* Structured Scholar Achievements & Lorem Ipsum Story */}
