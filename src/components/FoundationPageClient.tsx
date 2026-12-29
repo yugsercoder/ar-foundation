@@ -111,7 +111,7 @@ export function FoundationPageClient() {
         if (window.location.hash !== nextHash) {
           window.history.pushState(null, "", nextHash);
         }
-        if (!options?.projectId) {
+        if (!options?.projectId && !options?.scholarId) {
           window.scrollTo({
             top: 0,
             behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
