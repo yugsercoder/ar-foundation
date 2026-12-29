@@ -26,7 +26,6 @@ import {
 } from "@/lib/impact";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { InteractiveButton } from "./InteractiveButton";
-import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
 interface DonatePageViewProps {
@@ -219,11 +218,11 @@ export function DonatePageView({
 
       {/* Side-by-side Rough Estimate (Left) + QR Scan Donation Card (Right) */}
       <section className="bg-white py-10 sm:py-16">
-        <ScrollReveal className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-7 lg:grid-cols-12">
             {/* LEFT: Cobalt Rough Estimate Builder */}
             <div
-              className="relative overflow-hidden rounded-[2.25rem] p-6 text-white shadow-[0_32px_72px_-28px_rgba(0,79,168,0.42)] sm:p-9 lg:col-span-7"
+              className="scroll-driven-section relative overflow-hidden rounded-[2.25rem] p-6 text-white shadow-[0_32px_72px_-28px_rgba(0,79,168,0.42)] sm:p-9 lg:col-span-7"
               style={{
                 background:
                   "radial-gradient(circle at 88% 14%, rgba(247, 185, 36, 0.28), transparent 44%), radial-gradient(circle at 10% 90%, rgba(229, 72, 66, 0.22), transparent 46%), linear-gradient(135deg, #0068d6 0%, #073d8c 100%)",
@@ -527,7 +526,7 @@ export function DonatePageView({
               )}
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
     </div>
   );

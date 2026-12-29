@@ -20,7 +20,6 @@ import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
 import { InteractiveButton } from "./InteractiveButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
-import { ScrollReveal } from "./ScrollReveal";
 
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 const LIVE_PAGE_SIZE = 50; // Matches firestore.rules isValidListQuery(50)
@@ -304,7 +303,7 @@ export function WallOfHopePageView() {
 
       {/* Main Wall Workspace: Sticky Composer (Left) + Full Messages Grid (Right) */}
       <section className="bg-[#fffdf7] py-12 sm:py-20">
-        <ScrollReveal className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* LEFT: Sticky Note Composer */}
             <div className="lg:sticky lg:top-28 lg:col-span-4">
@@ -454,30 +453,31 @@ export function WallOfHopePageView() {
               ) : (
                 <div className="grid content-start gap-5 sm:grid-cols-2">
                   {allWishes.map((wish, idx) => (
-                    <article
-                      key={wish.id}
-                      className={`wish-note-card flex flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
-                        TONE_SURFACE[wish.tone]
-                      } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
-                    >
-                      <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
-                        &ldquo;{wish.message}&rdquo;
-                      </p>
-                      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-[0.9375rem]">
-                        <p className="font-bold text-[#0b1b36]">
-                          {wish.author}
-                          <span className="font-normal text-[#455974]">
-                            {" "}
-                            · {wish.city}
-                          </span>
+                    <div key={wish.id} className="scroll-driven-card">
+                      <article
+                        className={`wish-note-card flex h-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                          TONE_SURFACE[wish.tone]
+                        } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
+                      >
+                        <p className="text-[1.0625rem] font-medium leading-[1.6] text-[#0b1b36]">
+                          &ldquo;{wish.message}&rdquo;
                         </p>
-                        {wish.dateLabel && (
-                          <span className="text-[0.875rem] text-[#455974]">
-                            {wish.dateLabel}
-                          </span>
-                        )}
-                      </div>
-                    </article>
+                        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-[0.9375rem]">
+                          <p className="font-bold text-[#0b1b36]">
+                            {wish.author}
+                            <span className="font-normal text-[#455974]">
+                              {" "}
+                              · {wish.city}
+                            </span>
+                          </p>
+                          {wish.dateLabel && (
+                            <span className="text-[0.875rem] text-[#455974]">
+                              {wish.dateLabel}
+                            </span>
+                          )}
+                        </div>
+                      </article>
+                    </div>
                   ))}
                 </div>
               )}
@@ -503,7 +503,7 @@ export function WallOfHopePageView() {
               )}
             </div>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
     </div>
   );

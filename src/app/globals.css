@@ -258,7 +258,47 @@ button,
   }
 }
 
-/* Minimal one-shot scroll reveal (one gentle glide per section, compositor-only) */
+/* Native CSS Scroll-Driven Reveal (3-line view() timeline with safe fallback) */
+@keyframes scrollGlideIn {
+  from {
+    opacity: 0.08;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scrollCardGlideIn {
+  from {
+    opacity: 0.06;
+    transform: translateY(24px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Native GPU-composited scroll-driven animations (Chrome, Edge, Safari 26+, Firefox 159+) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-driven-section {
+      animation: scrollGlideIn auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 24%;
+    }
+
+    .scroll-driven-card {
+      animation: scrollCardGlideIn auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+/* IntersectionObserver fallback for older browsers without animation-timeline: view() */
 .scroll-reveal {
   transition:
     opacity 460ms var(--ease-out),
@@ -267,15 +307,22 @@ button,
 
 .scroll-reveal-hidden {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px) scale(0.98);
 }
 
 .scroll-reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-driven-section,
+  .scroll-driven-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
   .scroll-reveal,
   .scroll-reveal-hidden,
   .scroll-reveal-visible {

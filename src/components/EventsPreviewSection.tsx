@@ -53,9 +53,9 @@ export function EventsPreviewSection({
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {SITE_CONTENT.projects.map((project) => (
+            <div key={project.id} className="scroll-driven-card flex">
             <article
-              key={project.id}
-              className="group flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(11,27,54,0.22)]"
+              className="group flex w-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-[0_20px_50px_-24px_rgba(11,27,54,0.16)] ring-1 ring-[#d8e5f3] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(11,27,54,0.22)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#dfecf8]">
                 <Image
@@ -113,6 +113,7 @@ export function EventsPreviewSection({
                 </div>
               </div>
             </article>
+            </div>
           ))}
         </div>
       </ScrollReveal>

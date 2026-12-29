@@ -102,7 +102,7 @@ export function ProjectsPageView({
                 <article
                   key={project.id}
                   id={`project-detail-${project.id}`}
-                  className={`scroll-mt-32 grid items-center gap-8 rounded-[2.25rem] p-5 transition-[box-shadow,border-color] duration-200 sm:p-8 lg:grid-cols-12 ${
+                  className={`scroll-driven-card scroll-mt-32 grid items-center gap-8 rounded-[2.25rem] p-5 transition-[box-shadow,border-color] duration-200 sm:p-8 lg:grid-cols-12 ${
                     isHighlighted
                       ? "bg-[#f4f9ff] shadow-[0_24px_60px_-24px_rgba(0,104,214,0.22)] ring-2 ring-[#0068d6]/40"
                       : "bg-[#f8fbff] ring-1 ring-[#d8e5f3]"

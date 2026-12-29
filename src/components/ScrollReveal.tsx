@@ -5,36 +5,53 @@ import { useEffect, useRef, useState } from "react";
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
+  /** Set to "card" for individual cards or "section" for larger containers */
+  variant?: "section" | "card";
 }
 
-export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
+export function ScrollReveal({
+  children,
+  className = "",
+  variant = "section",
+}: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"idle" | "hidden" | "visible">("idle");
+  const [fallbackState, setFallbackState] = useState<
+    "native" | "hidden" | "visible"
+  >("native");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Honor reduced motion: keep content immediately visible with zero movement
+    // Respect reduced motion
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setState("visible");
+      setFallbackState("visible");
       return;
     }
 
-    // If already in or above the viewport on initial load, reveal immediately
+    // If browser supports native CSS scroll-driven animations, let CSS handle it on the GPU
+    if (
+      typeof CSS !== "undefined" &&
+      CSS.supports("(animation-timeline: view()) and (animation-range: entry)")
+    ) {
+      setFallbackState("native");
+      return;
+    }
+
+    // Graceful IntersectionObserver fallback for older browsers
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) {
-      setState("visible");
+      setFallbackState("visible");
       return;
     }
 
-    setState("hidden");
+    setFallbackState("hidden");
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setState("visible");
+            setFallbackState("visible");
             observer.disconnect();
             break;
           }
@@ -47,15 +64,18 @@ export function ScrollReveal({ children, className = "" }: ScrollRevealProps) {
     return () => observer.disconnect();
   }, []);
 
-  const revealClass =
-    state === "hidden"
+  const nativeClass =
+    variant === "card" ? "scroll-driven-card" : "scroll-driven-section";
+
+  const stateClass =
+    fallbackState === "hidden"
       ? "scroll-reveal scroll-reveal-hidden"
-      : state === "visible"
+      : fallbackState === "visible"
         ? "scroll-reveal scroll-reveal-visible"
-        : "";
+        : nativeClass;
 
   return (
-    <div ref={ref} className={`${revealClass} ${className}`}>
+    <div ref={ref} className={`${stateClass} ${className}`}>
       {children}
     </div>
   );
