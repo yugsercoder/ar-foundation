@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 const ACCENT_LINE = {
   blue: "bg-[#0068d6]",
@@ -114,8 +115,11 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
     <section
       id="projects"
       aria-label="AR Foundation projects"
-      className="scroll-mt-28 bg-[#eef5fc] py-24 sm:py-32"
+      className="relative scroll-mt-28 overflow-clip bg-[#eef5fc] py-24 sm:py-32"
     >
+      <SectionHeartBackdrop tone="blue" position="bottom-left" />
+
+      <div className="relative z-10">
       <ScrollReveal>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -251,6 +255,7 @@ export function ProjectsCarousel({ focusRequest }: ProjectsCarouselProps) {
         })}
       </div>
       </ScrollReveal>
+      </div>
     </section>
   );
 }

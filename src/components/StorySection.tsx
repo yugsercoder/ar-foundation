@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Compass, HeartHandshake } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 export function StorySection() {
   const { missionVision } = SITE_CONTENT;
@@ -14,6 +15,8 @@ export function StorySection() {
           "radial-gradient(circle at 82% 24%, rgba(31, 168, 244, 0.22), transparent 46%), radial-gradient(circle at 14% 88%, rgba(247, 185, 36, 0.16), transparent 44%)",
       }}
     >
+      <SectionHeartBackdrop tone="navy-gold" position="top-right" withTwin />
+
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">

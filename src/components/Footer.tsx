@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONTENT, type PageId } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -19,6 +20,8 @@ export function Footer({ onNavigate, onGoDonate }: FooterProps) {
           "radial-gradient(circle at 20% 0%, rgba(247, 185, 36, 0.16), transparent 40%), radial-gradient(circle at 85% 10%, rgba(31, 168, 244, 0.18), transparent 42%)",
       }}
     >
+      <SectionHeartBackdrop tone="navy-gold" position="top-right" />
+
       <div className="relative z-10 mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">
         <div className="scroll-driven-section flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-14 lg:flex-row lg:items-end">
           <div className="max-w-xl">

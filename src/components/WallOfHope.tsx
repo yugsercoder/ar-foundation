@@ -13,6 +13,7 @@ import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
 import { InteractiveButton } from "./InteractiveButton";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface WallOfHopeProps {
   onOpenWallPage: () => void;
@@ -113,7 +114,9 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
       id="wishes"
       className="relative scroll-mt-28 overflow-clip bg-[#fffdf7] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <SectionHeartBackdrop tone="coral" position="top-left" withTwin />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">

@@ -14,6 +14,7 @@ import { getDb, isFirebaseConfigured } from "@/lib/firebase";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 import { SegmentedTabs } from "./SegmentedTabs";
 
 interface WarmthHeartBloom {
@@ -188,22 +189,8 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
           "radial-gradient(circle at 12% 18%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 88% 82%, rgba(229, 72, 66, 0.12), transparent 48%), #fff9eb",
       }}
     >
-      {/* Large subtle hand-sketched AR heart background motif */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 520"
-        className="pointer-events-none absolute -right-24 top-8 h-[420px] w-[520px] opacity-[0.14]"
-        fill="none"
-      >
-        <path
-          d="M400 470C270 375 130 295 130 185C130 112 188 60 258 60C320 60 368 100 400 156C432 100 480 60 542 60C612 60 670 112 670 185C670 295 530 375 400 470Z"
-          stroke="#f59e0b"
-          strokeWidth="22"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="34 22"
-        />
-      </svg>
+      {/* Hand-sketched AR heart background motif with gentle scroll parallax */}
+      <SectionHeartBackdrop tone="sun" position="top-right" withTwin />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <ScrollReveal>

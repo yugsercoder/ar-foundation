@@ -5,6 +5,7 @@ import { Award, GraduationCap, School, X, ZoomIn } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { SITE_CONTENT, type ScholarItem } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface ScholarsPageViewProps {
   focusRequest?: { scholarId: string; nonce: number } | null;
@@ -93,7 +94,9 @@ export function ScholarsPageView({
             "radial-gradient(circle at 82% 20%, rgba(247, 185, 36, 0.22), transparent 44%), radial-gradient(circle at 14% 84%, rgba(31, 168, 244, 0.24), transparent 46%)",
         }}
       >
-        <div className="hero-scroll-copy mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="navy-sky" position="top-right" />
+
+        <div className="hero-scroll-copy relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.7rem,6vw,4.7rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
@@ -128,7 +131,9 @@ export function ScholarsPageView({
         aria-label="AR Foundation scholars showcase"
         className="relative overflow-clip bg-[#f4f9ff] py-16 sm:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="sun" position="top-left" withTwin />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid gap-8 md:grid-cols-2">
             {SITE_CONTENT.scholars.map((scholar, idx) => (
               <div

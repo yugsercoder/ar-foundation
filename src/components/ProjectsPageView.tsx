@@ -8,6 +8,7 @@ import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { ProgramsShowcase } from "./ProgramsShowcase";
 import { ProjectsCarousel } from "./ProjectsCarousel";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface ProjectsPageViewProps {
   focusRequest: { projectId: string; nonce: number } | null;
@@ -50,7 +51,9 @@ export function ProjectsPageView({
             "radial-gradient(circle at 86% 20%, rgba(31, 168, 244, 0.16), transparent 44%), radial-gradient(circle at 14% 85%, rgba(247, 185, 36, 0.2), transparent 46%)",
         }}
       >
-        <div className="hero-scroll-copy mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="sun" position="top-right" />
+
+        <div className="hero-scroll-copy relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.5rem,5.4vw,4.2rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1b36]">
@@ -84,7 +87,9 @@ export function ProjectsPageView({
         aria-label="Detailed project stories"
         className="relative overflow-clip bg-white py-20 sm:py-28"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="coral" position="top-right" withTwin />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
               <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0b1b36]">

@@ -20,6 +20,7 @@ import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
 import { InteractiveButton } from "./InteractiveButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 const STORAGE_KEY = "ar-foundation-wishes-v1";
 const LIVE_PAGE_SIZE = 50; // Matches firestore.rules isValidListQuery(50)
@@ -290,7 +291,9 @@ export function WallOfHopePageView() {
             "radial-gradient(circle at 14% 20%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 86% 80%, rgba(229, 72, 66, 0.14), transparent 46%)",
         }}
       >
-        <div className="hero-scroll-copy mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="coral" position="top-right" />
+
+        <div className="hero-scroll-copy relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.4rem,5.2vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1b36]">
               Wall of Hope
@@ -312,7 +315,9 @@ export function WallOfHopePageView() {
 
       {/* Main Wall Workspace: Sticky Composer (Left) + Full Messages Grid (Right) */}
       <section className="relative overflow-clip bg-[#fffdf7] py-12 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="sun" position="bottom-right" withTwin />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* LEFT: Sticky Note Composer */}
             <div className="lg:sticky lg:top-28 lg:col-span-4">

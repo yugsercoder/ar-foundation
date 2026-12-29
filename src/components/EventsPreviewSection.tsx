@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { InteractiveButton } from "./InteractiveButton";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface EventsPreviewSectionProps {
   onReadMoreProject: (projectId: string) => void;
@@ -27,7 +28,9 @@ export function EventsPreviewSection({
       aria-label="Foundation events"
       className="relative overflow-clip bg-[#eef5fc] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <SectionHeartBackdrop tone="blue" position="bottom-right" withTwin />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">

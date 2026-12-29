@@ -11,6 +11,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { InteractiveButton } from "./InteractiveButton";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 interface ScholarsPreviewSectionProps {
   onMeetAllScholars: () => void;
@@ -126,7 +127,9 @@ export function ScholarsPreviewSection({
       aria-roledescription="carousel"
       className="relative overflow-clip bg-white py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <SectionHeartBackdrop tone="blue" position="bottom-left" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="scroll-driven-section flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0b1b36]">
@@ -183,7 +186,7 @@ export function ScholarsPreviewSection({
             scrollToIndex(activeIndex - 1);
           }
         }}
-        className="scroll-driven-section projects-carousel-track focus-ring relative mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
+        className="scroll-driven-section projects-carousel-track focus-ring relative z-10 mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
       >
         {scholars.map((scholar) => (
           <div

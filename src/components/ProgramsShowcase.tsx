@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SITE_CONTENT, type PillarId } from "@/data/siteContent";
 import { ScrollReveal } from "./ScrollReveal";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
 const ACCENT_MAP = {
   blue: {
@@ -79,8 +80,13 @@ export function ProgramsShowcase() {
   }, [activeIndex]);
 
   return (
-    <section id="programs" className="scroll-mt-28 bg-white py-24 sm:py-32">
-      <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section
+      id="programs"
+      className="relative scroll-mt-28 overflow-clip bg-white py-24 sm:py-32"
+    >
+      <SectionHeartBackdrop tone="sun" position="bottom-left" />
+
+      <ScrollReveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="font-[family-name:var(--font-display)] text-[var(--text-heading)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0b1b36]">
             Practical care built around everyday family needs

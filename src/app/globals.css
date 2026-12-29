@@ -352,6 +352,24 @@ button,
   }
 }
 
+@keyframes heartFloatForward {
+  from {
+    transform: translateY(26px) rotate(-5deg) scale(0.95);
+  }
+  to {
+    transform: translateY(-26px) rotate(5deg) scale(1.03);
+  }
+}
+
+@keyframes heartFloatReverse {
+  from {
+    transform: translateY(24px) rotate(5deg) scale(0.95);
+  }
+  to {
+    transform: translateY(-24px) rotate(-5deg) scale(1.03);
+  }
+}
+
 @keyframes scrollSlideFromLeft {
   from {
     opacity: 0;
@@ -442,6 +460,20 @@ button,
       animation-range: entry 0% cover 48%;
     }
 
+    .heart-float-forward {
+      will-change: transform;
+      animation: heartFloatForward auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+
+    .heart-float-reverse {
+      will-change: transform;
+      animation: heartFloatReverse auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+
     .scroll-slide-left {
       animation: scrollSlideFromLeft auto linear both;
       animation-timeline: view(block);
@@ -483,6 +515,8 @@ button,
   .scroll-card-left,
   .scroll-card-right,
   .scroll-media-zoom,
+  .heart-float-forward,
+  .heart-float-reverse,
   .scroll-slide-left,
   .scroll-slide-right {
     animation: none;

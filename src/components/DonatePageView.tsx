@@ -26,6 +26,7 @@ import {
 } from "@/lib/impact";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { InteractiveButton } from "./InteractiveButton";
+import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 import { SegmentedTabs } from "./SegmentedTabs";
 
 interface DonatePageViewProps {
@@ -196,7 +197,9 @@ export function DonatePageView({
             "radial-gradient(circle at 15% 20%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 86% 80%, rgba(0, 104, 214, 0.12), transparent 46%)",
         }}
       >
-        <div className="hero-scroll-copy mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="sun" position="top-right" />
+
+        <div className="hero-scroll-copy relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(2.4rem,5vw,3.9rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#0b1b36]">
               Give with care
@@ -218,7 +221,9 @@ export function DonatePageView({
 
       {/* Side-by-side Rough Estimate (Left) + QR Scan Donation Card (Right) */}
       <section className="relative overflow-clip bg-white py-10 sm:py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeartBackdrop tone="blue" position="bottom-left" withTwin />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-7 lg:grid-cols-12">
             {/* LEFT: Cobalt Rough Estimate Builder */}
             <div
