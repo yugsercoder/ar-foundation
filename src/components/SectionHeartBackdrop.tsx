@@ -6,49 +6,44 @@ interface SectionHeartBackdropProps {
 
 const TONE_STYLES = {
   sun: {
-    stroke: "#f59e0b",
-    twinStroke: "#e54842",
     opacityClass: "opacity-[0.14]",
     twinOpacityClass: "opacity-[0.09]",
+    filterClass: "saturate-[0.95]",
   },
   blue: {
-    stroke: "#0068d6",
-    twinStroke: "#1fa8f4",
-    opacityClass: "opacity-[0.1]",
+    opacityClass: "opacity-[0.12]",
     twinOpacityClass: "opacity-[0.08]",
+    filterClass: "saturate-[0.95]",
   },
   coral: {
-    stroke: "#e54842",
-    twinStroke: "#f59e0b",
-    opacityClass: "opacity-[0.11]",
-    twinOpacityClass: "opacity-[0.09]",
+    opacityClass: "opacity-[0.13]",
+    twinOpacityClass: "opacity-[0.085]",
+    filterClass: "saturate-[0.95]",
   },
   "navy-gold": {
-    stroke: "#f7b924",
-    twinStroke: "#60c5ff",
-    opacityClass: "opacity-[0.11]",
-    twinOpacityClass: "opacity-[0.08]",
+    opacityClass: "opacity-[0.15]",
+    twinOpacityClass: "opacity-[0.09]",
+    filterClass: "brightness-110 saturate-110",
   },
   "navy-sky": {
-    stroke: "#60c5ff",
-    twinStroke: "#f7b924",
-    opacityClass: "opacity-[0.11]",
-    twinOpacityClass: "opacity-[0.08]",
+    opacityClass: "opacity-[0.15]",
+    twinOpacityClass: "opacity-[0.09]",
+    filterClass: "brightness-110 saturate-110",
   },
 } as const;
 
 const POSITION_CLASSES = {
-  "top-right": "-right-24 top-6 sm:-right-20 sm:top-8",
-  "top-left": "-left-24 top-6 sm:-left-20 sm:top-8",
-  "bottom-right": "-right-24 bottom-4 sm:-right-20 sm:bottom-6",
-  "bottom-left": "-left-24 bottom-4 sm:-left-20 sm:bottom-6",
+  "top-right": "-right-20 top-4 sm:-right-16 sm:top-6",
+  "top-left": "-left-20 top-4 sm:-left-16 sm:top-6",
+  "bottom-right": "-right-20 bottom-2 sm:-right-16 sm:bottom-4",
+  "bottom-left": "-left-20 bottom-2 sm:-left-16 sm:bottom-4",
 } as const;
 
 const TWIN_POSITION_CLASSES = {
-  "top-right": "-left-16 bottom-12",
-  "top-left": "-right-16 bottom-12",
-  "bottom-right": "-left-16 top-14",
-  "bottom-left": "-right-16 top-14",
+  "top-right": "-left-12 bottom-10",
+  "top-left": "-right-12 bottom-10",
+  "bottom-right": "-left-12 top-12",
+  "bottom-left": "-right-12 top-12",
 } as const;
 
 export function SectionHeartBackdrop({
@@ -64,46 +59,46 @@ export function SectionHeartBackdrop({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 select-none overflow-clip"
     >
-      {/* Primary dashed AR Foundation heart watermark with subtle scroll-scrubbed float */}
-      <svg
-        viewBox="0 0 800 520"
-        className={`heart-backdrop-float absolute h-[340px] w-[420px] sm:h-[420px] sm:w-[520px] ${
+      {/* Primary AR Foundation emblem watermark with scroll-scrubbed parallax float */}
+      <div
+        className={`heart-backdrop-float absolute h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] ${
           POSITION_CLASSES[position]
         } ${palette.opacityClass} ${
           isLeft ? "heart-float-reverse" : "heart-float-forward"
         }`}
-        fill="none"
       >
-        <path
-          d="M400 470C270 375 130 295 130 185C130 112 188 60 258 60C320 60 368 100 400 156C432 100 480 60 542 60C612 60 670 112 670 185C670 295 530 375 400 470Z"
-          stroke={palette.stroke}
-          strokeWidth="22"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="34 22"
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/ar-foundation-mark.png"
+          alt=""
+          width={390}
+          height={390}
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-contain ${palette.filterClass}`}
         />
-      </svg>
+      </div>
 
-      {/* Optional smaller companion heart on the opposite corner for balanced warmth */}
+      {/* Optional smaller companion AR Foundation emblem on the opposite corner */}
       {withTwin && (
-        <svg
-          viewBox="0 0 800 520"
-          className={`heart-backdrop-float absolute hidden h-[220px] w-[270px] lg:block ${
+        <div
+          className={`heart-backdrop-float absolute hidden h-[210px] w-[210px] lg:block ${
             TWIN_POSITION_CLASSES[position]
           } ${palette.twinOpacityClass} ${
             isLeft ? "heart-float-forward" : "heart-float-reverse"
           }`}
-          fill="none"
         >
-          <path
-            d="M400 470C270 375 130 295 130 185C130 112 188 60 258 60C320 60 368 100 400 156C432 100 480 60 542 60C612 60 670 112 670 185C670 295 530 375 400 470Z"
-            stroke={palette.twinStroke}
-            strokeWidth="24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray="34 24"
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ar-foundation-mark.png"
+            alt=""
+            width={210}
+            height={210}
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full object-contain ${palette.filterClass}`}
           />
-        </svg>
+        </div>
       )}
     </div>
   );
