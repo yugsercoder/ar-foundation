@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Award, GraduationCap, School, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { SITE_CONTENT, type ScholarItem } from "@/data/siteContent";
+import { Award, GraduationCap, School } from "lucide-react";
+import { useEffect } from "react";
+import { SITE_CONTENT } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
 import { SectionHeartBackdrop } from "./SectionHeartBackdrop";
 
@@ -22,12 +22,6 @@ export function ScholarsPageView({
   focusRequest,
   onGoDonate,
 }: ScholarsPageViewProps) {
-  const [selectedScholar, setSelectedScholar] = useState<ScholarItem | null>(
-    null
-  );
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const dialogTitleId = useId();
-
   useEffect(() => {
     if (!focusRequest) return;
     const el = document.getElementById(`scholar-${focusRequest.scholarId}`);
@@ -40,49 +34,6 @@ export function ScholarsPageView({
       });
     }
   }, [focusRequest]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selectedScholar && !dialog.open) {
-      dialog.showModal();
-    } else if (!selectedScholar && dialog.open) {
-      dialog.close();
-    }
-  }, [selectedScholar]);
-
-  // Light-dismiss fallback for browsers without native closedby="any"
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
-
-    const isOutside = (e: PointerEvent) => {
-      const r = dialog.getBoundingClientRect();
-      return (
-        e.clientX < r.left ||
-        e.clientX > r.right ||
-        e.clientY < r.top ||
-        e.clientY > r.bottom
-      );
-    };
-
-    let pressedOutside = false;
-    const onDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
-        dialog.close();
-      }
-    };
-
-    dialog.addEventListener("pointerdown", onDown);
-    dialog.addEventListener("pointerup", onUp);
-    return () => {
-      dialog.removeEventListener("pointerdown", onDown);
-      dialog.removeEventListener("pointerup", onUp);
-    };
-  }, []);
 
   return (
     <div>
@@ -142,13 +93,8 @@ export function ScholarsPageView({
                 className={`${idx % 2 === 0 ? "scroll-card-left" : "scroll-card-right"} flex scroll-mt-28`}
               >
                 <article className="interactive-card group flex w-full flex-col rounded-[2.25rem] bg-white shadow-[0_24px_56px_-26px_rgba(11,27,54,0.18)] ring-1 ring-[#d8e5f3]">
-                  {/* Clickable full square graduation graphic */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedScholar(scholar)}
-                    aria-label={`View full achievement card for ${scholar.name}`}
-                    className="focus-ring relative aspect-square w-full overflow-hidden bg-[#eaf2fa] text-left"
-                  >
+                  {/* Full square graduation graphic */}
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#eaf2fa]">
                     <div className="scroll-media-zoom relative h-full w-full">
                       <Image
                         src={scholar.image}
@@ -158,7 +104,7 @@ export function ScholarsPageView({
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                  </button>
+                  </div>
 
                   {/* Structured Scholar Achievements & Lorem Ipsum Story */}
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
@@ -188,9 +134,9 @@ export function ScholarsPageView({
 
                       {/* Verified Awards & Licensure Milestones */}
                       <ul className="mt-4 space-y-2 rounded-2xl bg-[#fff9eb] p-4 ring-1 ring-[#f7b924]/35">
-                        {scholar.awards.map((award, idx) => (
+                        {scholar.awards.map((award, awardIdx) => (
                           <li
-                            key={idx}
+                            key={awardIdx}
                             className="flex items-start gap-2 text-[0.9375rem] font-bold leading-snug text-[#0b1b36]"
                           >
                             <Award
@@ -213,50 +159,6 @@ export function ScholarsPageView({
           </div>
         </div>
       </section>
-
-      {/* Native HTML <dialog> lightbox to zoom any scholar's graduation & board-exam graphic */}
-      <dialog
-        ref={dialogRef}
-        aria-labelledby={dialogTitleId}
-        {...({ closedby: "any" } as Record<string, string>)}
-        onClose={() => {
-          if (dialogRef.current) {
-            dialogRef.current.returnValue = "";
-          }
-          setSelectedScholar(null);
-        }}
-        className="scholar-lightbox"
-      >
-        {selectedScholar && (
-          <div className="p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-4 pb-3">
-              <h2
-                id={dialogTitleId}
-                className="font-[family-name:var(--font-display)] text-[1.125rem] font-extrabold text-[#0b1b36]"
-              >
-                {selectedScholar.name}
-              </h2>
-              <button
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-                aria-label="Close scholar preview"
-                className="focus-ring inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#455974] transition-colors duration-150 hover:bg-[#eef5fc] hover:text-[#0b1b36] active:scale-95"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#eaf2fa]">
-              <Image
-                src={selectedScholar.image}
-                alt={selectedScholar.imageAlt}
-                fill
-                sizes="(max-width: 768px) 92vw, 680px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        )}
-      </dialog>
     </div>
   );
 }
