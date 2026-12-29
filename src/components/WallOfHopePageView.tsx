@@ -275,7 +275,7 @@ export function WallOfHopePageView() {
     <div>
       {/* Wall of Hope opening header */}
       <section
-        className="relative overflow-hidden bg-[#fff9eb] pb-12 pt-[120px] sm:pb-14 sm:pt-[134px]"
+        className="relative overflow-clip bg-[#fff9eb] pb-12 pt-[120px] sm:pb-14 sm:pt-[134px]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 14% 20%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 86% 80%, rgba(229, 72, 66, 0.14), transparent 46%)",

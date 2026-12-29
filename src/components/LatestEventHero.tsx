@@ -20,7 +20,7 @@ export function LatestEventHero({
   return (
     <section
       aria-label={latestEvent.heading}
-      className="hero-scroll-stage relative flex min-h-[100svh] items-center overflow-hidden bg-[#f8fbff] pt-[96px]"
+      className="hero-scroll-stage relative flex min-h-[100svh] items-center overflow-clip bg-[#f8fbff] pt-[96px]"
     >
       {/* Full-bleed background of the latest event with scroll-linked parallax depth */}
       <div className="hero-scroll-bg pointer-events-none absolute inset-0">

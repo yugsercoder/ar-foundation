@@ -190,7 +190,7 @@ export function DonatePageView({
     <div>
       {/* Donate page header */}
       <section
-        className="relative overflow-hidden bg-[#fff9eb] pb-10 pt-[116px] sm:pb-12 sm:pt-[128px]"
+        className="relative overflow-clip bg-[#fff9eb] pb-10 pt-[116px] sm:pb-12 sm:pt-[128px]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 15% 20%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 86% 80%, rgba(0, 104, 214, 0.12), transparent 46%)",

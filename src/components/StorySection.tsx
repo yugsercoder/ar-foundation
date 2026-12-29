@@ -8,7 +8,7 @@ export function StorySection() {
   return (
     <section
       id="story"
-      className="relative scroll-mt-28 overflow-hidden bg-[#0b1b36] py-24 text-white sm:py-32"
+      className="relative scroll-mt-28 overflow-clip bg-[#0b1b36] py-24 text-white sm:py-32"
       style={{
         backgroundImage:
           "radial-gradient(circle at 82% 24%, rgba(31, 168, 244, 0.22), transparent 46%), radial-gradient(circle at 14% 88%, rgba(247, 185, 36, 0.16), transparent 44%)",

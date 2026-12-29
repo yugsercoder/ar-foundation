@@ -12,7 +12,7 @@ export function Footer({ onNavigate, onGoDonate }: FooterProps) {
   return (
     <footer
       id="contact"
-      className="relative scroll-mt-28 overflow-hidden bg-[#0b1b36] text-white"
+      className="relative scroll-mt-28 overflow-clip bg-[#0b1b36] text-white"
       style={{
         paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))",
         backgroundImage:

@@ -44,7 +44,7 @@ export function ProjectsPageView({
     <div>
       {/* Projects page header */}
       <section
-        className="relative overflow-hidden bg-[#f8fbff] pb-14 pt-[124px] sm:pb-16 sm:pt-[140px]"
+        className="relative overflow-clip bg-[#f8fbff] pb-14 pt-[124px] sm:pb-16 sm:pt-[140px]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 86% 20%, rgba(31, 168, 244, 0.16), transparent 44%), radial-gradient(circle at 14% 85%, rgba(247, 185, 36, 0.2), transparent 46%)",

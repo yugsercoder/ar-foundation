@@ -182,7 +182,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
 
   return (
     <section
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative overflow-clip py-24 sm:py-32"
       style={{
         background:
           "radial-gradient(circle at 12% 18%, rgba(247, 185, 36, 0.28), transparent 46%), radial-gradient(circle at 88% 82%, rgba(229, 72, 66, 0.12), transparent 48%), #fff9eb",
@@ -221,12 +221,13 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
         </div>
 
         {/* Interactive Warmth Heart Stage */}
+        <div className="scroll-driven-card mt-12">
         <div
           onPointerDown={handleStagePress}
           onMouseDown={(e) => {
             if (e.detail > 1) e.preventDefault();
           }}
-          className="relative mt-12 cursor-pointer select-none overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
+          className="relative cursor-pointer select-none overflow-hidden rounded-[2.25rem] bg-white p-4 shadow-[0_30px_70px_-28px_rgba(11,27,54,0.18)] ring-1 ring-[#f7b924]/30 sm:p-7"
         >
           {/* Floating AR Foundation warmth hearts spawned directly at press coordinates */}
           {hearts.map((heart) => (
@@ -346,6 +347,7 @@ export function HeroKindnessStage({ onOpenPledge }: HeroKindnessStageProps) {
               </blockquote>
             </div>
           </div>
+        </div>
         </div>
       </ScrollReveal>
     </section>
