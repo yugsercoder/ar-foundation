@@ -910,3 +910,95 @@ button,
     transition: opacity 150ms ease, visibility 150ms;
   }
 }
+
+/* ProgramsShowcase: gliding vertical tab highlight + direction-aware Lead/Support swap */
+.program-tab-indicator {
+  transition:
+    transform 280ms var(--ease-in-out),
+    height 260ms var(--ease-in-out),
+    background-color 260ms ease,
+    opacity 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .program-tab-btn[aria-selected="false"]:hover {
+    background-color: #eef5fc;
+  }
+}
+
+@keyframes programLeadDown {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes programLeadUp {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes programSupportDown {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes programSupportUp {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.program-lead-down {
+  animation: programLeadDown 300ms var(--ease-out) both;
+}
+
+.program-lead-up {
+  animation: programLeadUp 300ms var(--ease-out) both;
+}
+
+.program-support-down {
+  animation: programSupportDown 280ms var(--ease-out) 55ms both;
+}
+
+.program-support-up {
+  animation: programSupportUp 280ms var(--ease-out) 55ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-tab-indicator {
+    transition: background-color 160ms ease, opacity 140ms ease;
+  }
+
+  .program-lead-down,
+  .program-lead-up,
+  .program-support-down,
+  .program-support-up {
+    animation: pageFadeOnly 150ms ease-out both;
+  }
+}
