@@ -48,6 +48,10 @@ export function FoundationPageClient() {
     projectId: string;
     nonce: number;
   } | null>(null);
+  const [focusScholar, setFocusScholar] = useState<{
+    scholarId: string;
+    nonce: number;
+  } | null>(null);
   const [pledgeSelection, setPledgeSelection] = useState<PledgeSelection>({
     amount: 1500,
     currency: "PHP",
@@ -79,7 +83,7 @@ export function FoundationPageClient() {
   }, []);
 
   const navigateTo = useCallback(
-    (nextPage: PageId, options?: { projectId?: string }) => {
+    (nextPage: PageId, options?: { projectId?: string; scholarId?: string }) => {
       if (nextPage !== activePage) {
         setDirection(
           PAGE_ORDER[nextPage] >= PAGE_ORDER[activePage]
@@ -94,6 +98,12 @@ export function FoundationPageClient() {
         setFocusProject({ projectId: options.projectId, nonce: Date.now() });
       } else {
         setFocusProject(null);
+      }
+
+      if (options?.scholarId) {
+        setFocusScholar({ scholarId: options.scholarId, nonce: Date.now() });
+      } else {
+        setFocusScholar(null);
       }
 
       if (typeof window !== "undefined") {
@@ -126,6 +136,13 @@ export function FoundationPageClient() {
     [navigateTo]
   );
 
+  const handleOpenScholar = useCallback(
+    (scholarId: string) => {
+      navigateTo("scholars", { scholarId });
+    },
+    [navigateTo]
+  );
+
   const transitionClass =
     direction === "forward"
       ? "page-transition-forward"
@@ -152,6 +169,7 @@ export function FoundationPageClient() {
             <HeroKindnessStage onOpenPledge={handleGoDonate} />
             <ScholarsPreviewSection
               onMeetAllScholars={() => navigateTo("scholars")}
+              onSelectScholar={handleOpenScholar}
             />
             <StorySection />
             <EventsPreviewSection
@@ -163,7 +181,10 @@ export function FoundationPageClient() {
         )}
 
         {activePage === "scholars" && (
-          <ScholarsPageView onGoDonate={handleGoDonate} />
+          <ScholarsPageView
+            focusRequest={focusScholar}
+            onGoDonate={handleGoDonate}
+          />
         )}
 
         {activePage === "projects" && (

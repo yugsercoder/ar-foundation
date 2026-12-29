@@ -1122,6 +1122,119 @@ button,
   }
 }
 
+/* Scholar Spotlight Slider: directional Lead/Support swap + tactile range scrubber */
+@keyframes scholarLeadNext {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes scholarLeadPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.975);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes scholarSupportNext {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scholarSupportPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scholar-lead-next {
+  animation: scholarLeadNext 280ms var(--ease-out) both;
+}
+
+.scholar-lead-prev {
+  animation: scholarLeadPrev 280ms var(--ease-out) both;
+}
+
+.scholar-support-next {
+  animation: scholarSupportNext 240ms var(--ease-out) 45ms both;
+}
+
+.scholar-support-prev {
+  animation: scholarSupportPrev 240ms var(--ease-out) 45ms both;
+}
+
+.scholar-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.scholar-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #0068d6;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 104, 214, 0.35);
+  cursor: grab;
+  transition: transform 140ms var(--ease-out), background-color 150ms ease;
+}
+
+.scholar-range-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.12);
+  background: #004fa8;
+}
+
+.scholar-range-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #0068d6;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 104, 214, 0.35);
+  cursor: grab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scholar-lead-next,
+  .scholar-lead-prev,
+  .scholar-support-next,
+  .scholar-support-prev {
+    animation: pageFadeOnly 150ms ease-out both;
+  }
+}
+
 /* Native <dialog> lightbox for full-size scholar achievement cards */
 dialog.scholar-lightbox {
   margin: auto;
