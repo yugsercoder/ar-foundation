@@ -25,6 +25,7 @@ import {
   type PledgeSelection,
 } from "@/lib/impact";
 import { triggerLogoBurst } from "./LogoBurstLayer";
+import { InteractiveButton } from "./InteractiveButton";
 import { ScrollReveal } from "./ScrollReveal";
 import { SegmentedTabs } from "./SegmentedTabs";
 
@@ -415,14 +416,14 @@ export function DonatePageView({
                   <p className="mt-2 max-w-[32ch] text-[0.9375rem] text-[#455974]">
                     Tap below to reveal our official QR code, bank name, and account details.
                   </p>
-                  <button
-                    type="button"
+                  <InteractiveButton
+                    variant="primary"
                     onClick={handleRevealQr}
-                    className="btn-primary mt-6 w-full"
+                    className="mt-6 w-full"
                   >
                     <QrCode className="h-4 w-4" aria-hidden="true" />
-                    Show Donation QR Code
-                  </button>
+                    <span>Show Donation QR Code</span>
+                  </InteractiveButton>
                 </div>
               ) : (
                 <div className="mt-5">

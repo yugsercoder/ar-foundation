@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
+import { InteractiveButton } from "./InteractiveButton";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface EventsPreviewSectionProps {
@@ -37,14 +38,17 @@ export function EventsPreviewSection({
             </p>
           </div>
 
-          <button
-            type="button"
+          <InteractiveButton
+            variant="secondary"
             onClick={onViewAllProjects}
-            className="focus-ring inline-flex items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-[#0068d6] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,color,transform] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-[0.97] sm:self-end"
+            className="self-start sm:self-end"
           >
             <span>See all projects</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </InteractiveButton>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -94,18 +98,18 @@ export function EventsPreviewSection({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#eef5fc]">
-                  <button
-                    type="button"
+                <div className="mt-6 border-t border-[#eef5fc] pt-4">
+                  <InteractiveButton
+                    variant="secondary"
+                    size="sm"
                     onClick={() => onReadMoreProject(project.id)}
-                    className="focus-ring inline-flex items-center gap-1.5 rounded-lg py-1 font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-[#0068d6] transition-colors duration-150 hover:text-[#004fa8] active:scale-[0.97]"
                   >
                     <span>Read more</span>
                     <ArrowRight
-                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </button>
+                  </InteractiveButton>
                 </div>
               </div>
             </article>

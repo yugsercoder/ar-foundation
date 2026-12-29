@@ -132,9 +132,46 @@ button,
 }
 
 .btn-primary:focus-visible,
+.btn-secondary:focus-visible,
 .focus-ring:focus-visible {
   outline: 2px solid var(--brand-blue);
   outline-offset: 3px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--brand-blue);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: 0.8125rem 1.5rem;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 22px -12px rgba(11, 27, 54, 0.16);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms var(--ease-out);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: #ffffff;
+    border-color: rgba(0, 104, 214, 0.38);
+    color: var(--brand-blue-deep);
+    box-shadow: 0 12px 26px -12px rgba(0, 104, 214, 0.24);
+  }
 }
 
 /* Custom range slider for the Cobalt Impact Builder */
@@ -368,6 +405,24 @@ button,
     rgba(255, 255, 255, 0.65) 0%,
     rgba(229, 72, 66, 0.16) 46%,
     transparent 74%
+  );
+}
+
+.care-btn-light .care-btn-spotlight {
+  background: radial-gradient(
+    120px circle at var(--spot-x) var(--spot-y),
+    rgba(247, 185, 36, 0.32) 0%,
+    rgba(31, 168, 244, 0.18) 46%,
+    transparent 74%
+  );
+}
+
+.care-btn-light .care-btn-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 104, 214, 0.14) 50%,
+    transparent 100%
   );
 }
 

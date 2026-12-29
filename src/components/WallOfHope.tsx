@@ -11,6 +11,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
+import { InteractiveButton } from "./InteractiveButton";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface WallOfHopeProps {
@@ -120,14 +121,17 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
             </p>
           </div>
 
-          <button
-            type="button"
+          <InteractiveButton
+            variant="primary"
             onClick={onOpenWallPage}
-            className="btn-primary self-start sm:self-end"
+            className="self-start sm:self-end"
           >
             <span>Open Wall of Hope</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </InteractiveButton>
         </div>
 
         {!hydrated ? (

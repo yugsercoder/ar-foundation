@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
 import { GiveWithHeartButton } from "./GiveWithHeartButton";
+import { InteractiveButton } from "./InteractiveButton";
 
 interface LatestEventHeroProps {
   onGoDonate: () => void;
@@ -78,14 +79,13 @@ export function LatestEventHero({
             <div className="hero-support mt-9 flex flex-wrap items-center gap-5">
               <GiveWithHeartButton onClick={onGoDonate} size="lg" />
 
-              <button
-                type="button"
-                onClick={onViewEvent}
-                className="focus-ring inline-flex items-center gap-2 rounded-full bg-white/85 px-5 py-3 font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-[#0068d6] shadow-sm ring-1 ring-[#d8e5f3] backdrop-blur-sm transition-[background-color,color,transform] duration-150 hover:bg-white hover:text-[#004fa8] active:scale-[0.97]"
-              >
+              <InteractiveButton variant="secondary" onClick={onViewEvent}>
                 <span>{latestEvent.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </InteractiveButton>
             </div>
           </div>
 

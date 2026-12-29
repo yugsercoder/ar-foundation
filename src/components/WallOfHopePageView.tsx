@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SITE_CONTENT, type WishNote } from "@/data/siteContent";
 import { getDb } from "@/lib/firebase";
+import { InteractiveButton } from "./InteractiveButton";
 import { triggerLogoBurst } from "./LogoBurstLayer";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -416,19 +417,21 @@ export function WallOfHopePageView() {
                     ))}
                   </div>
 
-                  <button
+                  <InteractiveButton
                     type="submit"
+                    variant="primary"
+                    size="sm"
                     disabled={submitting}
                     onClick={(e) => {
                       if (message.trim().length >= 2) {
                         triggerLogoBurst(e);
                       }
                     }}
-                    className="btn-primary !py-2.5 !px-5 disabled:opacity-65"
+                    className="!px-5 !py-2.5 disabled:opacity-65"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
-                    {submitting ? "Saving..." : "Post note"}
-                  </button>
+                    <span>{submitting ? "Saving..." : "Post note"}</span>
+                  </InteractiveButton>
                 </div>
               </form>
             </div>
@@ -481,11 +484,11 @@ export function WallOfHopePageView() {
 
               {hasMore && (
                 <div className="mt-10 flex justify-center">
-                  <button
-                    type="button"
+                  <InteractiveButton
+                    variant="secondary"
                     disabled={loadingMore}
                     onClick={handleLoadMore}
-                    className="focus-ring inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-[family-name:var(--font-display)] text-[0.9375rem] font-bold text-[#0068d6] shadow-sm ring-1 ring-[#d8e5f3] transition-[background-color,color,transform] duration-150 hover:bg-[#0068d6] hover:text-white active:scale-[0.97] disabled:opacity-65"
+                    className="disabled:opacity-65"
                   >
                     {loadingMore && (
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -495,7 +498,7 @@ export function WallOfHopePageView() {
                         ? "Loading earlier notes..."
                         : "Load earlier notes"}
                     </span>
-                  </button>
+                  </InteractiveButton>
                 </div>
               )}
             </div>
