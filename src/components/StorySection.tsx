@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Compass, HeartHandshake } from "lucide-react";
 import { SITE_CONTENT } from "@/data/siteContent";
-import { ScrollReveal } from "./ScrollReveal";
 
 export function StorySection() {
   const { missionVision } = SITE_CONTENT;
@@ -15,9 +14,9 @@ export function StorySection() {
           "radial-gradient(circle at 82% 24%, rgba(31, 168, 244, 0.22), transparent 46%), radial-gradient(circle at 14% 88%, rgba(247, 185, 36, 0.16), transparent 44%)",
       }}
     >
-      <ScrollReveal className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="scroll-slide-left lg:col-span-7">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
               {missionVision.heading}
             </h2>
@@ -28,7 +27,7 @@ export function StorySection() {
 
             {/* Mission & Vision side-by-side panels */}
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+              <div className="scroll-driven-card rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1fa8f4]/20 text-[#60c5ff]">
                     <HeartHandshake className="h-5 w-5" aria-hidden="true" />
@@ -42,7 +41,7 @@ export function StorySection() {
                 </p>
               </div>
 
-              <div className="rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
+              <div className="scroll-driven-card rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur-sm">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f7b924]/20 text-[#fcd34d]">
                     <Compass className="h-5 w-5" aria-hidden="true" />
@@ -83,7 +82,7 @@ export function StorySection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="scroll-slide-right lg:col-span-5">
             <div className="relative mx-auto max-w-md">
               <div
                 aria-hidden="true"
@@ -110,7 +109,7 @@ export function StorySection() {
             </div>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

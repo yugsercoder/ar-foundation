@@ -66,6 +66,16 @@ export function Navbar({
       className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4"
       style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
     >
+      {/* Native CSS scroll-driven tri-color reading progress ribbon */}
+      <div
+        aria-hidden="true"
+        className="scroll-progress-bar pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px]"
+        style={{
+          background:
+            "linear-gradient(90deg, #0068d6 0%, #f7b924 55%, #e54842 100%)",
+        }}
+      />
+
       <div
         className={`glass-chrome mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 rounded-full px-4 transition-[box-shadow,border-color,background-color] duration-200 sm:px-6 ${
           scrolled || menuOpen

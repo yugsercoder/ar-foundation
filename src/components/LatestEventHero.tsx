@@ -20,10 +20,10 @@ export function LatestEventHero({
   return (
     <section
       aria-label={latestEvent.heading}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#f8fbff] pt-[96px]"
+      className="hero-scroll-stage relative flex min-h-[100svh] items-center overflow-hidden bg-[#f8fbff] pt-[96px]"
     >
-      {/* Full-bleed background of the latest event */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Full-bleed background of the latest event with scroll-linked parallax depth */}
+      <div className="hero-scroll-bg pointer-events-none absolute inset-0">
         <Image
           src={latestEvent.image}
           alt={latestEvent.imageAlt}
@@ -58,7 +58,7 @@ export function LatestEventHero({
       {/* Editorial headline block */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 md:py-24">
         <div className="grid items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="hero-scroll-copy lg:col-span-7">
             <h1 className="hero-lead font-[family-name:var(--font-display)] text-[clamp(3.25rem,7.2vw,5.8rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-[#0b1b36]">
               {latestEvent.heading}
             </h1>
@@ -90,11 +90,11 @@ export function LatestEventHero({
           </div>
 
           {/* Floating Apple-material spotlight card anchored bottom-right on desktop */}
-          <div className="hero-stage hidden lg:col-span-5 lg:flex lg:justify-end">
+          <div className="hero-scroll-card hidden lg:col-span-5 lg:flex lg:justify-end">
             <button
               type="button"
               onClick={onViewEvent}
-              className="glass-chrome focus-ring group flex max-w-xs items-center gap-4 rounded-3xl border border-white/85 p-3.5 text-left shadow-[0_24px_54px_-16px_rgba(11,27,54,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 active:scale-[0.98]"
+              className="hero-stage glass-chrome focus-ring group flex max-w-xs items-center gap-4 rounded-3xl border border-white/85 p-3.5 text-left shadow-[0_24px_54px_-16px_rgba(11,27,54,0.24)] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 active:scale-[0.98]"
             >
               <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-[#d8e5f3]">
                 <Image

@@ -149,23 +149,24 @@ export function WallOfHope({ onOpenWallPage }: WallOfHopeProps) {
         ) : (
           <div className="mt-12 grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {wishes.slice(0, 4).map((wish, idx) => (
-              <article
-                key={wish.id}
-                className={`wish-note-card flex flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
-                  TONE_SURFACE[wish.tone]
-                } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
-              >
-                <p className="text-[1rem] font-medium leading-[1.6] text-[#0b1b36]">
-                  &ldquo;{wish.message}&rdquo;
-                </p>
-                <p className="mt-5 text-[0.9375rem] font-bold text-[#0b1b36]">
-                  {wish.author}
-                  <span className="font-normal text-[#455974]">
-                    {" "}
-                    · {wish.city}
-                  </span>
-                </p>
-              </article>
+              <div key={wish.id} className="scroll-driven-card flex">
+                <article
+                  className={`wish-note-card flex w-full flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_14px_32px_-20px_rgba(11,27,54,0.16)] ring-1 ${
+                    TONE_SURFACE[wish.tone]
+                  } ${NOTE_ROTATIONS[idx % NOTE_ROTATIONS.length]}`}
+                >
+                  <p className="text-[1rem] font-medium leading-[1.6] text-[#0b1b36]">
+                    &ldquo;{wish.message}&rdquo;
+                  </p>
+                  <p className="mt-5 text-[0.9375rem] font-bold text-[#0b1b36]">
+                    {wish.author}
+                    <span className="font-normal text-[#455974]">
+                      {" "}
+                      · {wish.city}
+                    </span>
+                  </p>
+                </article>
+              </div>
             ))}
           </div>
         )}

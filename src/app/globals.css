@@ -258,11 +258,51 @@ button,
   }
 }
 
-/* Native CSS Scroll-Driven Reveal (3-line view() timeline with safe fallback) */
+/* Expressive Native CSS Scroll-Driven Animations (view() + scroll() timelines) */
+@keyframes scrollProgressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroBgParallax {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(56px) scale(1.12);
+  }
+}
+
+@keyframes heroTextParallax {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0.2;
+    transform: translateY(-48px);
+  }
+}
+
+@keyframes heroCardParallax {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    opacity: 0.25;
+    transform: translateY(-74px) rotate(2.5deg);
+  }
+}
+
 @keyframes scrollGlideIn {
   from {
-    opacity: 0.08;
-    transform: translateY(28px) scale(0.96);
+    opacity: 0;
+    transform: translateY(56px) scale(0.92);
   }
   to {
     opacity: 1;
@@ -272,8 +312,8 @@ button,
 
 @keyframes scrollCardGlideIn {
   from {
-    opacity: 0.06;
-    transform: translateY(24px) scale(0.93);
+    opacity: 0;
+    transform: translateY(48px) scale(0.86);
   }
   to {
     opacity: 1;
@@ -281,19 +321,88 @@ button,
   }
 }
 
+@keyframes scrollSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-42px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes scrollSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(42px) rotate(3deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
 /* Native GPU-composited scroll-driven animations (Chrome, Edge, Safari 26+, Firefox 159+) */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-progress-bar {
+      animation: scrollProgressGrow auto linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .hero-scroll-stage {
+      view-timeline: --hero-scroll block;
+    }
+
+    .hero-scroll-bg {
+      will-change: transform;
+      animation: heroBgParallax auto linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-scroll-copy {
+      will-change: transform, opacity;
+      animation: heroTextParallax auto linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit 0% exit 90%;
+    }
+
+    .hero-scroll-card {
+      will-change: transform, opacity;
+      animation: heroCardParallax auto linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit 0% exit 90%;
+    }
+
     .scroll-driven-section {
       animation: scrollGlideIn auto linear both;
       animation-timeline: view(block);
-      animation-range: entry 0% cover 24%;
+      animation-range: entry 0% cover 32%;
     }
 
     .scroll-driven-card {
       animation: scrollCardGlideIn auto linear both;
       animation-timeline: view(block);
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% cover 36%;
+    }
+
+    .scroll-slide-left {
+      animation: scrollSlideFromLeft auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 34%;
+    }
+
+    .scroll-slide-right {
+      animation: scrollSlideFromRight auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 36%;
     }
   }
 }
@@ -301,13 +410,13 @@ button,
 /* IntersectionObserver fallback for older browsers without animation-timeline: view() */
 .scroll-reveal {
   transition:
-    opacity 460ms var(--ease-out),
-    transform 460ms var(--ease-out);
+    opacity 540ms var(--ease-out),
+    transform 540ms var(--ease-out);
 }
 
 .scroll-reveal-hidden {
   opacity: 0;
-  transform: translateY(16px) scale(0.98);
+  transform: translateY(36px) scale(0.94);
 }
 
 .scroll-reveal-visible {
@@ -316,11 +425,21 @@ button,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .hero-scroll-bg,
+  .hero-scroll-copy,
+  .hero-scroll-card,
   .scroll-driven-section,
-  .scroll-driven-card {
+  .scroll-driven-card,
+  .scroll-slide-left,
+  .scroll-slide-right {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .scroll-progress-bar {
+    display: none;
   }
 
   .scroll-reveal,
