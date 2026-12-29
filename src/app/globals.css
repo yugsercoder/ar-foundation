@@ -1316,6 +1316,215 @@ button,
   }
 }
 
+/* Choreographed first-visit Home opening curtain & Hero entrance wave */
+@keyframes arfOpeningCurtainLift {
+  0%,
+  56% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes arfOpeningEmblemBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(14px) rotate(-6deg);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0) rotate(2deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94) translateY(-18px);
+  }
+}
+
+@keyframes arfOpeningTextRise {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes arfRibbonGrow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes homeOpenBgSettle {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes homeOpenLeadIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.975);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes homeOpenSupportIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeOpenCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.arf-opening-curtain {
+  will-change: transform, opacity;
+  animation: arfOpeningCurtainLift 1180ms var(--ease-in-out) forwards;
+}
+
+.arf-opening-emblem {
+  will-change: transform, opacity;
+  animation: arfOpeningEmblemBloom 1120ms var(--ease-out) forwards;
+}
+
+.arf-opening-title {
+  animation: arfOpeningTextRise 1060ms var(--ease-out) forwards;
+}
+
+.arf-opening-sub {
+  animation: arfOpeningTextRise 1080ms var(--ease-out) 60ms both;
+}
+
+.arf-opening-bar {
+  transform-origin: left center;
+  animation: arfRibbonGrow 380ms var(--ease-out) both;
+}
+
+.arf-opening-bar-1 {
+  animation-delay: 140ms;
+}
+.arf-opening-bar-2 {
+  animation-delay: 210ms;
+}
+.arf-opening-bar-3 {
+  animation-delay: 265ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-open-bg {
+    animation: homeOpenBgSettle 980ms var(--ease-out) var(--open-delay, 0ms) both;
+  }
+
+  .home-open-lead {
+    animation: homeOpenLeadIn 560ms var(--ease-out) var(--open-delay, 0ms) both;
+  }
+
+  .home-open-ribbon-1 {
+    transform-origin: left center;
+    animation: arfRibbonGrow 380ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 85ms) both;
+  }
+
+  .home-open-ribbon-2 {
+    transform-origin: left center;
+    animation: arfRibbonGrow 360ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 145ms) both;
+  }
+
+  .home-open-ribbon-3 {
+    transform-origin: left center;
+    animation: arfRibbonGrow 340ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 195ms) both;
+  }
+
+  .home-open-summary {
+    animation: homeOpenSupportIn 480ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 110ms) both;
+  }
+
+  .home-open-ctas {
+    animation: homeOpenSupportIn 460ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 185ms) both;
+  }
+
+  .home-open-card {
+    animation: homeOpenCardIn 540ms var(--ease-out)
+      calc(var(--open-delay, 0ms) + 240ms) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arf-opening-curtain {
+    display: none;
+  }
+
+  .arf-opening-emblem,
+  .arf-opening-title,
+  .arf-opening-sub,
+  .arf-opening-bar,
+  .home-open-bg {
+    animation: none;
+  }
+
+  .home-open-lead,
+  .home-open-ribbon-1,
+  .home-open-ribbon-2,
+  .home-open-ribbon-3,
+  .home-open-summary,
+  .home-open-ctas,
+  .home-open-card {
+    animation: pageFadeOnly 180ms ease-out both;
+  }
+}
+
 /* Native <dialog> lightbox for full-size scholar achievement cards */
 dialog.scholar-lightbox {
   margin: auto;

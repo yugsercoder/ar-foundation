@@ -11,6 +11,7 @@ import { HeroKindnessStage } from "./HeroKindnessStage";
 import { LatestEventHero } from "./LatestEventHero";
 import { LogoBurstLayer } from "./LogoBurstLayer";
 import { Navbar } from "./Navbar";
+import { OpeningWelcomeCurtain } from "./OpeningWelcomeCurtain";
 import { PageTransitionVeil } from "./PageTransitionVeil";
 import { ProjectsPageView } from "./ProjectsPageView";
 import { ScholarsPageView } from "./ScholarsPageView";
@@ -45,6 +46,8 @@ export function FoundationPageClient() {
   const [activePage, setActivePage] = useState<PageId>("home");
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const [transitionNonce, setTransitionNonce] = useState(0);
+  const [showOpeningCurtain, setShowOpeningCurtain] = useState(true);
+  const [isInitialHomeVisit, setIsInitialHomeVisit] = useState(true);
   const [focusProject, setFocusProject] = useState<{
     projectId: string;
     nonce: number;
@@ -64,6 +67,8 @@ export function FoundationPageClient() {
     const initial = parseHashToPage(window.location.hash);
     if (initial !== "home") {
       setActivePage(initial);
+      setShowOpeningCurtain(false);
+      setIsInitialHomeVisit(false);
     }
 
     const onHashChange = () => {
@@ -86,6 +91,8 @@ export function FoundationPageClient() {
   const navigateTo = useCallback(
     (nextPage: PageId, options?: { projectId?: string; scholarId?: string }) => {
       if (nextPage !== activePage) {
+        setShowOpeningCurtain(false);
+        setIsInitialHomeVisit(false);
         setDirection(
           PAGE_ORDER[nextPage] >= PAGE_ORDER[activePage]
             ? "forward"
@@ -144,13 +151,24 @@ export function FoundationPageClient() {
     [navigateTo]
   );
 
+  const handleOpeningComplete = useCallback(() => {
+    setShowOpeningCurtain(false);
+  }, []);
+
   const transitionClass =
-    direction === "forward"
-      ? "page-transition-forward"
-      : "page-transition-backward";
+    transitionNonce === 0
+      ? ""
+      : direction === "forward"
+        ? "page-transition-forward"
+        : "page-transition-backward";
 
   return (
     <>
+      <OpeningWelcomeCurtain
+        active={showOpeningCurtain && activePage === "home"}
+        onComplete={handleOpeningComplete}
+      />
+
       <Navbar
         activePage={activePage}
         transitionNonce={transitionNonce}
@@ -162,6 +180,7 @@ export function FoundationPageClient() {
         {activePage === "home" && (
           <>
             <LatestEventHero
+              isInitialOpening={isInitialHomeVisit}
               onGoDonate={handleGoDonate}
               onViewEvent={() =>
                 handleOpenProject(SITE_CONTENT.latestEvent.projectId)
